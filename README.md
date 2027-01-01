@@ -1,8 +1,8 @@
-# Unlimited Rice Pudding
+# Unlimited Rice Pudding: On Some Consequences of Pressing Enter
 
 [![License — CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-blue.svg)](LICENSE)
 
-This project used a modified version of [Danus](https://github.com/frenzymath/Danus) to investigate open questions from seven [ModNet preprints](https://modnet.imj-prg.fr/preprints/). Each number identifies the original preprint.
+This project used a modified version of [Danus](https://github.com/frenzymath/Danus) to investigate open questions from seven [ModNet preprints](https://modnet.imj-prg.fr/preprints/). Each number identifies the original preprint. The preprints were chosen from among recent uploads to ArXiV. Only preprints that acknowledge the use of AI were selected, based on the LLM-assisted [audit](docs/modnet-paper-audit.md)
 
 ## Papers
 
