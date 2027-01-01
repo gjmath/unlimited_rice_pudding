@@ -21,3 +21,7 @@ preferred-citation:
     - family-names: "Jagiella"
       given-names: "Grzegorz"
       orcid: "https://orcid.org/0000-0002-5504-5260"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25867686"
+    description: "Concept DOI for all versions."
