@@ -1,0 +1,1101 @@
+\documentclass[11pt]{amsart}
+\usepackage[width=6.1in,height=9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{notation}[thm]{Notation}
+\newtheorem{setup}[thm]{Setup}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\armA}{\mathcal A}
+\newcommand{\armB}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rt}{\langle\rangle}
+\newcommand{\pref}{\mathrel{\unlhd}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Rows}{Rows}
+\DeclareMathOperator{\lo}{lo}
+\DeclareMathOperator{\hi}{hi}
+\DeclareMathOperator{\rk}{ht}
+
+\title[Ladders in real-valued trees]{Ladders in real-valued trees by a weighted branching argument}
+\author{}
+\keywords{Real-valued trees, ladders, weighted branching}
+\date{}
+
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\begin{abstract}
+We prove that a binary tree in a real-valued function forces a ladder
+at half the scale once the height is a constant times two to the power
+of the desired length. The constant $2^{60}$ works for every length,
+and every constant greater than $2$ works for all sufficiently large
+lengths. The thresholds may vary from node to node and from row to row.
+We count branchings with a discount and use the resulting measure on
+the leaves to join two chains across a node.
+The main result of this paper was obtained with the assistance of the
+Danus system, an automated proof-search and verification system.
+\end{abstract}
+
+\maketitle
+\markboth{Weighted branching}{Ladders in real-valued trees}
+
+\section{Introduction}\label{sec:intro}
+
+\noindent\textbf{The question.}
+Does a tree of height $O(2^k)$ at scale $2\delta$ force a ladder of
+length $k$ at scale $\delta$? Conant and Terry ask this in
+\cite[Question~3.3]{CT26}. The constant must be independent of
+$\delta$, and the threshold at a node may depend on the entire path
+to that node.
+
+\begin{defn}[Trees and ladders {\cite[Definitions~1.2, 1.4(1) and~2.8]{CT26}}]
+\label{defn:real}
+Let $f\colon X\times Y\to[0,1]$, let $t,k\ge1$ be integers and let
+$\alpha,\delta>0$.
+A \emph{$(t,\alpha)$-tree} for $f$ assigns $x_\sigma\in X$ and
+$r_\sigma\in[0,1]$ to each binary string $\sigma$ of length less than
+$t$, and $y_\eta\in Y$ to each string $\eta$ of length $t$. Writing
+$\pref$ for the prefix relation and denoting concatenation by
+juxtaposition, we require
+\[
+  f(x_\sigma,y_\eta)\le r_\sigma \quad\text{if }\sigma0\pref\eta,
+  \qquad
+  f(x_\sigma,y_\eta)\ge r_\sigma+\alpha \quad\text{if }\sigma1\pref\eta.
+\]
+The tree is \emph{uniform} if all $r_\sigma$ are equal.
+A \emph{$(k,\delta)$-ladder} consists of $a_i\in X$, $b_i\in Y$
+and $s_i\in[0,1]$ for $1\le i\le k$ such that
+\[
+  f(a_i,b_j)\ge s_i+\delta\quad(i\le j),
+  \qquad
+  f(a_i,b_j)\le s_i\quad(i>j).
+\]
+\end{defn}
+
+\medskip
+\noindent\textbf{The forcing height.}
+Let $T(k)$ be the least positive integer $t$ for which the implication
+in the question holds for every $f$ and every $\delta>0$.
+We give both a bound for all $k$ and an explicit range for the
+asymptotic bound. For $0<\epsilon\le1$ put
+\[
+  k_\epsilon=\max\left\{61,\,
+  \floor{\frac{71+16\log_2(1/\epsilon)}{3}}+1\right\},
+\]
+and put $k_\epsilon=k_1=61$ for $\epsilon>1$.
+
+\begin{thm}[Forcing a ladder]\label{thm:main}
+Let $k,t\ge1$ be integers. Assume that either
+\begin{enumerate}
+\item $t\ge 2^{60+k}$, or
+\item $k\ge k_\epsilon$ and $t\ge(2+\epsilon)2^k$ for some $\epsilon>0$.
+\end{enumerate}
+For every $\delta>0$, every function $f\colon X\times Y\to[0,1]$
+admitting a $(t,2\delta)$-tree admits a $(k,\delta)$-ladder.
+At either height every Hodges tree relation of height $t$ admits a
+one-sided $k$-ladder in the sense of Definition~\ref{defn:binary}.
+Consequently,
+\[
+ T(k)\le 2^{60}2^k \quad(k\ge1),
+ \qquad
+ \limsup_{k\to\infty}\frac{T(k)}{2^k}\le2.
+\]
+\end{thm}
+
+Thus $C=2^{60}$ answers the question with height $\ceil{C2^k}$.
+The proof is independent of the separate paper
+\cite[Theorems~1.3 and~1.4]{MT26}, which reports the stronger upper
+bound $2^k+C'k^3 2^{k/2}$ for an absolute $C'$ and the lower bound
+$2^{(k-6)/8}$.
+
+\medskip
+\noindent\textbf{Method.}
+Cutting each row at the midpoint of its prescribed gap gives a binary
+matrix. A row of a ladder in this matrix can use the full gap on
+either side of the cut if the corresponding columns all descend from
+the appropriate child. We keep track of the lengths of chains that
+always use the left child, chains that always use the right child,
+and chains that may change sides. The third length limits how long
+two chains can be together when their columns are compatible.
+The point of the weighting is that we can enforce compatibility by
+restricting the leaves and still control how much branching remains.
+
+Section~\ref{sec:encoding} proves the exact binary reduction.
+Section~\ref{sec:mass} constructs a measure on the leaves from a tree
+that maximizes the discounted mass.
+Section~\ref{sec:junction} uses this measure to find a restriction
+on which two shorter length bounds hold simultaneously.
+Section~\ref{sec:pascal} turns those bounds into a truncated Pascal
+recurrence and a height inequality.
+Section~\ref{sec:estimates} chooses the discount and proves
+Theorem~\ref{thm:main}.
+Appendix~\ref{sec:fixed} relates the fixed discount used for the
+uniform estimate to embedded trees and to extensions of a prescribed
+chain.
+
+\subsection*{Acknowledgements}
+\begin{rem}\label{rem:assistance}
+The main result of this paper was obtained with the assistance of the
+Danus system, an automated proof-search and verification system.
+Because automated systems have limitations, it is possible that we
+have missed related references in the literature, and we welcome
+comments from experts.
+\end{rem}
+
+\section{Preliminaries and the one-sided condition}\label{sec:encoding}
+
+In this section we identify exactly which binary forcing problem
+corresponds to Definition~\ref{defn:real}.
+
+\begin{notation}\label{not:tree}
+For $h\ge0$ write $\F_h=\{0,1\}^h$ and
+$\D_h=\bigcup_{0\le i<h}\F_i$ for the leaves and rows, respectively.
+The root is $\rt$, and $\eta|_i$ is the prefix of $\eta$ of length
+$i$. For $x\in\D_h\cup\F_h$ write
+\[
+ \Cone(x)=\{\eta\in\F_h\mid x\pref\eta\},
+ \qquad
+ \Rows(x)=\{\sigma\in\D_h\mid x\pref\sigma\}.
+\]
+Put $L(\sigma)=\Cone(\sigma0)$ and $R(\sigma)=\Cone(\sigma1)$ for
+$\sigma\in\D_h$. The height will be understood from the ambient tree.
+All logarithms denoted by $\log$ are to base $2$.
+\end{notation}
+
+\begin{defn}[One-sided ladders]\label{defn:binary}
+A \emph{Hodges tree relation} of height $h$ is a map
+$E\colon\D_h\times\F_h\to\{0,1\}$ with
+$E(\sigma,\eta)=b$ whenever $\sigma b\pref\eta$.
+A \emph{one-sided $k$-ladder} consists of rows $\sigma_1,\ldots,\sigma_k$
+and columns $\eta_1,\ldots,\eta_k$ with $E(\sigma_i,\eta_j)=1$
+exactly when $i\le j$. For each $i$ we further require
+\begin{equation}\label{eq:sides}
+ \{\eta_j\mid j<i\}\subseteq L(\sigma_i)
+ \quad\text{or}\quad
+ \{\eta_j\mid j\ge i\}\subseteq R(\sigma_i).
+\end{equation}
+We call the row \emph{lower} in the first case and \emph{upper}
+in the second. Both conditions may hold.
+\end{defn}
+
+\begin{prop}[Exact binary reduction]\label{prop:reduction}
+For $t,k\ge1$ and $0<\delta\le1/2$ the following are equivalent.
+\begin{enumerate}
+\item Every function admitting a $(t,2\delta)$-tree admits a
+$(k,\delta)$-ladder.
+\item The implication holds for uniform $(t,2\delta)$-trees.
+\item Every Hodges tree relation of height $t$ admits a one-sided
+$k$-ladder.
+\end{enumerate}
+The midpoint cut sends any such tree to a relation for which every
+one-sided ladder lifts. Conversely, every such relation is realized
+by a function with a uniform tree for which every ladder at scale
+$\delta$ gives a one-sided ladder. For $\delta>1/2$ no
+$(t,2\delta)$-tree exists.
+\end{prop}
+
+\begin{proof}
+On a given tree put $E(\sigma,\eta)=1$ exactly when
+$f(x_\sigma,y_\eta)\ge r_\sigma+\delta$.
+The two tree inequalities force $0$ on $L(\sigma)$ and $1$ on
+$R(\sigma)$. Given a one-sided ladder, take
+$a_i=x_{\sigma_i}$ and $b_j=y_{\eta_j}$. For a lower row use
+$s_i=r_{\sigma_i}$. Its earlier entries are at most $s_i$ by the
+tree inequality, and the cut gives at least $s_i+\delta$ on the
+remaining entries. For every other row use $s_i=r_{\sigma_i}+\delta$.
+The earlier entries are strictly below the cut. The remaining columns
+belong to $R(\sigma_i)$, so their values are at least
+$r_{\sigma_i}+2\delta=s_i+\delta$. This right cone is nonempty,
+whence $r_{\sigma_i}+2\delta\le1$ and $s_i\in[0,1]$.
+This proves the implication from (3) to (1), and (1) implies (2).
+
+For the converse we encode the bit outside the cone of a row by
+two values less than $\delta$ apart. Put $\theta=\delta/4$ and
+define $f_E$ on $\D_t\times\F_t$ by
+\[
+ f_E(\sigma,\eta)=
+ \begin{cases}
+ 0 & \eta\in L(\sigma),\\
+ 2\delta & \eta\in R(\sigma),\\
+ \delta+\theta & \eta\notin\Cone(\sigma),\ E(\sigma,\eta)=1,\\
+ \delta-\theta & \eta\notin\Cone(\sigma),\ E(\sigma,\eta)=0.
+ \end{cases}
+\]
+Since $0<\delta-\theta<\delta+\theta<2\delta\le1$, the identity
+choices of rows and leaves with all thresholds zero give a uniform
+tree. The two extreme values occur precisely in the two child cones.
+
+In a ladder for $f_E$, the diagonal entry bounds $s_i$ above by
+$\delta$. Thus entries with $j<i$ lie in $\{0,\delta-\theta\}$,
+and those with $j\ge i$ lie in $\{\delta+\theta,2\delta\}$.
+Their bits give the required matrix. If all earlier entries are
+zero, the row is lower. Otherwise $s_i\ge\delta-\theta$, so every
+entry with $j\ge i$ is at least $2\delta-\theta>\delta+\theta$.
+Each such entry equals $2\delta$, making the row upper. This proves
+that (2) implies (3).
+
+For $\delta>1/2$ a leaf in the right cone of the root would have
+value at least $r_{\rt}+2\delta>1$. Thus the equivalence also holds
+for the question of an absolute constant at heights $\ceil{C2^k}$,
+with either kind of tree. In the direction from functions to relations
+it suffices to take $\delta=1/2$.
+\end{proof}
+
+\begin{setup}\label{setup:chains}
+Fix a Hodges tree relation $E$ of height $h\ge1$. We restrict the
+rows to $W\subseteq\D_h$ and the columns to $Y\subseteq\F_h$.
+A further restriction to $x$ means intersecting these sets with
+$\Rows(x)$ and $\Cone(x)$, respectively. We call the resulting
+state $(x,W,Y)$.
+\end{setup}
+
+\begin{defn}[Chains]\label{defn:chains}
+A \emph{one-sided $r$-chain} has rows $\rho_1,\ldots,\rho_r$ and
+columns $\zeta_0,\ldots,\zeta_r$. It satisfies
+$E(\rho_i,\zeta_j)=\ind_{\{j\ge i\}}$ and \eqref{eq:sides} with
+the column indices starting at $0$. A chain is \emph{lower} or
+\emph{upper} if every row has the indicated property. A single
+column is a chain of length zero of both kinds.
+Write $\lo(W,Y)$, $\hi(W,Y)$ and $V(W,Y)$ for the greatest positive
+lengths of lower, upper and one-sided chains in $(W,Y)$, respectively,
+with value zero when no such chain exists.
+\end{defn}
+
+These three lengths can only decrease under restriction. Taking
+consecutive rows $i,\ldots,j$ and columns $i-1,\ldots,j$ preserves
+the entry rule after reindexing and only removes columns from the
+conditions in \eqref{eq:sides}. The extra column at the start of
+a chain ensures that even the first lower row lies on the path to
+a specified leaf.
+
+\section{Discounted branching and a measure on the leaves}\label{sec:mass}
+
+We measure the branching available in a state of
+Setup~\ref{setup:chains} so that splitting the rows costs at most
+a sum of logarithms, while a restriction of the leaves costs at most
+the logarithm of the reciprocal of its measure.
+
+\begin{defn}[Discounted mass]\label{defn:mass}
+Fix $1/2<\lambda<1$ and put $A=A_\lambda=\log(\lambda/(1-\lambda))$.
+For $m_z=m_z^\lambda(W,Y)$ give a leaf $\eta$ mass $\ind_Y(\eta)$.
+At a row $z$ put
+\[
+ m_z=
+ \begin{cases}
+  \max\{m_{z0},m_{z1}\} & z\notin W,\\
+  \max\{m_{z0},m_{z1},\lambda(m_{z0}+m_{z1})\} & z\in W.
+ \end{cases}
+\]
+Write $M(W,Y)=M_\lambda(W,Y)=m_{\rt}$. We use $\log 0=-\infty$.
+\end{defn}
+
+The recursion depends only on the rows and leaves below its argument.
+It is nondecreasing in both sets, since adding a row permits an extra
+choice and adding a leaf increases its initial value. Mass cannot
+increase along a path away from the root. Thus $m_x=0$ if the cone
+of $x$ misses $Y$, and otherwise $m_x\ge1$. With $H=h-|x|$,
+induction from the leaves gives
+\begin{equation}\label{eq:full}
+ m_x(W,Y)\le m_x(\D_h,\F_h)=(2\lambda)^H,
+ \qquad
+ m_x(W,Y)=M(W\cap\Rows(x),Y\cap\Cone(x)).
+\end{equation}
+For the first equality the children have equal mass and $2\lambda>1$.
+For the second, after restriction every proper ancestor of $x$ must
+take the maximum of its children, and the child away from $x$ has
+mass zero.
+
+\begin{lem}[Restrictions and optimal branching]\label{lem:mass}
+The mass has the following properties.
+\begin{enumerate}
+\item For row sets $W_1,W_2$,
+\begin{equation}\label{eq:product}
+ m_x(W_1\cup W_2,Y)\le m_x(W_1,Y)m_x(W_2,Y).
+\end{equation}
+\item If $m_x>1$, there is an \emph{apex} $u\in W\cap\Rows(x)$ with
+\[
+ m_x=m_u=\lambda(m_{u0}+m_{u1}),\qquad
+ m_{ub}>2^{-A}m_x\quad(b=0,1).
+\]
+Any two columns of $Y$, one in each child cone in left-to-right
+order, give with $u$ both a lower and an upper $1$-chain.
+\item If $m_x>0$, there is a probability measure $\mu_x$ on
+$Y\cap\Cone(x)$ such that
+\begin{equation}\label{eq:measure}
+ m_x(W,Y')\ge m_x(W,Y)\mu_x(Y')\qquad(Y'\subseteq Y).
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For \eqref{eq:product} write $m^{(i)}$ for the masses with rows
+$W_i$ and $m$ for the masses with their union. At a leaf the
+indicator equals its square. Inductively each child value $m_{zb}$
+is at most $m^{(1)}_{zb}m^{(2)}_{zb}\le m^{(1)}_zm^{(2)}_z$.
+If branching is allowed, choose $i$ with $z\in W_i$ and let $j$
+be the other index. Then
+\[
+ \lambda\sum_{b=0}^1m_{zb}
+ \le m_z^{(j)}\lambda\sum_{b=0}^1m_{zb}^{(i)}
+ \le m_z^{(j)}m_z^{(i)}.
+\]
+This covers every choice at $z$.
+
+Starting at $x$, follow a child of equal mass whenever possible,
+choosing the left child in a tie. A mass greater than $1$ cannot
+reach a leaf in this way. At the stopping row $u$ branching beats
+both children, so $u\in W$ and
+$m_{ub}=m_u/\lambda-m_{u(1-b)}>(1/\lambda-1)m_u=2^{-A}m_x$.
+Both cones meet $Y$, and the prescribed bits at $u$ give the
+two chain conditions.
+
+Keeping the optimizing choices throughout the cone gives a tree.
+At a tie keep just one child as above. At a strict branching both
+child masses are positive. Give each retained leaf $\eta$ weight
+$\lambda^{d(\eta)}$, where $d(\eta)$ counts the retained branchings
+on its path from $x$. Expanding the choices shows that the weights
+on $Y$ sum to $m_x$. Normalize them to obtain $\mu_x$.
+Equivalently, a leaf carries a point mass, a single retained child
+passes on its measure, and a branching row takes the mixture of its
+two child measures in proportions $m_{z0}:m_{z1}$.
+Using these same choices with terminal set $Y'$ gives the sum of
+the retained weights on $Y'$, namely $m_x\mu_x(Y')$. Maximizing
+over choices proves \eqref{eq:measure}.
+\end{proof}
+
+\section{Joining chains across a branching row}\label{sec:junction}
+
+The goal of this section is to use Lemma~\ref{lem:mass} to reduce
+two bounds on pure chains when their sum exceeds the bound on
+one-sided chains by at least two.
+
+\begin{notation}\label{not:cost}
+For an integer $S\ge1$ put
+\[
+ d=\ceil{\log(h+1)},\quad N=1+Sd,\quad
+ L(h,S)=2\ceil{\log(S+1)}+2NS(d+1).
+\]
+Thus $L(h,S)=O(S^2\log^2(h+1))$. The integer $d$ counts the bits
+needed to specify a proper prefix of a fixed leaf or a blank.
+\end{notation}
+
+\begin{prop}[A robust junction]\label{prop:junction}
+Let $P,Q$ be integers. Assume that $1\le P,Q\le S$, $P+Q\ge S+2$,
+$M(W,Y)>1$ and
+\[
+ \lo(W,Y)\le P,\qquad \hi(W,Y)\le Q,\qquad V(W,Y)\le S.
+\]
+At an apex $u$ there is a child $uT$, a nonempty
+$Y'\subseteq Y\cap\Cone(uT)$ and a leaf
+$z^*\in Y\cap\Cone(u(1-T))$ with the following properties.
+Partition $W_T=W\cap\Rows(uT)$ into $W^1,W^0$ according to the bit
+at $z^*$. For some nonnegative integers $i,j$,
+\begin{equation}\label{eq:drop}
+ \lo(W^1,Y')\le i\le P-1,\quad
+ \hi(W^0,Y')\le j\le Q-1,\quad i+j\le S-1.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:cost}
+ \log M(W,Y)\le A+1+L(h,S)+\log M(W_T,Y').
+\end{equation}
+\end{prop}
+
+The difficulty is that a row in one child cone may have arbitrary
+values on the leaves of the other. We first specify the rows of a
+chain and one of its end columns. We keep the other columns free
+until we know which rows they must agree on.
+
+\begin{setup}[Opposite witnesses]\label{setup:opposite}
+Take an apex $u$ from Lemma~\ref{lem:mass} at the root and put
+$W_b=W\cap\Rows(ub)$, $Y_b=Y\cap\Cone(ub)$ for $b=0,1$.
+Write $M_b=m_{ub}(W,Y)$ and let $\mu_b$ be the measure
+in \eqref{eq:measure} at $ub$. Thus $M_b\ge2^{-A}M(W,Y)>0$.
+Choose anchors $z\in Y_b$ and $z'\in Y_{1-b}$.
+\end{setup}
+
+\begin{defn}[Candidates and tests]\label{defn:robust}
+For $0\le r\le S$ a \emph{lower candidate} at $(z,z')$ is an
+ordered $r$-tuple of rows of $W_b$ reading $z'$ as $1$ which admits
+witnessing columns in $Y_b$ forming a lower chain with first column
+$z$. An \emph{upper candidate} reads $z'$ as $0$ and admits an
+upper chain with last column $z$.
+A \emph{test} is a tuple of at most $S$ rows in $\Rows(u(1-b))$
+that are proper prefixes of $z'$. The candidate \emph{succeeds}
+against a test if its witnessing columns can be chosen to agree
+with $z$ on every row of the test.
+
+For either orientation call level $r$ \emph{robust} if there is
+a probability distribution on its candidates under which the
+probability of success against each fixed test exceeds $1/2$.
+Write $\kappa_-(z,z')$ and $\kappa_+(z,z')$ for the largest
+robust lower and upper levels, respectively. Level zero is robust
+in both cases, using the empty tuple and the single column $z$.
+\end{defn}
+
+Every lower row has its first column in its left cone. Every upper
+row has its last column in its right cone. Thus all rows of either
+candidate are proper prefixes of $z$. There are at most $h^r\le h^S$
+candidates of a given orientation and length, and each candidate
+is a test for the opposite side.
+
+\begin{lem}[The two orders of joining]\label{lem:arms}
+In Setup~\ref{setup:opposite}, take $x\in Y_0$, $y\in Y_1$ and write
+\[
+ (a,b)=(\kappa_-(x,y),\kappa_+(x,y)),\qquad
+ (c,e)=(\kappa_-(y,x),\kappa_+(y,x)).
+\]
+Under the length bounds of Proposition~\ref{prop:junction},
+\begin{equation}\label{eq:cross}
+ \begin{gathered}
+ a\le P-1,\quad b\le Q,\quad c\le P,\quad e\le Q-1,\\
+ a+e\le S-1,\qquad c+b\le S.
+ \end{gathered}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+A lower candidate on the left extends by appending the row $u$ and
+the column $y$. Its old rows read $y$ as $1$, and its old columns
+lie in $L(u)$. An upper candidate on the right extends by prepending
+$u$ and $x$. Its rows read $x$ as $0$, and its columns lie in $R(u)$.
+Thus $a+1\le P$ and $e+1\le Q$. The other two individual bounds
+hold because the witnesses themselves are pure chains.
+
+Choose candidates independently from robust distributions on
+opposite sides. Conditional on the second tuple, the first succeeds
+against it with probability greater than $1/2$. Conditioning in the
+other order gives the reverse success probability greater than $1/2$.
+The two events therefore intersect. For such a pair we may choose
+both sets of columns, since each success depends only on the other
+tuple of rows. When the two orientations are lower and upper, every
+chosen lower row then reads all the opposite columns as $1$, and
+every chosen upper row reads them as $0$.
+
+First use the lower left and upper right levels $a,e$. Write
+$\rho,\tau$ for the respective row tuples and $\zeta,\xi$ for the
+columns, with $\zeta_0=x$ and $\xi_e=y$. Use the order
+\begin{equation}\label{eq:join}
+ \begin{aligned}
+ \text{rows}\quad &\rho_1,\ldots,\rho_a,\ u,\ \tau_1,\ldots,\tau_e,\\
+ \text{columns}\quad &\zeta_0,\ldots,\zeta_a,\ \xi_0,\ldots,\xi_e .
+ \end{aligned}
+\end{equation}
+Every row of $\rho$ reads the new columns as $1$ and keeps its
+earlier columns. The row $u$ separates the two blocks by its child
+cones. Row $\tau_i$ has index $a+1+i$, reads all of $\zeta$ as
+zero and has $\xi_i,\ldots,\xi_e$ in its right cone.
+This gives $a+1+e\le S$.
+
+Next choose lower right and upper left candidates of lengths $c,b$.
+Denote the lower rows by $\tau$ with columns $\xi$ starting at $y$
+and the upper rows by $\rho$ with columns $\zeta$ ending at $x$.
+This time use
+\[
+ \begin{aligned}
+ \text{rows}\quad &\tau_1,\ldots,\tau_c,\ \rho_1,\ldots,\rho_b,\\
+ \text{columns}\quad &\xi_0,\ldots,\xi_c,\ \zeta_1,\ldots,\zeta_b .
+ \end{aligned}
+\]
+Here we omit $u$ and discard $\zeta_0$. Each $\tau_i$ keeps its
+earlier columns and reads every retained $\zeta_j$ as $1$.
+Row $\rho_i$ at index $c+i$ reads all of $\xi$ as $0$ and reads
+$\zeta_j$ as $1$ exactly for $j\ge i$. Those last columns lie in
+$R(\rho_i)$. Thus $c+b\le S$. Both orders allow empty row tuples.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:junction}]
+We first choose one side and a common opposite anchor. We then
+record finitely many tests at each leaf to turn bounds on robust
+levels into bounds on all chains in a single class of leaves.
+
+\smallskip
+\noindent\textbf{Step 1.}
+At each pair of anchors at least one of $(a,b)$ and $(c,e)$ in
+Lemma~\ref{lem:arms} satisfies the three numerical bounds on $(i,j)$
+in \eqref{eq:drop}. If $b=Q$, then $c\le S-Q\le P-2$ and
+$c+e\le S-Q+Q-1=S-1$, so the right side works.
+If $c=P$, then $b\le S-P\le Q-2$ and
+$a+b\le P-1+S-P=S-1$, so the left side works.
+Otherwise all four individual bounds hold, and
+$(a+b)+(c+e)=(a+e)+(c+b)\le2S-1$ by \eqref{eq:cross}.
+
+Under $\mu_0\times\mu_1$ some side $T$ works with probability at
+least $1/2$. Averaging over the other leaf fixes $z^*\in Y_{1-T}$
+such that side $T$ works on a set $G\subseteq Y_T$ of
+$\mu_T$-measure at least $1/2$. For $z\in G$ put
+$i(z)=\kappa_-(z,z^*)$ and $j(z)=\kappa_+(z,z^*)$.
+
+\smallskip
+\noindent\textbf{Step 2.}
+Each of the next levels $i(z)+1$ and $j(z)+1$ is blocked by a list
+of $N$ tests. Both levels are at most $S$ and neither is robust in
+its orientation. Start with all candidates at one of these levels.
+While any remain, the uniform distribution on the remaining tuples
+is a distribution on the original candidates. Some test therefore
+has success probability at most $1/2$. Record it and keep only the
+tuples that succeed against it. Pad with empty tests if the set is
+exhausted. After $N$ tests at most $h^S2^{-N}<1$ tuples remain,
+since $2^N\ge2(h+1)^S$. Hence every candidate fails a recorded test.
+
+\smallskip
+\noindent\textbf{Step 3.}
+A common record of the two lists retains the mass in \eqref{eq:cost}.
+Record $i(z),j(z)$ and the two ordered lists. For each test use $S$
+slots containing prefix lengths of $z^*$ or blanks. In each slot
+also record the bit of $z$ on that row, using zero for a blank.
+There are at most
+\[
+ (S+1)^2(h+1)^{2NS}2^{2NS}\le 2^{L(h,S)}
+\]
+records. One class $Y'\subseteq G$ has measure at least
+$2^{-1-L(h,S)}$. By \eqref{eq:full} and \eqref{eq:measure},
+\[
+ M(W_T,Y')=m_{uT}(W,Y')\ge M_T\mu_T(Y')
+ \ge 2^{-A-1-L(h,S)}M(W,Y).
+\]
+This gives \eqref{eq:cost}.
+
+\smallskip
+\noindent\textbf{Step 4.}
+The common levels $i,j$ of this class bound the ordinary chains
+after splitting $W_T$ at $z^*$. If a lower chain in $(W^1,Y')$
+has length at least $i+1$, take its first $i+1$ rows and columns
+$\zeta_0,\ldots,\zeta_{i+1}$. These rows form a lower candidate
+at $(\zeta_0,z^*)$. All its columns agree with $\zeta_0$ on every
+test in the lower list for $\zeta_0$, contradicting Step~2.
+For an upper chain of length $q\ge j+1$ in $(W^0,Y')$, take rows
+$q-j,\ldots,q$ and columns $q-j-1,\ldots,q$.
+This gives an upper candidate at $(\zeta_q,z^*)$ whose columns
+agree with $\zeta_q$ on its whole upper list. This too contradicts
+Step~2, proving \eqref{eq:drop}.
+\end{proof}
+
+\section{The truncated Pascal recurrence}\label{sec:pascal}
+
+We turn the sum bound in Proposition~\ref{prop:junction} into a
+bound on logarithmic mass by counting binary words up to a fixed
+length. The same count controls a junction in an ordered two-colouring.
+
+\begin{defn}[Truncated word counts]\label{defn:words}
+For nonnegative integers $s,p,q$ let $\W_s$ be the set of binary
+words of length less than $s$ and let $C_s(p,q)$ count those with
+fewer than $p$ ones and fewer than $q$ zeros. Thus $C_0(p,q)=0$,
+and $C_s$ is nondecreasing in each argument with
+$C_s(p,q)\le|\W_s|=2^s-1$.
+\end{defn}
+
+\begin{lem}[The word inequality]\label{lem:words}
+Let $s,p,q\ge1$. For integers $0\le i<p$, $0\le j<q$ with
+$i+j\le s-1$,
+\begin{equation}\label{eq:words}
+ 1+C_s(i,q)+C_s(p,j)\le C_s(p,q).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+If $p+q\le s+1$, every admissible word already has length at most
+$p+q-2\le s-1$. The length restriction is also redundant for
+$(p-1,q)$ and $(p,q-1)$. Counting the empty word and splitting
+the others by their first letter gives
+$C_s(p,q)=1+C_s(p-1,q)+C_s(p,q-1)$. Monotonicity gives
+\eqref{eq:words}.
+
+Assume $p+q\ge s+2$. We can increase $i$ to
+$\min(p-1,s-1-j)$ and then increase $j$ until $i+j=s-1$,
+since the two upper bounds sum to at least $s-1$. It suffices to
+prove equality for this enlarged pair.
+
+Let $U(x)$ count words in $\W_s$ with at least $x$ ones, or
+equivalently, by exchanging letters, with at least $x$ zeros.
+When $x+y\ge s$ the two excluded sets for $C_s(x,y)$ are disjoint.
+Hence $C_s(x,y)=2^s-1-U(x)-U(y)$. This applies to $(i,q)$,
+$(p,j)$ and $(p,q)$, since $i+q,p+j\ge i+j+1=s$.
+The left side of \eqref{eq:words} minus the right side is therefore
+$2^s-U(i)-U(j)$. Summing first over the number of ones gives
+\[
+ \begin{aligned}
+ U(x)&=\sum_{n=0}^{s-1}\sum_{a=x}^n\binom na
+      =\sum_{a=x}^{s-1}\sum_{n=a}^{s-1}\binom na\\
+     &=\sum_{a=x}^{s-1}\binom{s}{a+1}
+      =\sum_{\ell=x+1}^s\binom s\ell .
+ \end{aligned}
+\]
+The inner sum telescopes by Pascal's identity.
+Since $j=s-1-i$, reflection $\ell\mapsto s-\ell$ gives
+$U(j)=\sum_{\ell=0}^i\binom s\ell$. The two tails sum to $2^s$.
+\end{proof}
+
+\begin{prop}[A junction in an ordered two-colouring]\label{prop:ordered}
+Let $D$ be a finite totally ordered set whose pairs are coloured
+$0$ or $1$. For $Z\subseteq D$ let $\omega_b(Z)$ be the largest
+size of a subset all of whose pairs have colour $b$, counting
+singletons and the empty set. Let $N_b^+(v)$ consist of the later
+neighbours of $v$ in colour $b$. Put $g(\varnothing)=0$ and,
+for $D\ne\varnothing$, put
+\[
+ g(D)=\max_{v\in D}
+ \bigl(1+\omega_1(N_1^+(v))+\omega_0(N_0^+(v))\bigr).
+\]
+If $\omega_1(D)\le p$, $\omega_0(D)\le q$ and $g(D)\le s$, then
+$|D|\le C_s(p,q)$ for all nonnegative integers $p,q,s$.
+In particular $|D|\le2^{g(D)}-1$, and in every nonempty $D$ some
+vertex attains the maximum with $g(D)\ge\log(|D|+1)$.
+\end{prop}
+
+\begin{proof}
+Induct on $|D|$ for all three bounds at once. The empty set satisfies
+the assertion. Otherwise $p,q,s\ge1$. At the first vertex $v$ put
+$D_b=N_b^+(v)$, $i=\omega_1(D_1)$ and $j=\omega_0(D_0)$.
+Adjoining $v$ to each corresponding monochromatic set gives $i<p$
+and $j<q$. The bound on $g$ gives $i+j\le s-1$.
+In either part, later neighbourhoods only shrink, so the bound on
+$g$ persists, as does the bound for the other colour.
+Induction gives $|D_1|\le C_s(i,q)$ and $|D_0|\le C_s(p,j)$.
+These sets partition $D\setminus\{v\}$, so Lemma~\ref{lem:words}
+gives the claimed bound. Taking $p=q=|D|$ and $s=g(D)$ gives
+$|D|\le2^{g(D)}-1$ even for the empty set. For nonempty $D$ the
+maximum is attained, giving the logarithmic lower bound.
+\end{proof}
+
+In Proposition~\ref{prop:ordered} the first vertex partitions the
+remaining vertices. In the tree, an opposite leaf partitions the rows,
+and \eqref{eq:product} permits addition of the two logarithmic masses.
+We use exactly the numerical inequality \eqref{eq:words} from the
+ordered argument. The extra cost \eqref{eq:cost} occurs only above
+the line $P+Q=S+1$.
+
+\begin{prop}[Mass under three length bounds]\label{prop:recurrence}
+With $S\ge1$ as in Notation~\ref{not:cost}, put
+\[
+ K=A+1+L(h,S),\qquad e_S(P,Q)=\max\{P+Q-S-1,0\}.
+\]
+For integers $0\le P,Q\le S$, assume $\lo(W,Y)\le P$,
+$\hi(W,Y)\le Q$ and $V(W,Y)\le S$. Then
+\begin{equation}\label{eq:recurrence}
+ M(W,Y)\le 2^{\,2A C_S(P,Q)+K e_S(P,Q)} .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Induct on $P+Q$ for all restrictions of the rows and columns.
+Write $e=e_S$. Mass at most $1$ satisfies \eqref{eq:recurrence},
+including the case $Y=\varnothing$. Greater mass gives a chain of
+length one of both kinds by Lemma~\ref{lem:mass}. This settles
+$P=0$ or $Q=0$, when the word count vanishes.
+
+\smallskip
+\noindent\textbf{Step 1.}
+For $P+Q\le S+1$ we can decrease each pure bound separately.
+Fix $z^*\in Y$ and split $W$ into $W^1,W^0$ by the entry at $z^*$.
+By \eqref{eq:product} we may add the two logarithmic bounds.
+
+If $M(W^1,Y)>1$, take an apex $z$ for this restriction.
+Its left child retains at least $2^{-A}M(W^1,Y)$, which by
+\eqref{eq:full} is a lower bound for the mass restricted to
+$W^1\cap\Rows(z0)$ and $Y\cap L(z)$. Every lower chain there
+extends by appending $z$ and $z^*$. All its rows read the new
+column as $1$, so their earlier columns are unchanged. The new
+row reads the old columns in its left cone as $0$ and reads
+$z^*$ as $1$. Thus the maximum length of a lower chain is at most
+$P-1$, while the upper and one-sided lengths remain bounded by
+$Q$ and $S$.
+
+If $M(W^0,Y)>1$, take its apex $z$ and use the right child,
+which retains at least $2^{-A}M(W^0,Y)$. For any upper chain
+there prepend $z$ and $z^*$. The row $z$ reads $z^*$ as $0$
+and all old columns in $R(z)$ as $1$. Every old row reads $z^*$
+as $0$. Increasing its index and the old column indices by one
+preserves the entries and the upper condition. This reduces $Q$
+to $Q-1$ and preserves the other two bounds.
+
+The two smaller excesses vanish. Induction therefore gives
+\[
+ \begin{aligned}
+ \log M(W^1,Y)&\le A+2A C_S(P-1,Q),\\
+ \log M(W^0,Y)&\le A+2A C_S(P,Q-1).
+ \end{aligned}
+\]
+These bounds also hold for factors at most $1$.
+Adding and applying \eqref{eq:words} with $i=P-1$, $j=Q-1$
+proves \eqref{eq:recurrence}, since $e(P,Q)=0$.
+
+\smallskip
+\noindent\textbf{Step 2.}
+For $P+Q\ge S+2$ one unit of excess suffices to pay for a junction.
+Here $P,Q\ge2$ because $P,Q\le S$. Take the sets and integers
+of Proposition~\ref{prop:junction}. After \eqref{eq:cost} and
+\eqref{eq:product} the two factors have bounds $(i,Q)$ and $(P,j)$
+by \eqref{eq:drop} and restriction. Both retain the bound $S$.
+Their parameter sums are smaller, and $Y'\ne\varnothing$, so
+induction gives
+\[
+ \begin{aligned}
+ \log M(W,Y)
+ &\le K+\log M(W^1,Y')+\log M(W^0,Y')\\
+ &\le 2A\bigl(C_S(i,Q)+C_S(P,j)\bigr)
+       +K\bigl(1+e(i,Q)+e(P,j)\bigr).
+ \end{aligned}
+\]
+By Lemma~\ref{lem:words} the word counts sum to at most
+$C_S(P,Q)-1$. We also have $1+e(i,Q)+e(P,j)\le e(P,Q)$.
+If both smaller excesses vanish, this follows from $e(P,Q)\ge1$.
+If only the first is positive, $i\le P-1$ bounds it by $e(P,Q)-1$.
+If only the second is positive, $j\le Q-1$ gives the same bound.
+When both are positive their sum is
+$i+j+P+Q-2S-2\le e(P,Q)-2$ by $i+j\le S-1$.
+Thus the logarithm is at most $2A(C_S(P,Q)-1)+Ke(P,Q)$,
+which completes the induction.
+\end{proof}
+
+\begin{cor}[Height without a ladder]\label{cor:height}
+If $k\ge2$ and $E$ has no one-sided $k$-ladder, then
+\begin{equation}\label{eq:height}
+ h\log(2\lambda)
+ \le 2A(2^{k-1}-1)+(A+1+L(h,k-1))(k-2).
+\end{equation}
+\end{cor}
+
+\begin{proof}
+In a chain of length at least $k$ keep rows $1,\ldots,k$ and
+columns $0,\ldots,k$. Removing column zero leaves the ladder
+matrix. It reduces the set of earlier columns of each lower row,
+and the later columns of every upper row still lie in its right
+cone. Thus absence of the ladder bounds all three lengths on the
+full tree by $S=k-1$. Apply Proposition~\ref{prop:recurrence}
+with $P=Q=S$. Every word of length less than $S$ is counted, so
+$C_S(S,S)=2^S-1$ and $e_S(S,S)=S-1$. By \eqref{eq:full} the
+full mass is $(2\lambda)^h$. Taking logarithms gives \eqref{eq:height}.
+\end{proof}
+
+\section{The uniform constant and the asymptotic bound}\label{sec:estimates}
+
+We prove Theorem~\ref{thm:main} by comparing the two terms in
+\eqref{eq:height}. At heights proportional to $2^k$ the second
+term grows only polynomially in $k$. The leading coefficient after
+division by $\log(2\lambda)$ is $A_\lambda/\log(2\lambda)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It suffices to work at the least integer height in each assertion.
+For $h'\ge h$ extend each length-$h$ leaf $\eta$ to
+$\widehat\eta=\eta 0^{h'-h}$. A relation $E'$ at height $h'$
+restricts to $E(\sigma,\eta)=E'(\sigma,\widehat\eta)$ for
+$\sigma\in\D_h$. Since $|\sigma b|\le h$, the prefix condition
+$\sigma b\pref\eta$ is equivalent to $\sigma b\pref\widehat\eta$.
+Thus the restriction is a Hodges tree relation and every one-sided
+ladder lifts with both cone conditions preserved.
+For $k=1$ the root and $10^{h-1}$ already give a one-sided ladder.
+
+For $k\ge2$ we use two elementary estimates. Whenever
+$u\ge\max\{k,d+1\}$, with $d$ from Notation~\ref{not:cost} and
+$S=k-1$, we have $\ceil{\log k}\le k\le u$,
+$N=1+(k-1)d\le1+(u-1)^2\le u^2$ and $(k-1)(d+1)\le u^2$.
+Hence
+\begin{equation}\label{eq:polynomial}
+ L(h,k-1)\le2u+2u^4\le4u^4,\qquad
+ n\le2^{n/8}\quad\text{for all integers }n\ge64.
+\end{equation}
+For the second estimate, $64\le n\le71$ gives $2^{n/8}\ge256>71$.
+The induction in increments of eight uses
+$n+8\le2n\le2^{(n+8)/8}$.
+
+\smallskip
+\noindent\textbf{Step 1.}
+A fixed discount gives the bound for every $k$.
+Suppose a relation of height $h=2^{60+k}$ omits a one-sided
+$k$-ladder. Take $\lambda=1/\sqrt2$. Then $\log(2\lambda)=1/2$
+and $A=\log(1+\sqrt2)<3/2$, since $\sqrt2<3/2$ gives
+$(1+\sqrt2)^2=3+2\sqrt2<6<8$. Writing $L=L(h,k-1)$,
+\eqref{eq:height} gives $h/2<A2^k+(A+1+L)k$.
+Here $d=k+61$, since $2^{k+60}<h+1\le2^{k+61}$.
+With $u=k+62$, \eqref{eq:polynomial} gives
+\[
+ 2^{60+k}<3\cdot2^k+(5+2L)k
+ \le3\cdot2^k+(5+8u^4)u\le3\cdot2^k+13u^5.
+\]
+Since $2^{60}-3\ge2^{59}$, we get $2^{u-3}=2^{59+k}<13u^5$.
+But $u\ge64$ gives
+$2^u<104u^5<2^7u^5\le2^{7+5u/8}\le2^u$,
+where $7\le3u/8$. This contradiction proves the uniform bound.
+
+\smallskip
+\noindent\textbf{Step 2.}
+Moving the discount towards $1/2$ gives every leading constant
+greater than $2$. It suffices to treat $0<\epsilon\le1$, since
+$k_\epsilon=k_1$ for $\epsilon>1$ and the required height increases.
+Let $k\ge k_\epsilon$ and suppose a relation at height
+$h=\ceil{(2+\epsilon)2^k}$ omits the ladder.
+Put $x=\epsilon/8$ and $\lambda=(1+x)/2$. Then $2\lambda=1+x$
+and $\lambda/(1-\lambda)=(1+x)/(1-x)\le9/7<2$, so $0<A<1$.
+
+Bounding each integrand by its value at the right endpoint gives
+\[
+ -\ln(1-x)=\int_0^x\frac{dt}{1-t}\le\frac{x}{1-x},
+ \qquad
+ \ln(1+x)=\int_0^x\frac{dt}{1+t}\ge\frac{x}{1+x}.
+\]
+Consequently
+\[
+ \frac{A}{\log(1+x)}
+ =1+\frac{-\ln(1-x)}{\ln(1+x)}
+ \le1+\frac{1+x}{1-x}
+ =\frac{2}{1-x}\le2+\frac{\epsilon}{2}.
+\]
+The last inequality follows by expanding
+$(2+\epsilon/2)(1-\epsilon/8)=2+\epsilon/4-\epsilon^2/16\ge2$.
+The ratio is at least $2$ since $(1-x)(1+x)\le1$, so it tends
+to $2$ as $x$ decreases to zero.
+
+Since $h\le3\cdot2^k+1$, we have $h+1\le4\cdot2^k$ and $d\le k+2$.
+Set $u=k+3$. By \eqref{eq:height} and \eqref{eq:polynomial},
+\[
+ (2+\epsilon)2^k\le h
+ <(2+\epsilon/2)2^k+\frac{(2+4u^4)k}{\log(1+x)} .
+\]
+The function $f(t)=\log(1+t)$ satisfies
+$f''(t)=-1/((1+t)^2\ln 2)<0$ on $[0,1]$.
+Its graph lies above the chord from $(0,0)$ to $(1,1)$, so
+$\log(1+x)\ge x=\epsilon/8$. Since $(2+4u^4)k\le6u^5$,
+we obtain $(\epsilon/2)2^k<48u^5/\epsilon$, or
+$2^k<96u^5/\epsilon^2$.
+Now $k\ge61$, so $u\ge64$ and
+$96u^5<2^{7+5(k+3)/8}=2^{71/8+5k/8}$ by \eqref{eq:polynomial}.
+Taking logarithms yields $3k<71+16\log(1/\epsilon)$, contrary to
+$k\ge\floor{(71+16\log(1/\epsilon))/3}+1$.
+
+\smallskip
+\noindent\textbf{Step 3.}
+Proposition~\ref{prop:reduction} transfers both heights to functions.
+For any $(t,2\delta)$-tree, the relation at the midpoint cut
+has a one-sided $k$-ladder by the binary bounds just proved.
+The row thresholds from the reduction give a $(k,\delta)$-ladder.
+Thus $T(k)\le2^{60+k}$ for every $k$, and
+$T(k)\le\ceil{(2+\epsilon)2^k}$ for $k\ge k_\epsilon$.
+Dividing by $2^k$ and taking the upper limit gives at most
+$2+\epsilon$ for every $\epsilon>0$, as required.
+\end{proof}
+
+\appendix
+\section{The mass at a fixed discount}\label{sec:fixed}
+
+We give the quantitative comparisons for the choice $\lambda=1/\sqrt2$
+in Section~\ref{sec:estimates} and deduce a criterion for extending
+a specified chain across a junction. Throughout this appendix put
+$\gamma=\log(1+\sqrt2)=A_\lambda\simeq1.2716$.
+
+\begin{defn}[Embedded height]\label{defn:rank}
+A proper embedding of height $r\ge0$ in $(x,W,Y)$ is a map
+$\psi\colon\D_r\cup\F_r\to\D_h\cup\F_h$ sending rows to
+$W\cap\Rows(x)$ and leaves to $Y\cap\Cone(x)$ such that
+\[
+ \sigma b\pref\tau\quad\Longrightarrow\quad
+ \psi(\sigma)b\pref\psi(\tau).
+\]
+Write $\rk_x(W,Y)$ for the greatest such height, or $-1$ if the
+cone misses $Y$. For a row set $J$, let $\rk(J)$ be the largest
+$s\ge0$ admitting a map $\D_s\to J$ satisfying the same prefix rule.
+For $\eta\in\Cone(x)$ put
+$n_J^x(\eta)=|\{i\mid |x|\le i<h,\ \eta|_i\in J\}|$.
+Write $\E_x$ for the uniform average over $\Cone(x)$.
+\end{defn}
+
+\begin{prop}[Deletion and embedded height]\label{prop:comparison}
+Let $H=h-|x|$. The mass satisfies the following estimates, also
+for $h=0$.
+\begin{enumerate}
+\item For $Y=\bigcup_{\ell=1}^qY_\ell$ with $q\ge1$,
+$m_x(W,Y)\le\sum_{\ell=1}^q m_x(W,Y_\ell)$.
+For positive mass the logarithm is at most
+$\log q+\max_\ell\log m_x(W,Y_\ell)$.
+\item The deletion estimate is
+\begin{equation}\label{eq:deletion}
+ m_x(W,Y)\ge\E_x\bigl[\ind_Y(\eta)2^{n_W^x(\eta)/2}\bigr].
+\end{equation}
+If $\Rows(x)\subseteq W$, the right side is
+$2^{H/2}|Y\cap\Cone(x)|/2^H$, with equality for the full leaf set.
+\item For $r=\rk_x(W,Y)\ge0$,
+\begin{equation}\label{eq:rank}
+ 2^{r/2}\le m_x(W,Y)\le(1+\sqrt2)^r.
+\end{equation}
+Moreover $\rk_x(J,\F_h)=\rk(J\cap\Rows(x))$, and hence
+$\E_x[2^{n_J^x(\eta)/2}]\le m_x(J,\F_h)
+ \le(1+\sqrt2)^{\rk(J\cap\Rows(x))}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+For two leaf sets the indicator of their union is at most the sum
+of their indicators. Each child option preserves this inequality
+under induction. At an allowed branching the discounted sum of the
+two child bounds is the sum of the discounted sums for the two sets,
+each bounded by its parent mass. Taking the maximum proves
+subadditivity. Iteration and bounding the sum by $q$ times its
+largest summand give the logarithmic estimate.
+
+For \eqref{eq:deletion} replace the maximum at each allowed row
+by the discounted sum and at every other row by the arithmetic mean.
+Both replacements give lower bounds. The coefficient of a leaf is
+the product of the factors $1/\sqrt2$ at the $n=n_W^x(\eta)$
+allowed rows and $1/2$ at the other $H-n$ rows. It is
+$2^{-n/2}2^{-(H-n)}=2^{-H}2^{n/2}$. Summing over the allowed
+leaves proves the formula. When all rows are available $n=H$,
+and \eqref{eq:full} gives equality for all leaves together.
+
+Write $r_z=\rk_z(W,Y)$. At leaves the ranks are $0$ on $Y$ and
+$-1$ elsewhere. At a row take the maximum of the child ranks,
+allowing also $1+\min(r_{z0},r_{z1})$ when $z\in W$ and both
+child ranks are nonnegative. To see the recursion, an embedding
+of height zero, or one rooted strictly below $z$, lies in a single
+child. An embedding rooted at $z$ of positive height restricts to
+two embeddings of height one less. Conversely, truncate the two
+child embeddings to the smaller height $s$ and put $z$ above them.
+In truncating height $r'$ to $s$, keep the rows of depth less than
+$s$ and send a new leaf $\sigma$ to the old image of
+$\sigma0^{r'-s}$. This preserves each prescribed next bit and
+keeps the terminal images in $Y$. The two images extend $z0$ and
+$z1$, so adjoining $z$ preserves the prefix rule at the root.
+
+In an embedding of height $r$, the image of a string $\sigma$ has
+mass at least $2^{(r-|\sigma|)/2}$. This holds at the leaves, and
+at each row the two child images lie in opposite cones, so the
+discounted sum multiplies the common lower bound by $\sqrt2$.
+Monotonicity along the path from $x$ gives the lower bound in
+\eqref{eq:rank}.
+
+For the upper bound put $B=1+\sqrt2$, so $(B+1)/\sqrt2=B$.
+Induct from the leaves, treating empty cones as mass zero.
+When a child attains the parent mass, its rank is at most the
+parent rank. Otherwise both children are positive and the parent
+branches. For unequal child ranks $s<t$ the mass is at most
+$(B^t+B^s)/\sqrt2\le B^{t-1}(B+1)/\sqrt2=B^t$.
+For equal ranks $s$ it is at most $\sqrt2 B^s<B^{s+1}$, and the
+parent rank is at least $s+1$.
+
+Finally a proper embedding restricts to a map on the rows.
+Conversely, for a row map $\theta$ of height $s\ge1$, send each
+terminal string $\sigma b$ to
+$\theta(\sigma)b0^{h-|\theta(\sigma)|-1}$. The final bit choice
+satisfies the rule at $\sigma$, and every earlier required prefix
+is already a prefix of $\theta(\sigma)$. Height zero uses any leaf
+in the cone. This proves the rank identity. Taking $W=J$ and
+$Y=\F_h$ in \eqref{eq:deletion} and \eqref{eq:rank} gives the
+last estimate.
+\end{proof}
+
+\begin{rem}\label{rem:density}
+With all rows available, retaining a fraction $p>0$ of the leaves
+costs at most $\log(1/p)$ in logarithmic mass by \eqref{eq:deletion}.
+For example, the leaves with at most $\floor{h/2}$ ones have density
+at least $1/2$ by bit complementation. Their embedded height is
+$\floor{h/2}$. The all-ones path in an embedding of height $r$
+forces at least $r$ distinct ones in the image of its terminal
+leaf, giving the upper bound. Conversely, extending each leaf at
+depth $\floor{h/2}$ by zeros realizes this height.
+\end{rem}
+
+\begin{cor}[Pure chains and a prescribed opposite chain]\label{cor:fixed}
+If $(x,W,Y)$ contains no lower $(P+1)$-chain and no upper
+$(Q+1)$-chain, for integers $P,Q\ge0$, then
+\begin{equation}\label{eq:pure}
+ \log m_x(W,Y)\le 2\gamma\left(\binom{P+Q}{P}-1\right).
+\end{equation}
+Thus a strict reverse inequality forces at least one of these chains.
+
+Let $u$ be a row with $|u|\le h-2$. Let $\armA$ denote a lower
+$a$-chain on the left with rows $\sigma_i$ and columns
+$\eta_0,\ldots,\eta_a$, and let $\armB$ denote an upper $b$-chain
+on the right with rows $\tau_i$ and columns $\xi_0,\ldots,\xi_b$.
+Here left and right restrict both rows and columns to $u0$ and
+$u1$, respectively. In each of the following assertions only the
+indicated chain is prescribed.
+\begin{enumerate}
+\item Given $\armA$ with $a\ge0$, put
+\[
+ \begin{aligned}
+ W_A&=\{\tau\in\Rows(u1)\mid E(\tau,\eta_j)=0\ \forall j\},\\
+ Y_A&=\{\xi\in R(u)\mid E(\sigma_i,\xi)=1\ \forall i\}.
+ \end{aligned}
+\]
+For $b\ge1$, assume $(u1,W_A,Y_A)$ has no lower $(P+1)$-chain and
+$\log m_{u1}(W_A,Y_A)>2\gamma(\binom{P+b-1}{P}-1)$.
+Then an upper $\armB$ exists there, and the rows
+$\sigma_1,\ldots,\sigma_a,u,\tau_1,\ldots,\tau_b$
+give a one-sided $(a+1+b)$-chain. The logarithm in this criterion
+is at least
+$\log\E_{u1}[\ind_{Y_A}(\xi)2^{n_{W_A}^{u1}(\xi)/2}]$.
+\item Given $\armB$ with $b\ge0$, put
+\[
+ \begin{aligned}
+ W^B&=\{\sigma\in\Rows(u0)\mid E(\sigma,\xi_j)=1\ \forall j\},\\
+ Y^B&=\{\eta\in L(u)\mid E(\tau_i,\eta)=0\ \forall i\}.
+ \end{aligned}
+\]
+For $a\ge1$, assume $(u0,W^B,Y^B)$ has no upper $(Q+1)$-chain
+and $\log m_{u0}(W^B,Y^B)>2\gamma(\binom{a-1+Q}{Q}-1)$.
+Then a lower $\armA$ exists there, giving a one-sided
+$(a+1+b)$-chain in the same row order.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+Restrict to $x$ by \eqref{eq:full} and choose
+$S\ge\max\{1,P+Q,|\D_h|\}$. Rows in a chain are distinct by
+their different entries, so $V\le S$. Truncation gives the two
+pure bounds. In Proposition~\ref{prop:recurrence} the excess
+vanishes, and the unrestricted word count is
+$\binom{P+Q}{P}-1$. This follows by adding one to the first-letter
+recursion in Lemma~\ref{lem:words} to obtain Pascal's identity
+with both boundary values equal to one. This proves \eqref{eq:pure}.
+At height zero the mass is at most one directly.
+
+On the right use \eqref{eq:pure} with bounds $(P,b-1)$.
+The excluded lower chain forces an upper $b$-chain under the strict
+mass inequality. Its rows read all $\eta_j$ as $0$ by $W_A$,
+and its columns are read as $1$ by all $\sigma_i$ by $Y_A$.
+The expectation bound is \eqref{eq:deletion}, where
+$n_{W_A}^{u1}$ counts rows along the right path reading all of
+$\armA$'s columns as $0$.
+
+On the left use $(a-1,Q)$ and
+$\binom{a-1+Q}{a-1}=\binom{a-1+Q}{Q}$.
+The excluded upper chain forces a lower $a$-chain.
+Here $W^B$ gives the ones on the right columns and $Y^B$ gives
+the zeros on the left columns. In either case place all $\eta_j$
+before all $\xi_j$ as in \eqref{eq:join}. The lower rows keep
+their earlier columns, $u$ separates the cones, and the upper rows
+keep their final columns. A prescribed chain of length zero supplies
+just its single column in this order.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem[CT26]{CT26}
+G.~Conant and C.~Terry,
+\emph{Encoding orders and trees in real-valued functions},
+\href{https://arxiv.org/abs/2607.21761v1}{arXiv:2607.21761v1} (2026).
+
+\bibitem[MT26]{MT26}
+\emph{Real-valued functions with a tree of height $O(2^k)$ have a
+ladder of length $k$}, Open problems in model theory, version~1,
+27 December 2026, \url{https://model-theory.github.io/papers/P0144/}.
+
+\end{thebibliography}
+
+
+\end{document}

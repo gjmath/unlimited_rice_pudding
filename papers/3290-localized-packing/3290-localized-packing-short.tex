@@ -1,0 +1,679 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\hypersetup{
+ pdftitle={Single-subspace localized packing at VC2 dimension one},
+ pdfsubject={Shortened manuscript with sharpened all-errors lower bound}
+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\VC}{\operatorname{VC}_2}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Pack}{\mathsf P_{p,k}}
+\DeclareMathOperator{\rad}{rad}
+\allowdisplaybreaks[1]
+
+\title[Single-subspace localized packing]{Single-subspace localized packing at VC$_2$ dimension one}
+\date{10 December 2026}
+\subjclass[2020]{Primary 11B30, 05D40; Secondary 11T06}
+\keywords{Localized packing, VC$_2$ dimension, quadratic factors, codimension}
+
+\begin{document}
+\begin{abstract}
+We give lower bounds for single-subspace localized packing by translates in
+finite vector spaces over an odd prime field. Writing
+$L=\log_p(1/\epsilon)$, we show that sets of VC$_2$ dimension at most one
+force codimension at least $L^2+L\log_p L-O_p(L)$ for all sufficiently small
+$\epsilon$, for every finite representative budget independent of the ambient
+dimension. This refutes the bound with a fixed constant inside the squared
+logarithm in Terry--Wolf's localized packing conjecture.
+Two tagged quadratic zero sets of VC$_2$ dimension at most two force
+codimension at least $2L^2-O_p(L)$. The proofs combine expanding families of
+symmetric matrices with rigidity of close quadratic zero sets. A
+random-projection avoidance argument gives the additional term for a single
+pencil.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Throughout, $p$ is an odd prime and all vector spaces are over $\Fp$.
+Following \cite[Definition~2.5]{TW26}, a set $A\subseteq G=\Fp^n$
+has $\VC(A)\ge k$ if there are $a_1,\ldots,a_k,b_1,\ldots,b_k\in G$
+and $c_S\in G$ for every $S\subseteq[k]^2$ such that
+\[
+ a_i+b_j+c_S\in A\quad\Longleftrightarrow\quad(i,j)\in S.
+\]
+The dimension is the largest such $k$, or zero if none exists.
+
+We parameterize the conclusion of the single-subspace packing theorem
+\cite[Theorem~1.4]{TW26}. For $x\in G$, write $A-x=\{a-x:a\in A\}$.
+
+\begin{definition}\label{def:packing}
+For integers $k,R\ge1$, $D\ge0$, and $0<\epsilon<1$, let
+$\Pack(\epsilon;R,D)$ mean that for all sufficiently large $n$ and
+every $A\subseteq G=\Fp^n$ with $\VC(A)<k$, there are
+$g_1,\ldots,g_r\in G$, $1\le r\le R$, such that every $x\in G$
+admits a subspace $H_x\le G$ of codimension at most $D$ and a collection
+$\Omega_x\subseteq G/H_x$ satisfying
+\begin{equation}\label{eq:packing}
+ \left|\bigcup_{C\in\Omega_x}C\right|\ge(1-\epsilon)|G|,
+ \qquad
+ \min_{i\in[r]}|((A-x)\triangle(A-g_i))\cap C|
+ <\epsilon|C|
+ \quad(C\in\Omega_x).
+\end{equation}
+The dimension threshold may depend on $p,k,\epsilon,R,D$.
+\end{definition}
+
+Terry--Wolf conjecture that this property holds with
+$R\le\epsilon^{-O_{p,k}(1)}$ and
+$D\le\log_p^2(O_{p,k}(\epsilon^{-1}))$
+\cite[Conjecture~1.5]{TW26}. The placement of the constant inside the
+logarithm is essential. Our first theorem gives an obstruction already
+at VC$_2$ dimension one.
+
+\begin{theorem}[Single pencil]\label{thm:single}
+For an integer $m\ge p^6$, put
+\[
+ \epsilon_m=\frac{p^{-m}}4,\qquad
+ b_m=m+\lfloor\log_p m\rfloor-6,\qquad
+ d_m=(m-1)(b_m+1).
+\]
+For every integer $R\ge1$ and all sufficiently large $n$, there is
+$A\subseteq G=\Fp^n$ with $\VC(A)\le1$ such that every list of at most
+$R$ representatives has a translate $x$ for which
+\eqref{eq:packing}, at error $\epsilon_m$, fails for every common
+subspace of codimension less than $d_m$.
+
+Consequently, suppose $k\ge2$ and $\Pack(\epsilon;R,D)$ holds for a finite
+$R$. If $m=\lfloor\log_p(1/(4\epsilon))\rfloor$ satisfies $m\ge p^6$, then
+\begin{equation}\label{eq:single-bound}
+ \begin{split}
+ D&\ge(m-1)\bigl(m+\lfloor\log_p m\rfloor-5\bigr)\\
+  &\ge m^2+m\log_p m-7m-\log_p m+6.
+ \end{split}
+\end{equation}
+In particular, for $L=\log_p(1/\epsilon)$,
+\begin{equation}\label{eq:single-asymptotic}
+ D\ge L^2+L\log_p L-O_p(L)
+\end{equation}
+for every sufficiently small $\epsilon$.
+\end{theorem}
+
+For fixed $C>0$, $(\log_p(C/\epsilon))^2=L^2+O_{p,C}(L)$.
+Thus \eqref{eq:single-asymptotic} refutes the conjectured codimension bound,
+even if the representative budget is any finite function of $\epsilon$
+independent of the ambient dimension.
+
+\begin{theorem}[Two tagged pencils]\label{thm:two-tag}
+Let $m\ge2$ be an integer and $0<\epsilon\le p^{-m-1}/10$.
+For every integer $R\ge1$ and all sufficiently large $n$, there are homogeneous
+quadratic maps $Q_0,Q_1:\Fp^n\to\Fp^m$ such that
+\[
+ A=\bigl(\{0\}\times Q_0^{-1}(0)\bigr)
+   \cup\bigl(\{1\}\times Q_1^{-1}(0)\bigr)
+ \subseteq\Fp\oplus\Fp^n
+\]
+has $\VC(A)\le2$, and every list of at most $R$ representatives has a
+translate $x=(0,x')$ for which no common subspace of codimension less
+than $2m(m-1)$ satisfies \eqref{eq:packing}. This remains true with
+weak local disagreement $\le\epsilon|C|$.
+
+Consequently, if $k\ge3$, $0<\epsilon\le p^{-3}/10$, and
+$\Pack(\epsilon;R,D)$ holds for finite $R$, then
+\[
+ D\ge2m_\epsilon(m_\epsilon-1),\qquad
+ m_\epsilon=\left\lfloor\log_p\frac1{10p\epsilon}\right\rfloor.
+\]
+In particular, $D\ge2L^2-O_p(L)$.
+\end{theorem}
+
+Both obstructions require one common subspace for the good cosets of a
+fixed translate. They do not address packing with varying subspaces
+\cite[Theorem~1.3]{TW26}. It remains open whether the single-subspace
+formulation admits $D=O_{p,k}(L^2)$ with a representative budget polynomial
+in $1/\epsilon$.
+
+The proof has three ingredients. High-rank quadratic zero sets are rigid
+on cosets of bounded codimension. Expanding matrix families convert this
+rigidity into dimension constraints. For one pencil, a projection argument
+shows that these constraints leave too many points unmatched; for two
+pencils, joint expansion suffices.
+
+\section{Quadratic estimates and rigidity}
+
+For symmetric matrices $M_1,\ldots,M_m$ on $G=\Fp^n$, write
+\[
+ Q(z)=(z^\top M_tz)_{t=1}^m,\qquad
+ \beta(u,v)=(u^\top M_tv)_{t=1}^m,\qquad
+ r_Q=\min_{a\in\Fp^m\setminus\{0\}}\rank\left(\sum_ta_tM_t\right).
+\]
+This is the rank convention of \cite[Definition~2.6]{TW26}.
+We use the standard dot product, so $\dim H^\perp=\codim H$.
+Polarization gives
+\begin{equation}\label{eq:polarization}
+ Q(u+v)=Q(u)+2\beta(u,v)+Q(v).
+\end{equation}
+More generally, for $q(z)=z^\top Nz+\lambda\cdot z+\kappa$ with $N$ symmetric,
+\begin{equation}\label{eq:rectangle}
+ \begin{split}
+ &q(u+v+c)-q(u+v'+c)-q(u'+v+c)+q(u'+v'+c)\\
+ &\hspace{35mm}=2(u-u')^\top N(v-v').
+ \end{split}
+\end{equation}
+The rectangle sum is independent of $c$.
+
+The next estimate is the affine version of the quadratic atom count
+in \cite[Lemma~2.8]{TW26}. We retain the short proof because we will
+apply it to pencils translated by different vectors.
+
+\begin{lemma}[Affine quadratic counts]\label{lem:counts}
+Let $f=(f_1,\ldots,f_q):\Fp^n\to\Fp^q$, where
+$f_j(z)=z^\top N_jz+\lambda_j\cdot z+\kappa_j$ and the $N_j$ are symmetric.
+Suppose every nonzero combination of the $N_j$ has rank at least $r$.
+For an affine subspace $C=c+H$ of codimension $s$ and any $a\in\Fp^q$,
+\[
+ \left|\frac{|\{z\in C:f(z)=a\}|}{|C|}-p^{-q}\right|
+ \le p^{-(r-2s)/2}.
+\]
+\end{lemma}
+\begin{proof}
+By \cite[Lemma~5.2]{TW26}, restriction of each quadratic part to $H$
+has rank at least $r-2s$. If $B$ has rank $\rho$ on $H$, differencing
+and character orthogonality give, for every linear $\ell$,
+\[
+ \left|\mathbb E_{h\in H}
+  e^{2\pi i(B(h,h)+\ell(h))/p}\right|^2
+ \le\frac{|\rad B|}{|H|}=p^{-\rho}.
+\]
+Indeed, after squaring, the inner character sum in the base point
+vanishes unless the difference lies in $\rad B$.
+Expanding the indicator of $f(z)=a$ in characters of $\Fp^q$ and
+applying this bound to its nontrivial terms proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:quadratic-vc}
+The common zero set of any finite family of affine quadratic polynomials
+has VC$_2$ dimension at most one.
+\end{lemma}
+\begin{proof}
+In a shattered $2\times2$ grid, the full pattern makes the
+coordinatewise rectangle sum \eqref{eq:rectangle} zero.
+The pattern with one corner missing then makes the value at that corner
+zero as well, a contradiction.
+\end{proof}
+
+\begin{lemma}[Rigidity on a coset]\label{lem:rigidity}
+Let $A=Q^{-1}(0)$ and let $C=c+H$, where $\codim H=s$.
+If $r_Q\ge2s+2m+6$ and
+\[
+ |((A-x)\triangle(A-g))\cap C|<\frac{10}{9}p^{-m}|C|,
+\]
+then $Q(z+x)=Q(z+g)$ for every $z\in C$, and
+$M_t(x-g)\in H^\perp$ for all $t$.
+\end{lemma}
+\begin{proof}
+Put $B_u=\{z\in C:Q(z+u)=0\}$ and
+$\eta=p^{-(r_Q-2s)/2}\le p^{-m}/27$.
+Lemma~\ref{lem:counts} gives $|B_x|,|B_g|\ge(p^{-m}-\eta)|C|$.
+The difference $\Delta(z)=Q(z+x)-Q(z+g)$ is affine-linear.
+If it is a nonzero constant on $C$, then $B_x\cap B_g=\varnothing$.
+If it is nonconstant, the zero set $J$ of a nonconstant coordinate
+is an affine hyperplane in $C$, and
+\[
+ |B_x\cap B_g|\le|B_g\cap J|
+ \le p^{-m}|J|+p^{-(r_Q-2(s+1))/2}|J|
+ =(p^{-m-1}+\eta)|C|.
+\]
+Thus, unless $\Delta\equiv0$,
+\[
+ |B_x\triangle B_g|
+ \ge\bigl(2(1-p^{-1})p^{-m}-4\eta\bigr)|C|
+ \ge\frac{32}{27}p^{-m}|C|,
+\]
+contrary to the hypothesis. Finally, $\Delta\equiv0$ implies
+$2\beta(h,x-g)=\Delta(z+h)-\Delta(z)=0$ for every $h\in H$.
+\end{proof}
+
+\section{Expanding symmetric matrix families}
+
+\begin{lemma}\label{lem:expansion}
+Let $q\ge2$, $h_0\ge1$, and $n\ge2qh_0^2+h_0+4$ be integers.
+There are symmetric $n\times n$ matrices $M_1,\ldots,M_q$ such that
+\[
+ \rank\left(\sum_ta_tM_t\right)\ge\lceil n/2\rceil
+ \quad(a\in\Fp^q\setminus\{0\}),
+\]
+and
+\begin{equation}\label{eq:expansion}
+ \dim\left(\sum_tM_tU\right)\ge(q-1)\dim U
+ \qquad(1\le\dim U\le h_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the $M_t$ independently and uniformly from $\Sym_n(\Fp)$.
+There are at most $3p^{j(n-j)}$ subspaces of dimension $j$:
+the Gaussian binomial formula gives the factor
+$\prod_{\ell\ge1}(1-p^{-\ell})^{-1}
+\le e^{3/(2(p-1))}<3$.
+For independent $z_1,\ldots,z_j$, the map
+$N\mapsto(Nz_i)_i$ on $\Sym_n(\Fp)$ has image dimension
+$jn-\binom j2$.
+Indeed, after a congruence its kernel is the space of symmetric matrices
+supported on the final $(n-j)\times(n-j)$ block.
+Its image is uniform when $N$ is uniform.
+
+For fixed $a\ne0$, the combination $M_a=\sum_ta_tM_t$ is uniform.
+Set $k=\lfloor n/2\rfloor+1$. If $\rank M_a<\lceil n/2\rceil$,
+its kernel contains a $k$-space. Hence the probability that any such
+combination has low rank is at most
+\[
+ 3p^{q+k(n-k)-kn+\binom k2}
+ =3p^{q-k(k+1)/2}
+ \le3p^{q-n^2/8}\le\frac13.
+\]
+Here $n\ge2q+5$ implies $n^2\ge8q+16$.
+
+Fix $1\le h\le h_0$ and put $D_h=(q-1)h-1$.
+Failure of \eqref{eq:expansion} at an $h$-space $U$ means that all
+$M_tU$ lie in some $D_h$-space $P'$.
+For a fixed pair $(U,P')$, the probability is at most
+$p^{q(hD_h-hn+\binom h2)}$.
+Counting both subspaces gives failure probability at most
+\[
+ 9p^{h(n-h)+D_h(n-D_h)+q(hD_h-hn+\binom h2)}.
+\]
+The exponent equals
+\[
+ -n+\left(\frac{3q}{2}-2\right)h^2
+     +\left(\frac q2-2\right)h-1
+ \le -n+2qh_0^2\le-h_0-4.
+\]
+Summing over $h$ gives at most $9h_0p^{-h_0-4}\le1/27$.
+The two failure probabilities sum to less than one.
+\end{proof}
+
+\section{Avoidance by projection}
+
+\begin{lemma}[Avoidance in a restricted map space]\label{lem:avoidance}
+Let \(p\) be an odd prime, let \(m\ge p^6\) be an integer, and put
+\[
+ b=m+\lfloor\log_p m\rfloor-6,\qquad K=4p^{b-m+4}.
+\]
+Let \(E,O\) be vector spaces over \(\mathbb F_p\) with
+\(m-1\le d=\dim E\le b\) and \(\dim O=m\).
+Let \(\ell\in E^*\), let \(Y\subset E\) satisfy \(\ell(y)=1\) for every
+\(y\in Y\), and let \(a:Y\to O\) be arbitrary.
+Suppose \(\mathcal L\le\operatorname{Hom}(E,O)\) satisfies
+\[
+ \dim(\mathcal L|_U)\ge(m-1)\dim U\qquad(U\le E),
+ \quad
+ \mathcal L|_U=\{F|_U:F\in\mathcal L\}.
+\]
+For uniform \(T\in\mathcal L\),
+\[
+ \mathbb P[Ty\ne a(y)\text{ for every }y\in Y]
+ \ge \tfrac12p^{-K}>\tfrac14p^{-m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a uniform three-dimensional \(P\le O\), independently of \(T\), and set
+\[
+ \pi:O\to O/P,\qquad \overline T=\pi T,\qquad
+ S=\{y\in Y:\overline Ty=\pi a(y)\}.
+\]
+For independent \(y_1,\ldots,y_h\in Y\), the possible restrictions of \(\overline T\)
+to their span have codimension at most \(h\) in
+\(\operatorname{Hom}(\langle y_1,\ldots,y_h\rangle,O/P)\).
+The conditional distribution is uniform on this image, so
+\begin{equation}\label{eq:projected-survival}
+ \mathbb P[y_1,\ldots,y_h\in S\mid P]\le p^{-(m-4)h}.
+\end{equation}
+Since every \(y\in Y\) is nonzero,
+\(\mathbb E|S|\le p^{d-m+4}\le K/4\), and hence
+\(\mathbb P(|S|>K)\le1/4\).
+
+Let \(F_2\) be the event that \(|S|\le K\) but \(a|_S\) has no linear
+extension to \(\langle S\rangle\).
+This event supplies an independent subset
+\(\{y_1,\ldots,y_h\}\subset S\), \(h\le K\), and coefficients \(c_i\) such that
+\[
+ y=\sum_i c_i y_i\in S,\qquad
+ 0\ne\delta=a(y)-\sum_i c_i a(y_i)\in P.
+\]
+Order each independent subset canonically. There are at most \(p^{dh}/h!\)
+such subsets and \(p^h\) coefficient vectors. For each fixed nonzero \(\delta\),
+\(\mathbb P(\delta\in P)=(p^3-1)/(p^m-1)\le2p^{3-m}\).
+Combining this with \eqref{eq:projected-survival} and averaging over \(P\) gives
+\begin{equation}\label{eq:extension-error}
+ \mathbb P(F_2)\le
+ 2p^{3-m}\sum_{h=1}^K\frac{p^{(d-m+5)h}}{h!}.
+\end{equation}
+
+For fixed \(P\), the space
+\(\mathcal L_P=\mathcal L\cap\operatorname{Hom}(E,P)\)
+has codimension at most \(d\) in \(\operatorname{Hom}(E,P)\), by the hypothesis
+with \(U=E\).
+For \(\mu\in P^*\) put
+\[
+ B_\mu=\{u\in E:\mu(Fu)=0\text{ for all }F\in\mathcal L_P\}.
+\]
+If \(\mu_1,\mu_2,\mu_3\) is a basis of \(P^*\), the evaluation functionals
+\(F\mapsto\mu_i(Fu)\), \(u\in B_{\mu_i}\), give a direct sum of subspaces in
+the annihilator of \(\mathcal L_P\) in \(\operatorname{Hom}(E,P)^*\).
+Indeed, test a linear relation on maps with image in each dual basis
+direction of \(P\). Thus \(\sum_i\dim B_{\mu_i}\le d\).
+Choose \(\lambda=\lambda(P)\) with \(B=B_\lambda\) of dimension at most \(d/3\).
+This choice depends only on \(P\).
+
+Let \(F_3\) be the event that \(|S|\le K\) and \(\langle S\rangle\cap B\ne\{0\}\).
+Conditional on \(P\), the number of ordered independent \(h\)-tuples whose
+span meets \(B\) nontrivially is at most \(p^h|B|p^{d(h-1)}\):
+choose a nonzero coefficient vector \(c\), the vector \(\sum_i c_i y_i\in B\),
+and all entries except one whose coefficient is nonzero.
+The condition is invariant under permutation, so divide this count by \(h!\)
+to count independent subsets. By \eqref{eq:projected-survival},
+\begin{equation}\label{eq:obstruction-error}
+ \mathbb P(F_3\mid P)\le
+ p^{-2d/3}\sum_{h=1}^K\frac{p^{(d-m+5)h}}{h!}.
+\end{equation}
+
+Our parameters satisfy
+\[
+ b\ge m,\qquad K=4p^{\lfloor\log_p m\rfloor-2}\le4m/p^2\le m-1,
+ \qquad p^{d-m+5}\le m/p.
+\]
+Moreover \(e^{m/p}\le p^{m/3}\) for \(p\ge3\), so
+\[
+ \sum_{h=1}^K\frac{p^{(d-m+5)h}}{h!}
+ \le\exp(p^{d-m+5})\le p^{m/3}.
+\]
+Consequently \(\mathbb P(F_2)\le2p^{3-2m/3}\le1/8\) and
+\(\mathbb P(F_3)\le p^{(2-m)/3}\le1/8\).
+With probability at least \(1/2\), the projected data \((P,\overline T)\)
+therefore satisfy
+\[
+ |S|\le K,\qquad U:=\langle S\rangle,\qquad U\cap B=\{0\},
+ \qquad a|_S=\alpha|_S\text{ for some linear }\alpha:U\to O.
+\]
+
+Fix such data and choose a lift \(T_0\in\mathcal L\) of \(\overline T\).
+Conditionally, \(T=T_0+F\) with \(F\) uniform in \(\mathcal L_P\).
+Since \(S\) spans \(U\), the map \(g=\alpha-T_0|_U\) takes values in \(P\).
+The map
+\[
+ \rho:\mathcal L_P\to U^*,\qquad \rho(F)=(\lambda F)|_U
+\]
+is onto: any nonzero vector annihilating its image would belong to \(U\cap B\).
+Thus \(\rho(F)=\lambda g+\ell|_U\) has conditional probability
+\(p^{-\dim U}\ge p^{-K}\).
+On this event \(\lambda(Ty-a(y))=\ell(y)=1\) for \(y\in S\);
+for \(y\in Y\setminus S\), the projected values already differ.
+The avoidance probability is at least \(\tfrac12p^{-K}\), and \(K\le m-1\)
+gives the final inequality.
+\end{proof}
+
+
+\section{The single-pencil bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+Fix $m\ge p^6$, write $b=b_m$, and fix $R$.
+It suffices to take
+\begin{equation}\label{eq:single-ambient}
+ \begin{split}
+ n\ge\max\{&
+ 2m(b+1)^2+b+5,\;
+ 4(m-1)(b+1)+8m+8,\\
+ &2R+2m+2\lceil\log_p R\rceil+2\}.
+ \end{split}
+\end{equation}
+Apply Lemma~\ref{lem:expansion} with $q=m$ and $h_0=b+1$.
+Let $Q$ be its quadratic map and $A=Q^{-1}(0)$; then
+$\VC(A)\le1$ by Lemma~\ref{lem:quadratic-vc}.
+
+Fix representatives $g_1,\ldots,g_r$, $r\le R$, and put
+$W=\operatorname{span}(g_1,\ldots,g_r)$.
+Since each nonzero $M_a=\sum_ta_tM_t$ has kernel of size at most $p^{n/2}$,
+\[
+ \left|W\cup\bigcup_{\substack{i\in[r]\\a\in\Fp^m\setminus\{0\}}}
+       (g_i+\ker M_a)\right|
+ <p^R+Rp^{m+n/2}<p^n.
+\]
+The last inequality follows from \eqref{eq:single-ambient}.
+Choose $x$ outside this union.
+Then $M_1(x-g_i),\ldots,M_m(x-g_i)$ are independent for every $i$,
+and there is $\ell\in G^*$ with $\ell(x)=1$ and $\ell(W)=0$.
+
+Suppose $H$ has codimension $s<(m-1)(b+1)$ and admits good cosets
+$\Omega$ as in \eqref{eq:packing} at error $\epsilon_m$.
+Our rank margin permits Lemma~\ref{lem:rigidity}.
+Choose a matching index $i(C)$ on each good coset, and put
+\[
+ Y=\{x-g_{i(C)}:C\in\Omega\},\qquad E=\operatorname{span}(Y),
+ \qquad d=\dim E.
+\]
+For every $y\in Y$ we have $\ell(y)=1$ and $M_ty\in H^\perp$.
+Moreover each good coset lies in the corresponding equality locus
+\[
+ Z(y)=\{z:Q(z+x)=Q(z+x-y)\}.
+\]
+Its defining affine-linear map has rank $m$ by the choice of $x$,
+so $|Z(y)|=p^{n-m}$. Coverage implies
+\[
+ |Y|\ge(1-\epsilon_m)p^m=p^m-\frac14,
+ \qquad |Y|\ge p^m.
+\]
+As $Y\subseteq\{u\in E:\ell(u)=1\}$, we obtain $d\ge m+1$.
+On the other hand, $M_tE\subseteq H^\perp$ for every $t$.
+If $d\ge b+1$, expansion of a $(b+1)$-space in $E$ contradicts
+$s<(m-1)(b+1)$. Thus $m+1\le d\le b$.
+
+For $z\in G$ define $T_z:E\to\Fp^m$ by $T_z(u)=2\beta(z,u)$,
+and let $\mathcal L$ be the image of $z\mapsto T_z$.
+A uniform $z$ gives a uniform element of $\mathcal L$.
+For every $U\le E$,
+\[
+ \dim(\mathcal L|_U)=\dim\left(\sum_tM_tU\right)\ge(m-1)\dim U,
+\]
+since the evaluation map has kernel $(\sum_tM_tU)^\perp$.
+Set $a(y)=Q(x-y)-Q(x)$. By \eqref{eq:polarization},
+$z\in Z(y)$ exactly when $T_zy=a(y)$.
+Lemma~\ref{lem:avoidance} therefore leaves a fraction greater than
+$p^{-m}/4=\epsilon_m$ outside $\bigcup_{y\in Y}Z(y)$, contradicting
+the coverage by good cosets.
+
+For $k\ge2$, this obstruction implies
+$\Pack(\epsilon_m;R,D)\Rightarrow D\ge(m-1)(b_m+1)$:
+choose $n$ above both the threshold in Definition~\ref{def:packing}
+and \eqref{eq:single-ambient}.
+If $\epsilon\le\epsilon_m$, a packing at error $\epsilon$ is also one
+at error $\epsilon_m$, with the same $R,D$.
+Taking $m=\lfloor\log_p(1/(4\epsilon))\rfloor$ proves
+\eqref{eq:single-bound}, using $\lfloor\log_p m\rfloor\ge\log_p m-1$.
+Finally $m=L-\log_p4-\theta$ for some $0\le\theta<1$, which gives
+\eqref{eq:single-asymptotic}.
+\end{proof}
+
+\section{Two tagged pencils}\label{sec:two-tag}
+
+For quadratic maps $Q_0,Q_1:V\to\mathbb F_p^m$, set
+\[
+ A(Q_0,Q_1)
+ =\bigl(\{0\}\times Q_0^{-1}(0)\bigr)
+  \cup\bigl(\{1\}\times Q_1^{-1}(0)\bigr)
+ \subseteq \mathbb F_p\oplus V.
+\]
+
+\begin{lemma}\label{lem:tagged-vc}
+If the coordinates of $Q_0,Q_1$ are affine quadratic polynomials, then
+$\operatorname{VC}_2(A(Q_0,Q_1))\le2$.
+\end{lemma}
+\begin{proof}
+Suppose a $3\times3$ grid is shattered, with row tags $\alpha_i$ and
+column tags $\beta_j$. The full pattern implies
+$I+J+\gamma\subseteq\{0,1\}$, where
+$I=\{\alpha_1,\alpha_2,\alpha_3\}$ and
+$J=\{\beta_1,\beta_2,\beta_3\}$.
+A two-element subset of $\mathbb F_p$ has no nonzero translational
+stabilizer: such a translation would swap its elements and give
+$2\tau=0$. Hence one of $I,J$ is a singleton. Transposing the grid, assume
+$|J|=1$.
+
+If $|I|=2$, choose two rows with equal tags. Every pattern with a
+nonempty entry in each row has the same tag shift as the full pattern.
+Delete one corner of a rectangle in these two rows. All four rectangle
+points use the same pencil in both patterns. By \eqref{eq:rectangle},
+the full pattern makes the fixed rectangle sum zero, and the three
+surviving corners then force the fourth to vanish, a contradiction.
+
+If $|I|=1$, every nonempty pattern uses one pencil throughout the grid.
+Let $Q_s$ be the pencil used by the full pattern. Every rectangle sum
+for $Q_s$ vanishes, so all nine single-point-deletion patterns must use
+$Q_{1-s}$. For any rectangle, choose a deleted point outside it; the four
+surviving corners make that rectangle sum for $Q_{1-s}$ zero. Thus every
+rectangle sum vanishes for this pencil too, so it also cannot realize
+a single-point deletion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-tag}]
+Fix $m\ge2$, $0<\epsilon\le p^{-m-1}/10$, and a finite $R$.
+For all sufficiently large $n$, Lemma~\ref{lem:expansion} supplies
+$2m$ symmetric matrices $M_j^s$ on $V=\mathbb F_p^n$, with
+$s\in\{0,1\}$ and $j\in[m]$, whose nonzero combinations have rank
+at least $r_0=\lceil n/2\rceil$ and satisfy
+\begin{equation}\label{eq:combined-expansion}
+ \dim\left(\sum_{s,j}M_j^sW\right)
+ \ge(2m-1)\dim W
+ \qquad(1\le\dim W\le2m).
+\end{equation}
+We also take $r_0\ge4m^2+4$.
+Set $Q_s(v)=(v^\top M_j^sv)_{j\in[m]}$ and $A=A(Q_0,Q_1)$.
+The preceding lemma gives $\operatorname{VC}_2(A)\le2$.
+
+For later use, if $\dim U_0=\dim U_1=m$, put $W=U_0+U_1$ and
+$h=\dim W$. Taking a complement of $U_s$ in $W$ for each $s$ and
+using \eqref{eq:combined-expansion} gives
+\begin{equation}\label{eq:joint-images}
+ \dim\left(\sum_jM_j^0U_0+\sum_jM_j^1U_1\right)
+ \ge(2m-1)h-2m(h-m)
+ =2m^2-h\ge2m(m-1).
+\end{equation}
+
+Fix representatives $g_i=(t_i,g_i')$, $1\le i\le r\le R$.
+The union
+\[
+ \bigcup_{\substack{i\in[r],\,s\in\{0,1\}\\
+                    a\in\mathbb F_p^m\setminus\{0\}}}
+ \left(g_i'+\ker\left(\sum_j a_jM_j^s\right)\right)
+\]
+has size less than $2Rp^{m+n/2}\le p^n$ for sufficiently large $n$.
+Choose $x'$ outside it and set $x=(0,x')$. Thus, for every $i,s$,
+the vectors $(M_j^s(x'-g_i'))_{j\in[m]}$ are independent.
+
+Suppose a subspace $H\le\mathbb F_p\oplus V$ of codimension
+$D<2m(m-1)$ admits good cosets covering at least
+$(1-\epsilon)|\mathbb F_p\oplus V|$, each with disagreement at most
+$\epsilon|C|$ from a representative. Put
+\[
+ H_0=\{v:(0,v)\in H\},\qquad
+ s_0=\operatorname{codim}_V H_0\le D,\qquad d=n-s_0.
+\]
+Our rank choice gives $r_0\ge2D+4m+4$.
+Every nonempty piece of a coset in a tag slice has the form
+$\{s\}\times\Pi$, where $\Pi$ is an $H_0$-coset, and has size at least
+$|C|/p$. On each slice $s\in\{0,1\}$, the good pieces cover at least
+$(1-p\epsilon)p^n$ points, and each has disagreement at most
+\begin{equation}\label{eq:piece-error}
+ p\epsilon|\Pi|\le p^{-m}|\Pi|/10.
+\end{equation}
+
+Let $g=(t,g')$ match such a piece. If $s+t\notin\{0,1\}$,
+Lemma~\ref{lem:counts} gives disagreement at least
+$(p^{-m}-p^{-2m-2})|\Pi|>p^{-m}|\Pi|/10$.
+If $s+t=s'\ne s$ with $s'\in\{0,1\}$, apply the same lemma to
+$Q_s(\,\cdot+x')$ and to the joint map
+$(Q_s(\,\cdot+x'),Q_{s'}(\,\cdot+g'))$. Subtracting the joint zero
+count from the first zero count gives disagreement at least
+\[
+ p^{d-m}-p^{d-2m}-2p^{d-2m-2}
+ \ge \frac{70}{81}p^{d-m},
+\]
+again contradicting \eqref{eq:piece-error}. Thus $t=0$.
+Lemma~\ref{lem:rigidity} now yields
+\begin{equation}\label{eq:slice-rigidity}
+ M_j^s(x'-g')\in H_0^\perp,\qquad
+ Q_s(z+x')=Q_s(z+g')\quad(z\in\Pi).
+\end{equation}
+
+Let $Y_s$ be the set of differences $x'-g_i'$ used on the good
+pieces of slice $s$. For each $y\in Y_s$, the equality locus
+\[
+ Z_s(y)=\{z\in V:Q_s(z+x')=Q_s(z+x'-y)\}
+\]
+has exactly $p^{n-m}$ points: its affine-linear defining map has
+rank $m$ by the choice of $x'$. Equations \eqref{eq:slice-rigidity}
+and the slice coverage imply
+\[
+ |Y_s|\ge(1-p\epsilon)p^m\ge p^m-\frac1{10}>p^{m-1}.
+\]
+Choose an $m$-dimensional $U_s\le\operatorname{span}(Y_s)$.
+Then $M_j^sU_s\subseteq H_0^\perp$ for all $j,s$, so
+\eqref{eq:joint-images} gives
+$s_0\ge2m(m-1)>D$, a contradiction.
+
+For fixed $m,R$ this construction works in every sufficiently large
+ambient dimension. Since $\VC(A)\le2$, it disproves
+$\Pack(\epsilon;R,D)$ for $k\ge3$ whenever $D<2m(m-1)$. For
+$0<\epsilon\le p^{-3}/10$, take
+\[
+ m=\left\lfloor\log_p\frac1{10p\epsilon}\right\rfloor\ge2.
+\]
+Then $\epsilon\le p^{-m-1}/10$. With
+$L=\log_p(1/\epsilon)$ and $c_p=\log_p(10p^2)$, one has
+$m\ge L-c_p\ge1$, and hence
+\[
+ D\ge2m(m-1)\ge2(L-c_p)(L-c_p-1)
+ =2L^2-O_p(L).
+\]
+\end{proof}
+
+\begin{remark}
+With the explicit bound in Lemma~\ref{lem:expansion}, it suffices to take
+\[
+ n\ge\max\{16m^3+2m+4,\;2m+2\lceil\log_p(2R)\rceil\}.
+\]
+At equality in the second bound, the exceptional union is still strictly
+smaller than $p^n$, since it contains fewer than $2Rp^m$ affine kernels.
+\end{remark}
+
+
+\section*{Acknowledgements}
+The proof outline of the original draft was developed and checked with
+assistance from Danus, an automated proof-search and verification system.
+The exposition and refinements in this version were prepared with
+assistance from ChatGPT.
+
+\begin{thebibliography}{TW26}
+\bibitem[TW26]{TW26}
+C.~Terry and J.~Wolf,
+\emph{A localized packing lemma for sets of bounded
+$\operatorname{VC}_2$-dimension},
+arXiv:2611.01101v1, 2026,
+\url{https://arxiv.org/abs/2611.01101v1}.
+\end{thebibliography}
+\end{document}

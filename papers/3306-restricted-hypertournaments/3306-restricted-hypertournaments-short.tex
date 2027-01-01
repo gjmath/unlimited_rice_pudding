@@ -1,0 +1,559 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Infinite big Ramsey degrees for restricted hypertournaments}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\rk}{\operatorname{Rank}}
+\newcommand{\Emb}{\operatorname{Emb}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Forb}{\operatorname{Forb}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bits}{\mathbb Z_2}
+\newcommand{\Temb}{T_{\mathrm{emb}}}
+\newcommand{\Tcopy}{T_{\mathrm{copy}}}
+\newcommand{\tp}{\operatorname{tp}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\title[Restricted hypertournaments]{Infinite big Ramsey degrees for restricted hypertournaments}
+\date{10 December 2026}
+\keywords{Big Ramsey degrees, pair-cancelling hypertournaments, Fra\"iss\'e limits}
+\begin{document}
+\begin{abstract}
+For every arity at least three, the generic hypertournament omitting a nonempty
+family of pair-cancelling hypertournaments has a finite substructure of infinite
+big Ramsey degree. Together with the known unrestricted case, this characterizes
+finite big Ramsey degrees within these classes. The proof combines two reversals
+of a smallest forbidden structure with a persistence theorem for tuple-realization
+ranks. Path and cycle configurations produce incomparable ranks.
+\end{abstract}
+\maketitle
+
+\section{Statement and background}
+
+A \emph{$k$-hypertournament} chooses one of the two parity classes of listings
+of every $k$-set. Its relation is false on tuples with repetitions; on injective
+tuples write $\omega(\bar v)\in\bits$ for the relation indicator, so an odd
+permutation adds $1$. A finite hypertournament $F$ is \emph{pair-cancelling}
+if $|F|\ge k+1$ and, for every distinct $u,v$ and every order of
+$F\setminus\{u,v\}$, the values $\omega(u,v,\bar w)$ on increasing
+$(k-2)$-tuples take both values. Pair cancellation is Sullivan's condition
+\cite[Definition 2.1]{Sul26}; see also \cite[Definition 3.1]{Kon26}.
+
+Fix $k\ge3$, a family $\F$ of finite pair-cancelling $k$-hypertournaments, and
+$\K=\Forb(\F)$, where forbidden embeddings are induced embeddings.
+The class $\K$ has strong amalgamation and a countable Fra\"iss\'e limit $M$;
+its expansion by arbitrary linear orders is Ramsey
+\cite[Proposition 3.4 and Theorem 1.1]{Kon26}.
+In particular, every finite $\K$-extension of a finite substructure of $M$
+embeds into $M$ over that substructure.
+
+For finite $D\in\K$, let $\Temb(D,M)$ be the least $d$ such that every finite
+colouring of $\Emb(D,M)$ uses at most $d$ colours on
+$f\circ\Emb(D,M)$ for some embedding $f:M\to M$; define $\Tcopy(D,M)$
+analogously for unlabelled copies. If no such bound exists the degree is infinite.
+Since a copy of $D$ has $|\Aut(D)|$ embeddings,
+\begin{equation}\label{eq:degrees}
+ \Tcopy(D,M)\le\Temb(D,M)\le |\Aut(D)|\Tcopy(D,M).
+\end{equation}
+For the second inequality, colour each copy by the set of colours of its embeddings.
+
+\begin{theorem}\label{thm:main}
+The limit $M$ has finite big Ramsey degrees if and only if $\F=\varnothing$.
+If $\F\ne\varnothing$, one finite $D\in\K$ satisfies
+\[
+ \Temb(D,M)=\Tcopy(D,M)=\infty.
+\]
+Consequently, every nontrivial Sullivan restriction $M_{k,I}$ and the generic
+$H_4$-free ternary hypertournament fail to have finite big Ramsey degrees.
+\end{theorem}
+
+Here $M_{k,I}$ omits Sullivan's $F_{k,n}=\Sigma_k(T_n)$ for a nonempty
+$I\subseteq\{n:n\ge4k-4\}$: $T_n$ is the transitive tournament on $[n]$
+with the edges of the Hamilton cycle reversed, and $\Sigma_k$ takes the parity
+of backward edges on each ordered $k$-tuple
+\cite[Definitions 3.5 and 4.1]{Sul26}.
+These $F_{k,n}$ are pair-cancelling by \cite[Proposition 4.11]{Sul26};
+$H_4$ is pair-cancelling by \cite[Definition 2.2 and Example 2.3]{Sul26}.
+The unrestricted case is established in \cite[Section 6.3]{Kon26}.
+We prove the converse, answering \cite[Question 6.5]{Kon26} for these classes.
+
+\section{Completion and persistence}
+
+Call a pair \emph{covered} by pieces $P_1,\ldots,P_r$ if it lies in some $P_i$.
+The following form of the least-uncovered-pair completion will be used with
+independently chosen vertex and pair orders; compare
+\cite[Proposition 3.3]{Kon26}.
+
+\begin{lemma}[Completion]\label{lem:completion}
+Suppose structures in $\K$ on pieces $P_i\subseteq V$ agree on overlaps and
+every clique of covered pairs is contained in a piece. Fix an order $<$ on $V$
+and a ranking of the uncovered pairs. There is a completion in $\K$ obtained
+as follows: retain all prescribed orientations; for any remaining $k$-set,
+let $\{u,v\}$ be its least uncovered pair, with $u<v$, and put
+$\omega(u,v,w_1,\ldots,w_{k-2})=1$, where the remaining vertices are increasing.
+\end{lemma}
+\begin{proof}
+The clique assumption ensures that every unprescribed $k$-set has an uncovered
+pair. A forbidden copy either lies in a piece or has a least uncovered pair
+$\{u,v\}$. In the latter case its entire increasing link at $(u,v)$ has value
+$1$, contrary to pair cancellation.
+\end{proof}
+
+An \emph{$\ell$-type over $A\subseteq M$} is a structure $s\in\K$ on
+$A\sqcup R$, where $A$ is finite and $R=\{*_1,\ldots,*_\ell\}$ is a set of
+labelled roles, extending $M|A$. Its realization set $P(s)\subseteq M^\ell$
+consists of the tuples inducing an embedding of $s$ that fixes $A$.
+A \emph{configuration} is a finite structure $B$ with a family of injective
+$\ell$-tuples, called marks, whose entries cover $B$. We require role consistency:
+a vertex shared by marks has the same coordinate in each.
+For $Y\subseteq M^\ell$, let $\rk(Y)$ be the set of isomorphism types of
+configurations embedded in $M$ with every mark in $Y$.
+Ranks are monotone under inclusion and invariant under automorphisms.
+More generally, an isomorphism of types preserving the roles preserves their ranks.
+
+\begin{lemma}[Persistence]\label{lem:persistence}
+Every finite partition of $P(s)$ has a part of rank $\rk(P(s))$.
+If types $s_1,\ldots,s_q$ have a common labelled role restriction $D$ and
+pairwise incomparable ranks, then
+\[
+ \Temb(D,M)\ge q,\qquad \Tcopy(D,M)\ge q/|\Aut(D)|.
+\]
+\end{lemma}
+\begin{proof}
+For the first assertion it suffices to realize any finite list of configurations
+in one colour: otherwise choose one missing configuration from each colour.
+Pull the listed realizations back over $A$ and strongly amalgamate their extensions
+over $A$, disjointly outside $A$, into $E\in\K$. Order $A$ first and the other
+vertices by their roles. Role consistency makes every marked copy of $s$ ordered.
+Apply the ordered Ramsey property to $s^<$, $E^<$ and the number of colours,
+and embed the resulting finite structure into $M$. For each anchor embedding
+$\alpha:A\to M$, choose an automorphism $g_\alpha$ with
+$g_\alpha\alpha=\mathrm{id}_A$. Colour an ordered embedding $\beta$ of $s$
+by the given colour of the roles of $g_{\beta|A}\beta$. In a monochromatic copy
+of $E^<$, all its marked embeddings have the same anchor $\alpha$.
+Applying $g_\alpha$ realizes the whole list in one colour.
+
+For the second assertion enumerate $M=\{m_0,m_1,\ldots\}$ and give a finite
+set $B$ weight $w(B)=\sum_{m_t\in B}2^t$. For $e\in\Emb(D,M)$ choose an
+extension $\alpha:s_i\to M$ minimizing the weight of its anchor image, and
+colour $e$ by $i$. Extensions exist by homogeneity. If two minimizing extensions
+have indices $i,j$, their anchor images are equal, as are their labelled role
+images. They induce an isomorphism $s_i\cong s_j$ preserving roles, so their
+ranks coincide. Incomparability implies $i=j$, making the colour well defined.
+
+Fix $f:M\to M$ and $i$, and put $Y=f[P(s_i)]$, $B=f[A_i]$.
+Every tuple of $Y$ has a witness of index $i$ and weight $w(B)$.
+A tuple receiving another colour has a witness of smaller weight. There are only
+finitely many such competing anchor embeddings. Each supplies a realization set
+$Q$ of rank $\rk(P(s_j))$ for some $j\ne i$, and therefore misses a configuration
+from $\rk(P(s_i))$. Partition $Y$ among these finitely many $Q$'s and their
+complement. Pulling back by $f$, the first assertion shows that the complement
+has full rank and hence is nonempty. Its tuples have colour $i$.
+Thus all $q$ colours occur in every self-copy. Equation \eqref{eq:degrees}
+gives the copy bound.
+\end{proof}
+
+For a $k$-set $S$, write $F^S$ for the structure obtained by reversing $S$.
+For a bijection $\beta$, pullbacks satisfy
+$(\beta^*F)^S=\beta^*(F^{\beta[S]})$.
+
+\begin{lemma}[Two leaving reversals]\label{lem:reversals}
+If $\F\ne\varnothing$, some minimum-order $F\in\F$ has distinct $k$-sets
+$S_1,S_2$ with $F^{S_1},F^{S_2}\in\K$.
+\end{lemma}
+\begin{proof}
+Let $N$ be the minimum forbidden order. Among forbidden structures on $[N]$
+choose one with the fewest negatively oriented increasing $k$-tuples.
+Every consecutive pair $i,i+1$ belongs to a negative $k$-set: pair cancellation
+provides a negative listing $(i,i+1,\bar w)$, and sorting it moves the pair past
+each smaller entry twice. A negative $S_1$ through $1,2$ cannot contain every
+consecutive pair, since $N>k$. Choose a negative $S_2\ne S_1$ through a pair
+it does not contain. Reversing either decreases the number of negative sets,
+so the reversal is not forbidden. Its order is $N$, so it lies in $\K$.
+\end{proof}
+
+\section{Marks and compatible completions}
+
+We record once the marking and completion argument common to both constructions.
+A \emph{frame} is a prescribed subset of an ordered role set $R$.
+In the applications distinct frames meet in at most $k-1$ roles, every covered
+clique lies in a frame, and some $(k-1)$-sets are designated as \emph{faces}.
+
+\begin{construction}[Marking a core]\label{con:marks}
+Let $D\in\K$ be on $R$, and let $C$ be built from copies of the role frames.
+Write $\rho:C\to R$ for the role map, injective on each frame. Order $C$ by
+roles, breaking ties arbitrarily. Prescribe compatible frame structures in $\K$,
+assume their covered cliques lie in frames, and complete to $C^*$ by
+Lemma~\ref{lem:completion} with a fixed ranking of uncovered core pairs.
+
+A \emph{trace} is a $(k-2)$-subset of a frame, or a $(k-1)$-subset of a frame
+which is not a face. For each trace $T$, make a marked copy of $D$ by using
+$w\in T$ at role $\rho(w)$ and fresh vertices at all other roles. Take $C^*$
+and these copies of $D$ as pieces and complete, obtaining $B_C\in\K$.
+Overlaps have size at most $k-1$. A covered clique containing a fresh vertex
+lies in its marked piece; every other one lies in $C$. Thus completion applies.
+If each core vertex belongs to a trace, the marks cover $B_C$ and are role-consistent.
+
+For a type $s$ on $A\sqcup R$ restricting to $D$, the configuration $B_C$
+is realized in $P(s)$ if and only if there is $E_0\in\K$ on $A\sqcup C$
+which extends $M|A$ and $C^*$ and agrees with $s$ on $A\cup T$ under
+$\mathrm{id}_A\cup\rho|T$ for every trace $T$.
+Necessity follows by pulling back a realization. For sufficiency, complete the
+pieces $E_0$ and the copies of $s$ on $A$ together with each marked piece.
+They agree on overlaps; a fresh vertex again selects its piece. Every pair
+meeting $A$ is covered, so using the original ranking on uncovered pairs of
+$B_C$ preserves $B_C$. Embed this extension into $M$ over $A$.
+\end{construction}
+
+Here is a convenient way to obtain $E_0$. Suppose a reference type $s$ is
+completed from pieces on $A$ and role frames, and a proposed structure on
+$A\sqcup C$ uses corresponding copied pieces. Assume:
+\begin{enumerate}
+\item the copied pieces belong to $\K$, agree on overlaps, and contain every
+clique of covered pairs;
+\item every core frame occurs with its prescribed core data, the old-pair coverage is unchanged, and mixed
+coverage satisfies $\{a,w\}$ covered if and only if $\{a,\rho(w)\}$ is covered;
+\item copied and reference data can differ only on one-old-vertex sets over
+faces, and on pure core sets.
+\end{enumerate}
+Order old vertices before core vertices. Rank uncovered old and mixed pairs
+by their reference images, breaking ties arbitrarily, and put uncovered pure
+core pairs last, in the ranking for $C^*$.
+Lemma~\ref{lem:completion} now gives the required $E_0$.
+Indeed its old and core restrictions use the same prescribed data and defaults.
+For a trace $T$, every $k$-set in $A\cup T$ meets $A$ and contains no face in
+its core part. If all its pairs are covered, its data agree by (3). Otherwise its
+uncovered pairs are old or mixed, and their images are distinct because
+$\rho|T$ is injective. The least uncovered pairs and vertex orders therefore
+correspond, so the defaults agree. We refer to this as the \emph{completion check}.
+
+\section{Adjacent leaving sets}
+
+\begin{proposition}\label{prop:adjacent}
+Let $F,S_1,S_2$ be as in Lemma~\ref{lem:reversals}, with
+$|S_1\cap S_2|=k-1$. There is a fixed labelled $D\in\K$, types $s_n$
+restricting to $D$ for $n\ge1$, and configurations $B_m$ for $m\ge1$, such that
+\[
+ B_m\text{ is realized in }P(s_n)\quad\Longleftrightarrow\quad n\nmid m.
+\]
+The role structure has $|D|=10|F|-9k-6$ vertices, hence $10|F|-33$ for $k=3$.
+\end{proposition}
+\begin{proof}
+Put $N=|F|$, $J=S_1\cap S_2$, and $S_i\setminus J=\{v_i\}$.
+Use $k-2$ hubs $H$, four letters $X,Y,Z,W$, and faces $U_g=H\cup\{g\}$.
+For each letter $g$ take a frame $W_g=U_g\cup E_g$; for each
+$\tau\in\{a,b,c,d\}$ take
+$G_\tau=H\cup L(\tau)\cup E_\tau$, where
+\[
+ L(a)=(W,X),\quad L(b)=(X,Y),\quad L(c)=(Y,Z),\quad L(d)=(Z,W).
+\]
+Finally take $G^u_e=U_X\cup E^u_e$, $e=0,1$.
+All private sets $E$ are disjoint; $|E_g|=|E_\tau|=N-k-1$ and
+$|E^u_e|=N-k$. Order hubs, then $X<Y<Z<W$, then private roles.
+
+Let $A_n=\{a_i,b_i,c_i,d_i:i\in\Z/n\Z\}$, ordered by type and then index.
+The pairs $a_ib_i,b_ic_i,c_id_i,d_ia_{i+1}$ form a triangle-free $4n$-cycle.
+The following table specifies two-variable pieces, their roles, and the direction
+of the intended implication; vertical pieces have just one old vertex.
+\[
+\begin{array}{c|c|c}
+\text{old vertices}&\text{frame}&\text{trigger}\ \longrightarrow\ \text{target}\\\hline
+a_i,b_i&W_X&(a,X)\longrightarrow(b,X)\\
+b_i&G_b&(b,X)\longrightarrow(b,Y)\\
+b_i,c_i&W_Y&(b,Y)\longrightarrow(c,Y)\\
+c_i&G_c&(c,Y)\longrightarrow(c,Z)\\
+c_i,d_i&W_Z&(c,Z)\longrightarrow(d,Z)\\
+d_i&G_d&(d,Z)\longrightarrow(d,W)\\
+d_i,a_{i+1}&W_W&(d,W)\longrightarrow(a,W)\\
+a_i&G_a&(a,W)\longrightarrow(a,X)
+\end{array}
+\]
+There are also units $\{a_0\}\cup G^u_0$ and $\{a_0\}\cup G^u_1$.
+
+\smallskip\noindent\emph{Templates and normalization.}
+Each displayed domain has $N$ vertices and carries a pullback of $F$.
+For a two-old piece, map its trigger and target old vertices to $v_1,v_2$
+and its face to $J$. For a vertical piece, choose $z\in J$, map its old vertex
+to $z$, its hubs to $J\setminus\{z\}$, and its trigger and target letters to
+$v_1,v_2$. For a unit, map its old vertex to $v_1$ and its face to $J$.
+The unit's pullback $\Sigma_0$ of $S_2$ is pure, since $v_1\notin S_2$.
+
+We may choose reference bits $r(\tau,g)$ and these bijections so that the
+normalized bit
+\[
+ x_u(g)=\omega(u,U_g)+r(\tp(u),g)
+\]
+has template values $(1,0)$ in every two-variable piece and value $e$ in unit $e$.
+Here are the parity details, uniformly for $k\ge3$. In a two-variable
+piece the intersection of its variable sets has size $k-1\ge2$ (it is the
+face in a two-old piece and the old vertex together with the hubs in a vertical
+piece). Swapping two vertices of this intersection flips both raw bits while
+preserving both variable sets. Choose fixed ordered images for corresponding
+positions within the two-old kinds and within the vertical kinds. The sum
+$\delta_\kappa$ of the raw trigger and target bits is then constant within
+each of these two groups. The reference-bit equations
+$r(\mathrm{tr})+r(\mathrm{ta})=1+\delta_\kappa$ are consistent around the
+eight rows, since their right-hand sides sum to
+$8+4\delta_{\mathrm{two}}+4\delta_{\mathrm{vertical}}=0$ in $\bits$.
+The swaps now give the normalized values $(1,0)$. A swap of two unit face
+vertices gives either required unit value and preserves the pure switch
+$\Sigma_0$, because that switch contains the whole unit face.
+
+Consequently, in a piece fixed off its variables, $(1,0)$ gives $F$, whereas
+$(0,0)$ and $(1,1)$ give $F^{S_1}$ and $F^{S_2}$. In unit $e$, value $e$
+gives $F$ and $1-e$ gives $F^{S_1}$. In unit $0$, value $0$ with
+$\Sigma_0$ reversed gives $F^{S_2}$.
+
+\smallskip\noindent\emph{Reference types.}
+On $A_n\sqcup R$ take the displayed pieces with every normalized bit $0$,
+reversing $\Sigma_0$ in unit $0$. Each piece lies in $\K$.
+Distinct role frames intersect only in hubs and possibly one common letter,
+so their intersections have size at most $k-1$. Shared one-old sets are over
+faces and have the same bit; two-old sets belong to a unique cycle piece.
+Thus the data agree. The covered role graph is the four-cycle of letters,
+with hubs universal and each private vertex confined to its frame.
+For an old vertex $u$, let $N(u)$ be the union of its incident frames.
+For a cycle pair of letter $g$, its two neighbourhoods intersect in $W_g$.
+A covered clique contains at most two old vertices. Two force that frame;
+one and a private role select an incident frame; one with only hubs and letters
+lies in $G_{\tp(u)}$; zero lies in a role frame. Completion therefore applies.
+Rank uncovered old pairs first, mixed pairs next, and role pairs last in a fixed
+ranking. The role restriction $D$ of the completed structure is independent of
+$n$. Embed its old restriction into $M$ to obtain $s_n$.
+
+\smallskip\noindent\emph{The path core.}
+For $m\ge1$, copy the hubs and replace the letter cycle by the path
+\[
+ X_0,Y_0,Z_0,W_0,X_1,\ldots,W_{m-1},X_m.
+\]
+At every path vertex copy its frame $W_g$. At every path edge copy the
+corresponding vertical frame, and put unit frames at $X_0$ and $X_m$.
+All private sets are fresh; $\rho$ sends each vertex to its role.
+Use pure template orientations, including the unreversed switch in the start unit.
+Frame sizes are $N-2$ or $N-1$, so these frames lie in $\K$.
+Their overlaps are hubs or faces, and covered cliques lie in frames because
+the path has no triangles. Construction~\ref{con:marks} gives $B_m$.
+Each core vertex belongs to a $(k-2)$-trace.
+
+If $B_m$ is realized in $P(s_n)$, the traces fix all two-old data and all
+one-old data off faces. The pure data are those of the core. Thus every indicated
+two-variable piece excludes $(1,0)$, yielding for $j<m$
+\begin{align*}
+ x_{a_i}(X_j)&\le x_{b_i}(X_j)\le x_{b_i}(Y_j)\le x_{c_i}(Y_j)
+ \le x_{c_i}(Z_j)\\
+ &\le x_{d_i}(Z_j)\le x_{d_i}(W_j)
+ \le x_{a_{i+1}}(W_j)\le x_{a_{i+1}}(X_{j+1}).
+\end{align*}
+The units force $x_{a_0}(X_0)=1$ and $x_{a_0}(X_m)=0$.
+The chain contradicts these values if $n\mid m$.
+
+Conversely, if $n\nmid m$, assign
+\begin{align*}
+x_{a_i}(X_j)=x_{b_i}(X_j)&=[i\equiv j\pmod n] &&(0\le j\le m),\\
+x_{b_i}(Y_j)=x_{c_i}(Y_j)&=[i\equiv j\pmod n] &&(j<m),\\
+x_{c_i}(Z_j)=x_{d_i}(Z_j)&=[i\equiv j\pmod n] &&(j<m),\\
+x_{d_i}(W_j)&=[i\equiv j\pmod n],\quad
+x_{a_i}(W_j)=[i\equiv j+1\pmod n] &&(j<m).
+\end{align*}
+Use each old cycle pair at every core frame of its letter, each old vertex at
+every vertical frame of its type, and the units at $a_0$. Both bits of each
+two-variable piece are equal, and the unit values are $1,0$, so all pieces lie
+in $\K$.
+
+We verify the completion check from Section~3. Shared one-old sets are faces
+with the assigned bit. Two copies of the same two-old frame meet only in hubs;
+their shared two-old $k$-set has the same hub-position template value.
+Pure shared sets have the data of their common core frame.
+Old coverage is the cycle, and mixed coverage pulls back $N(u)$: every frame
+kind incident with $u$ is used with $u$ at each core occurrence. A covered
+clique with two old vertices lies in one copy of their two-old frame, since two
+occurrences of its letter are not adjacent in the path. With one old vertex,
+a private vertex selects its incident frame; otherwise there are at most two
+path vertices, and an edge between incident letters has precisely that old
+vertex's vertical type. With no old vertex it lies in a core frame.
+The only differences from reference pieces are face bits and the pure start
+switch. The completion check and Construction~\ref{con:marks} now produce a
+realization of $B_m$ in $P(s_n)$.
+\end{proof}
+
+\section{Nonadjacent leaving sets}
+
+\begin{proposition}\label{prop:nonadjacent}
+Let $F,S_1,S_2$ be as in Lemma~\ref{lem:reversals}, with
+$t=|S_1\cap S_2|\le k-2$. There is a fixed labelled $D\in\K$, types $s_n$
+restricting to $D$ for $n\ge2$, and configurations $B_p$ for $p\ge2$, such that
+\[
+ B_p\text{ is realized in }P(s_n)\quad\Longleftrightarrow\quad\gcd(n,p)>1.
+\]
+\end{proposition}
+\begin{proof}
+Put $N=|F|$ and $b=k-1-t\ge1$. Take hubs $H$ of size $t$ and disjoint
+petals $L_j$ of size $b$, indexed by $j\in\Z/4\Z$, with faces $U_j=H\cup L_j$.
+The role frames, all with disjoint private sets, are
+\[
+ G^s_j=U_j\cup U_{j+1}\cup E^s_j,\qquad
+ G^a_{j,\eta}=U_{j+\eta}\cup E^a_{j,\eta}\quad(\eta=\pm1),\qquad
+ G^u_e=U_0\cup E^u_e\quad(e=0,1),
+\]
+where $|E^s_j|=N-2k+t$ and $|E^a_{j,\eta}|=|E^u_e|=N-k$.
+Step frames have size $N-2$; the others have size $N-1$.
+Choose any role order. Frame intersections are hubs or subsets of a face.
+The covered petal graph is a four-cycle. Hence every covered clique lies in a
+frame: a private vertex selects one, and otherwise at most two consecutive
+petals occur.
+
+Let $A_n=\{a_i:i\in\Z/4n\Z\}$ in index order and give $a_i$ type $i\bmod4$.
+Its incident frames are $G^s_{j-1},G^s_j,G^a_{j,+1},G^a_{j,-1}$, with both
+units added only at $a_0$. Their union is $N(a_i)$.
+The common neighbourhood of $a_i,a_{i+1}$ is $G^s_j$.
+
+\smallskip\noindent\emph{Templates.}
+On $\{x,y\}\cup G^s_j$ pull back $F$ with
+$\{x\}\cup U_j\mapsto S_1$, $\{y\}\cup U_{j+1}\mapsto S_2$,
+$H\mapsto S_1\cap S_2$, and $E^s_j\mapsto F\setminus(S_1\cup S_2)$.
+Swapping $x$ with a vertex of $L_j$ flips the first variable alone; swapping
+$y$ with a vertex of $L_{j+1}$ flips the second alone. Choose the step template
+$T^s_j$ with variable values $(1,0)$, and set
+\[
+ \gamma(j,+1)=\omega_{T^s_j}(x,U_{j+1}),\qquad
+ \gamma(j+1,-1)=\omega_{T^s_j}(y,U_j).
+\]
+On $\{x\}\cup G^a_{j,\eta}$ pull back $F$ with the variable set mapping to
+$S_1$ and variable value $1+\gamma(j,\eta)$. This value is adjustable by
+swapping two face vertices, since $k-1\ge2$.
+On $\{x\}\cup G^u_e$ map $x$ to a fixed $s_*\in S_1\setminus S_2$,
+the face to $S_1\setminus\{s_*\}$, and choose variable value $e$.
+The start template's inverse image $\Sigma_0$ of $S_2$ is pure.
+
+As before, a step excludes $(1,0)$ and accepts $(0,0),(1,1)$, corresponding
+to $F^{S_1},F^{S_2}$. An auxiliary piece forces its variable to $\gamma(j,\eta)$;
+unit $e$ forces value $1-e$. Reversing only $\Sigma_0$ in start unit $0$
+instead gives $F^{S_2}$ with variable $0$.
+
+\smallskip\noindent\emph{Reference types.}
+On $A_n\sqcup R$ use step pieces
+$\{a_i,a_{i+1}\}\cup G^s_j$ with both variables $0$,
+auxiliary pieces $\{a_i\}\cup G^a_{j,\eta}$ with value $\gamma(j,\eta)$,
+and units at $a_0$ with variable $0$ and the start switch reversed.
+All pieces lie in $\K$. For an old vertex of type $j$, the face values are
+$0$ at $U_j$ and $\gamma(j,\eta)$ at $U_{j+\eta}$, so shared one-old data agree.
+Pure data agree within each frame; two-old sets belong to a unique step.
+A covered clique has at most two old vertices. Two force the common step
+frame; one and a private role select an incident frame; one with no private
+role meets petals among $j-1,j,j+1$, and cannot meet both opposite petals
+$j-1,j+1$. Zero old vertices reduces to the role-frame check.
+Complete, ranking uncovered old pairs, mixed pairs, then role pairs, the last
+in a fixed order. The role restriction $D$ is independent of $n$; embed the old
+restriction into $M$ and call the resulting type $s_n$.
+
+\smallskip\noindent\emph{The cycle core.}
+For $p\ge2$, take copied hubs and fresh petals $L'(c)$ for
+$c\in\Z/4p\Z$, copying $L_{c\bmod4}$; put $U'(c)=H'\cup L'(c)$.
+The frames are
+\begin{align*}
+ G'^s(c)&=U'(c)\cup U'(c+1)\cup E'^s(c),\\
+ G'^a(c,\eta)&=U'(c)\cup E'^a(c,\eta),\\
+ G'^u_0&=U'(0)\cup E'^u_0,\qquad G'^u_1=U'(4)\cup E'^u_1.
+\end{align*}
+Their kinds are respectively $s_{c\bmod4}$, $a_{c-\eta,\eta}$ and $u_e$.
+Use fresh private sets and the pure template orientations, with the start
+switch unreversed. The map $\rho$ records roles; order by roles, breaking ties.
+Intersections are hubs or faces. A covered clique without a private vertex
+meets at most two consecutive petals because the $4p$-cycle is triangle-free;
+one with a private vertex lies in its unique frame. The frames have fewer than
+$N$ vertices, so completion and Construction~\ref{con:marks} give $B_p$.
+Every core vertex occurs in a $(k-2)$-trace.
+
+Suppose $B_p$ is realized in $P(s_n)$. On
+\[
+ V=\{(i,c)\in\Z/4n\Z\times\Z/4p\Z:i\equiv c\pmod4\}
+\]
+put $x(i,c)=\omega(a_i,U'(c))$.
+The trace data fix each auxiliary piece off its variable, forcing
+\begin{equation}\label{eq:cross}
+ \omega(a_i,U'(c))=\gamma(i\bmod4,\eta)
+ \quad\text{if }c\equiv i+\eta\pmod4.
+\end{equation}
+In $\{a_i,a_{i+1}\}\cup G'^s(c)$, the $(k-2)$-traces fix all two-old data
+and the non-face $(k-1)$-traces fix one-old data off faces.
+Equation~\eqref{eq:cross} fixes the cross-face values to their template values.
+The only remaining variables therefore satisfy
+\[
+ x(i,c)\le x(i+1,c+1),\qquad x(0,0)=1,
+ \qquad x(0,4)=0,
+\]
+the last two conditions coming from the units.
+Since $\sigma(i,c)=(i+1,c+1)$ permutes $V$, $x$ is constant on its orbits.
+If $\gcd(n,p)=1$, the congruences $u\equiv0\pmod n$, $u\equiv1\pmod p$
+give $\sigma^{4u}(0,0)=(0,4)$, a contradiction.
+
+Conversely, let $d=\gcd(n,p)>1$ and set
+\[
+ x(i,c)=[i\equiv c\pmod{4d}]\quad((i,c)\in V).
+\]
+This is $\sigma$-invariant and gives the required unit values.
+Use the pieces
+\[
+ \{a_i,a_{i+1}\}\cup G'^s(c)\quad(c\equiv i\pmod4),\qquad
+ \{a_i\}\cup G'^a(c,\eta)\quad(c\equiv i+\eta\pmod4),
+\]
+and both units at $a_0$. Give step variables their assigned equal values,
+auxiliary variables the values in \eqref{eq:cross}, and units the values $1,0$.
+Every piece is a copy of $F^{S_1}$ or $F^{S_2}$.
+
+For completeness we check the hypotheses of the completion check. Every core
+frame occurs. Mixed coverage pulls back $N(a_i)$: petals of types $j,j+1,j-1$
+occur respectively in step pieces at $(i,c)$, $(i,c-1)$ and $(i-1,c)$;
+private vertices occur precisely in the copies of their incident kinds.
+Shared one-old face values agree by $x$ or \eqref{eq:cross}.
+Distinct step pieces for the same old pair have core indices congruent modulo
+$4$, hence meet only in hubs. A shared two-old $k$-set is possible only when
+$t=k-2$, and its value is the same hub-position datum of $T^s_j$.
+Pure intersections carry their common frame data.
+
+A covered clique has at most two old vertices. With two, their common
+neighbourhood is the step kind $j$; a private vertex selects its copy, and
+otherwise at most two consecutive petals of types $j,j+1$ occur, selecting a
+step copy for that old pair. With one old vertex of type $j$, a private vertex
+again selects an incident frame. Otherwise the petals lie in types
+$j-1,j,j+1$ and are pairwise consecutive, so they lie in an incident step
+frame. With zero old vertices the core check applies.
+Finally, the data differ from the reference only at face variables and the pure
+start switch. The completion check produces $E_0$, and
+Construction~\ref{con:marks} realizes $B_p$ in $P(s_n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For nonempty $\F$, choose $F,S_1,S_2$ by Lemma~\ref{lem:reversals}.
+If their intersection has size $k-1$, Proposition~\ref{prop:adjacent} applies.
+For distinct primes $n,n'$, $B_{n'}$ belongs to $\rk(P(s_n))$ but not to
+$\rk(P(s_{n'}))$. Otherwise Proposition~\ref{prop:nonadjacent} applies:
+$B_n$ belongs to $\rk(P(s_n))$ but not to $\rk(P(s_{n'}))$.
+In either case the same finite $D$ admits arbitrarily large families of pairwise
+incomparable realization ranks. Lemma~\ref{lem:persistence} makes both its
+degrees infinite. The cited unrestricted result and the cited pair cancellation
+of Sullivan's examples and $H_4$ complete the proof.
+\end{proof}
+
+\section*{Acknowledgements}
+The original draft credits the Danus system for assistance with the main result.
+This shortened exposition was prepared with assistance from ChatGPT.
+
+\begin{thebibliography}{Kon26}
+\bibitem[Kon26]{Kon26}
+M. Kone\v{c}n\'y, \emph{On homogeneous hypertournaments},
+\href{https://arxiv.org/abs/2611.20784v1}{arXiv:2611.20784v1} (2026).
+\bibitem[Sul26]{Sul26}
+R. Sullivan, \emph{Ultrahomogeneous hypertournaments},
+\href{https://arxiv.org/abs/2611.07292v1}{arXiv:2611.07292v1} (2026).
+\end{thebibliography}
+\end{document}

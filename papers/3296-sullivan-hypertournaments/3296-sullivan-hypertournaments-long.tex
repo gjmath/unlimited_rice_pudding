@@ -1,0 +1,2798 @@
+\documentclass{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\MM}{\mathfrak M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wi}{\mathrel{\downarrow}}
+\newcommand{\restr}{\mathord{\upharpoonright}}
+\newcommand{\SOP}{\mathrm{SOP}}
+\newcommand{\NSOP}{\mathrm{NSOP}}
+\newcommand{\TP}{\mathrm{TP}}
+\newcommand{\NTP}{\mathrm{NTP}}
+\newcommand{\IP}{\mathrm{IP}}
+\newcommand{\NIP}{\mathrm{NIP}}
+\newcommand{\SU}{\mathrm{SU}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Age}{Age}
+\DeclareMathOperator{\Forb}{Forb}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Th}{Th}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\LO}{LO}
+
+\definecolor{editcolor}{RGB}{0,70,130}
+\definecolor{notecolor}{RGB}{125,45,0}
+\definecolor{todocolor}{RGB}{115,0,85}
+\newcommand{\edit}[1]{\textcolor{editcolor}{#1}}
+\newcommand{\note}[1]{\textcolor{notecolor}{\textbf{Note.} #1}}
+\newcommand{\todo}[1]{\textcolor{todocolor}{\textbf{To do.} #1}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{alphthm}{Theorem}
+\renewcommand{\thealphthm}{\Alph{alphthm}}
+\newcommand{\restatednumber}{}
+\newtheorem*{restated}{Theorem~\restatednumber}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{setup}[thm]{Setup}
+\newtheorem*{notation}{Notation}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+
+\newcommand{\normalstatement}{%
+For every $k\geq 3$ and every $I\subseteq\{n\in\NN\mid n\geq 4k-4\}$,
+$\Aut(M_{k,I})$ is abstractly simple. Its only normal subgroups are
+$\{1\}$ and $\Aut(M_{k,I})$. This holds for every nonempty $I$ as well
+as for the unrestricted case $I=\varnothing$.}
+
+\newcommand{\dividingstatement}{%
+Let $k\geq 3$ and $I\subseteq\{n\in\NN\mid n\geq 4k-4\}$.
+\begin{enumerate}
+\item If $k\geq 4$, then $T_{k,I}$ is supersimple of $\SU$-rank $1$.
+Algebraic closure is trivial, and forking equals dividing. For every
+finite tuple $\bar a$ and small sets $B,C$ in a monster model,
+$\tp(\bar a/B\cup C)$ forks over $C$ if and only if
+$\bar a\cap B\not\subseteq C$, where the intersection uses the set of
+entries of $\bar a$. Thus $T_{k,I}$ is simple, $\NTP_2$, $\NSOP_1$,
+and $\NSOP_n$ for every $n\geq 1$.
+\item If $k=3$ and $I\neq\varnothing$, then $T_{3,I}$ has $\SOP_3$
+and $\TP_2$ and is $\NSOP_4$. It is strictly $\NSOP_4$, has
+$\SOP_1$ and $\SOP_2$, and is neither simple nor $\NTP_2$.
+\item For every $k$ and $I$ as above, $R(x;y_1,\ldots,y_{k-1})$
+has $\IP_{k-1}$ in $T_{k,I}$, and $T_{k,I}$ is $\NIP_k$.
+In particular $T_{k,I}$ has the ordinary independence property
+and is unstable.
+\end{enumerate}}
+
+\newcommand{\uniformstatement}{%
+Let $I\subseteq\{n\in\NN\mid n\geq 8\}$, let $G=\Aut(M_{3,I})$,
+and let $d\in M_{3,I}$. For every $f\in G\setminus\{1\}$, every
+element of $G$ is a product of $28$ $G$-conjugates of $f$ and $28$
+$G$-conjugates of $f^{-1}$ in a suitable order. In particular, at
+most $56$ conjugates of $f^{\pm1}$ suffice. For every
+$w\in G_{(\{d\})}\setminus\{1\}$, every element of the pointwise
+stabiliser $G_{(\{d\})}$ is a product of $14$ conjugates of $w$
+in that stabiliser.}
+
+\title[Sullivan's homogeneous hypertournaments]{Simplicity and dividing lines for Sullivan's homogeneous hypertournaments}
+\author{}
+\address{}
+\subjclass[2020]{03C15, 03C45, 20B27}
+\keywords{Homogeneous hypertournaments, simple automorphism groups, forking, dividing lines}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the automorphism groups of Sullivan's homogeneous
+hypertournaments are abstractly simple. In arity three, every group element
+is a product of at most 56 conjugates of any given nonidentity element and
+its inverse. In arity at least four, the theories are supersimple of rank
+one, with forking determined by intersections of sets. In arity three,
+every nonempty forbidden family gives a theory with the third strict order
+property and the second tree property and without the fourth strict order
+property. In each arity, the relation has the higher independence property
+at one below its arity, and the theory is dependent at its arity.
+The group proofs use finite cyclic extensions in arity three and generic
+linear orders in higher arity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+\subsection*{Background}
+
+A hypertournament assigns an orientation to each set of a fixed arity,
+with odd permutations reversing the orientation. The construction in
+\cite[proof of Theorem~1.2]{Sul26} takes Fra\"iss\'e limits of classes
+that omit finite configurations whose links at pairs take both orientations
+in every order. The least-pair completion and the Ramsey results for freely
+ordered expansions give complementary uses of this condition
+\cite[Theorem~1.1 and Propositions~3.3--3.4]{Kon26}.
+
+Pointwise stabilisers and generic linear orders give two ways to study the
+normal subgroups of homogeneous structures. We use the stabiliser approach
+of \cite{BSWY26}, the generic-automorphism criterion of
+\cite[Theorem~3.4]{KR07}, and the ordered methods of \cite{Li19,Li20}.
+For the theories, the relevant dividing lines include the strict order
+hierarchy \cite[Section~2]{DjS04}, the relation between simplicity and
+$\NSOP_1$ \cite[Introduction]{KR17}, and higher dependence \cite{CPT14}.
+The generic $H_4$-free structure gives a ternary comparison
+\cite[Theorem~1.0.1]{MG24}.
+
+\subsection{Abstract simplicity}
+
+Write $F_{k,n}$ for the $k$-hypertournament obtained from the transitive
+tournament on $[n]=\{0,\ldots,n-1\}$ by reversing the edges of the cycle
+$0,1,\ldots,n-1,0$ and taking the parity of the backward edges on each
+ordered $k$-tuple. The definitions and the existence of the limits are
+given in Section~\ref{sec:preliminaries}. For
+$I\subseteq\{n\in\NN\mid n\geq4k-4\}$, let $M_{k,I}$ be the countable
+Fra\"iss\'e limit of the finite $k$-hypertournaments omitting
+$\{F_{k,n}\mid n\in I\}$ and let $T_{k,I}=\Th(M_{k,I})$.
+
+\begin{alphthm}[Normal subgroups]\label{thm:normal}
+\normalstatement
+\end{alphthm}
+
+For $I=\varnothing$, the simplicity assertion is established in
+\cite[Theorem~A and Section~4]{BSWY26}. Theorem~\ref{thm:normal} gives the same normal
+subgroup classification for the entire forbidden family construction.
+
+\subsection{Dividing lines}
+
+Theories obtained by omitting nonempty families in arity three behave
+differently from those in higher arity. The relation symbol is denoted by
+$R$, and we use the dividing-line notation of \cite{DjS04,KR17,CPT14}.
+The $\SU$-rank bound concerns singleton types in the home sort.
+
+\begin{alphthm}[Dividing lines]\label{thm:dividing}
+\dividingstatement
+\end{alphthm}
+
+Thus for nonempty $I$, simplicity of $T_{k,I}$ depends only on $k$.
+In particular it is independent of the least forbidden size $\min I$.
+The ternary theories have the same $\SOP_3$, $\TP_2$, and $\NSOP_4$
+properties as the generic $H_4$-free $3$-hypertournament
+\cite[Theorem~1.0.1]{MG24}. For $k\geq4$, the generic $H_{k+1}$-free
+$k$-hypertournament is supersimple of $\SU$-rank $1$ with the same
+forking criterion as in Theorem~\ref{thm:dividing}.
+
+\subsection{Uniform ternary simplicity}
+
+The ternary argument gives a bound in the point stabiliser and a bound
+in the whole group.
+
+\begin{alphthm}[Uniform simplicity in arity three]\label{thm:uniform}
+\uniformstatement
+\end{alphthm}
+
+Both bounds are independent of the forbidden family. The ambient bound
+uses an element of the stabiliser made from two conjugates, followed by
+a factorisation through two point stabilisers.
+
+\subsection*{Proofs and organisation}
+
+Section~\ref{sec:preliminaries} proves the covered-pair completion,
+the cycle calculation for cancellation, and the orbital separation
+needed in both group proofs.
+Section~\ref{sec:ternary-group} uses prime links to construct an
+equivariant amalgam, closes finite paths, and obtains a comeagre class
+in a point stabiliser. A sector construction keeps the seventh power
+in this class, and a dense-open argument in the closed set of elements
+whose seventh power is the identity gives Theorem~\ref{thm:uniform}.
+Section~\ref{sec:higher-group} uses positive mixed sets to build an
+ordered independence relation and constructs the commutator required
+by the ordered group argument. A pair of generic orders then gives the
+factorisation in the reduct.
+Section~\ref{sec:ternary-theory} constructs the ternary obstruction
+and the arrays for $\SOP_3$ and $\TP_2$, completes a four-cycle, and
+proves the dependence bounds in all arities.
+Section~\ref{sec:higher-theory} proves the higher-arity forking
+criterion by completing a diagram over the petals of an indiscernible
+sequence.
+
+\subsection*{Acknowledgements}
+The Danus system, an automated proof-search and verification system,
+assisted in preparing this paper and obtaining its main result.
+Because automated systems have limitations, it is possible that we have
+missed related references in the literature, and we welcome comments from
+experts.
+
+\section{Preliminaries}\label{sec:preliminaries}
+
+\subsection{Orientations and cancellation}
+
+We use the terminology for hypertournaments, cancellation, and
+Fra\"iss\'e classes in \cite[Sections~2--4]{Sul26} and
+\cite[Section~3]{Kon26}.
+
+\begin{defn}[Hypertournaments and cancellation]\label{defn:cancellation}
+For $k\geq3$, a $k$-hy\-per\-tour\-na\-ment on $V$ is a relation $R\subseteq V^k$
+that is false on tuples with repeated entries. On tuples of distinct
+entries, even permutations preserve $R$ and odd permutations reverse it.
+Thus on each $k$-set, $R$ consists of one of the two classes of enumerations
+modulo even permutations. An embedding is an injection that preserves
+and reflects $R$. Write $S\restr X$ for the structure induced on $X$ by
+$S$, and $\Forb(\FF)$ for the class of finite $k$-hypertournaments into
+which no member of the family $\FF$ embeds.
+
+A finite $k$-hypertournament $F$ is \emph{pair-cancelling} if
+$|F|\geq k+1$ and for every ordered pair of distinct vertices $u,v$ and
+every linear order $\prec$ on $F\setminus\{u,v\}$ there are
+$\prec$-increasing $(k-2)$-tuples $\bar w,\bar w'$ on which
+$R(u,v,\bar w)$ and $\neg R(u,v,\bar w')$ hold, respectively. Moving the
+pair to the end of the tuple has parity $2(k-2)$, so this is the
+convention of \cite[Definition~2.1]{Sul26}. For $k\geq4$, call $F$
+\emph{triple-cancelling} if $|F|\geq k+1$ and for every ordered triple
+$u,v,w$ of distinct vertices and every linear order on its complement,
+$R(u,v,w,\bar y)$ takes both values on increasing $(k-3)$-tuples
+$\bar y$ in that complement.
+\end{defn}
+
+\begin{defn}[The reversed-cycle family]\label{defn:sullivan}
+For $n\geq3k-2$ let $[n]=\{0,\ldots,n-1\}$ with its integer order.
+Write $u\sim v$ when $\{u,v\}$ is an edge of the cycle $C_n$, whose edges
+are $\{i,i+1\}$ for $0\leq i\leq n-2$ and $\{n-1,0\}$. In the
+tournament $T_n$, for distinct $u,v$ we have $u\to v$ if and only if
+$u<v$ and $u\not\sim v$, or $u>v$ and $u\sim v$. Put
+$\delta(u,v)=0$ if $u\to v$ and $\delta(u,v)=1$ otherwise. On distinct
+entries define $F_{k,n}=\Sigma_k(T_n)$ by
+\[
+ R(v_1,\ldots,v_k)\quad\Longleftrightarrow\quad
+ \sum_{1\leq i<j\leq k}\delta(v_i,v_j)=0\quad\text{in }\ZZ/2\ZZ .
+\]
+On repetitions $R$ is false. The reversed-cycle construction is given in
+\cite[Definitions~3.5 and~4.1]{Sul26}. The cited family uses the
+threshold $n\geq4k-4$ \cite[Lemma~4.3 and Proposition~4.11]{Sul26}.
+\end{defn}
+
+\begin{lem}[Cancellation along the cycle]\label{lem:cycle-cancellation}
+Let $k\geq3$ and $n\geq3k-2$. Then $F_{k,n}$ is a $k$-hypertournament.
+\begin{enumerate}
+\item For every $(k-1)$-set $B\subseteq[n]$ and every enumeration
+$\bar b$ of $B$, the relation $R(\bar b,x)$ takes both values as
+$x$ varies in $[n]\setminus B$.
+\item For $1\leq j\leq k-1$, let $\bar u$ be any injective $j$-tuple
+from $[n]$, and let $\prec$ be any linear order on its complement.
+Then $R(\bar u,\bar y)$ takes both values on $\prec$-increasing
+$(k-j)$-tuples $\bar y$ in the complement.
+\end{enumerate}
+In particular $F_{k,n}$ is pair-cancelling and, when $k\geq4$,
+triple-cancelling. These conclusions apply for every $n\geq4k-4$.
+\end{lem}
+
+\begin{proof}
+For distinct $u,v$, we have $\delta(u,v)+\delta(v,u)=1$. Swapping
+adjacent entries of an injective tuple preserves the contributions of
+all pairs other than the swapped pair and changes that pair's
+contribution by $1$ modulo $2$. This gives the hypertournament
+alternation rule. Writing $[P]$ for the indicator of a condition $P$,
+we have
+\begin{equation}\label{eq:backward}
+ \delta(u,v)=[u>v]+[u\sim v]\quad\text{in }\ZZ/2\ZZ.
+\end{equation}
+For $u<v$, the value is $0$ off the cycle and $1$ on it. For $u>v$,
+the values are $1$ off the cycle and $0$ on it, as \eqref{eq:backward}
+requires.
+
+Fix $B$ and $\bar b=(b_1,\ldots,b_{k-1})$ as in (1). Put
+$A=[n]\setminus B$. The parity defining $R(\bar b,x)$ is that of
+$\kappa+\mu(x)+\nu(x)$, where $\kappa=\sum_{1\leq i<j\leq k-1}
+\delta(b_i,b_j)$ is constant in $x$ and
+\[
+ \mu(x)=|\{b\in B\mid b>x\}|,\qquad
+ \nu(x)=|\{b\in B\mid b\sim x\}|.
+\] It suffices to find two values of $\mu+\nu$ of opposite
+parity.
+
+As $B$ is nonempty, the components of the cycle on $A$ are runs of
+cyclically consecutive vertices. Each run has the form
+$\{r,\ldots,r+l-1\}$ modulo $n$, with $r-1,r+l\in B$. Distinct runs
+have distinct following vertices $r+l$, so there are at most $k-1$
+runs. Since $|A|=n-k+1\geq2k-1>2(k-1)$, some run has length
+$l\geq3$. At its two endpoints $\nu$ is $1$, and at the respective
+neighbours inside the run $\nu$ is $0$. The endpoint-neighbour
+edges are distinct, so at least one is different from $\{n-1,0\}$.
+Write that edge as $\{t,t+1\}$ in the integer order. Since $t+1\notin B$,
+the sets of elements of $B$ greater than $t$ and greater than $t+1$
+are equal. Hence $\mu(t)=\mu(t+1)$, whereas $\nu(t)$ and $\nu(t+1)$
+differ by $1$. Exactly one of $R(\bar b,t)$ and $R(\bar b,t+1)$ holds.
+
+For (2), put $W=[n]\setminus\bar u$. We have
+$|W|=n-j\geq2k-1\geq k-j+1$. Take the $k-1-j$ largest elements of
+$W$ in $\prec$, with increasing enumeration $\bar w$. This tuple is
+empty when $j=k-1$. Apply (1) to the enumeration $(\bar u,\bar w)$
+of a $(k-1)$-set. For each $x$ outside that set, $(x,\bar w)$ is
+increasing in $\prec$. Moving $x$ from the end of $(\bar u,\bar w,x)$
+to the beginning of $(\bar w,x)$ uses $k-1-j$ transpositions.
+The parity is independent of $x$, so the two truth values from (1)
+give both values of $R(\bar u,x,\bar w)$.
+
+The size bound $n\geq k+1$ holds. Taking $j=2$ gives pair-cancellation,
+also in the convention with the pair last, and taking $j=3$ gives
+triple-cancellation for $k\geq4$. Finally $4k-4\geq3k-2$.
+\end{proof}
+
+\subsection{Completion and orbits}
+
+\begin{lem}[Covered-pair completion]\label{lem:covered}
+Let $\FF$ be a family of finite pair-cancelling $k$-hypertournaments.
+On a finite set $V$, let $P_1,\ldots,P_m$ be subsets, with $m\geq1$,
+and let $S_i\in\Forb(\FF)$ be a structure on $P_i$. Assume the
+$S_i$ agree on all overlaps. Call a pair covered if it lies in some
+$P_i$. Assume that
+\begin{equation}\label{eq:covered}
+ \text{every subset of $V$ all of whose pairs are covered lies in some $P_i$.}
+\end{equation}
+Let $\prec$ be a linear order on $V$ and $\sqsubseteq$ a linear order
+on the uncovered pairs. There is a completion $S\in\Forb(\FF)$
+on $V$ inducing each $S_i$, with the following rule. Every $k$-set
+$W$ contained in no $P_i$ has an uncovered pair. If $\{u,v\}$ is
+its $\sqsubseteq$-least uncovered pair, with $u\prec v$, and
+$\bar w$ increasingly enumerates $W\setminus\{u,v\}$, then
+$R^S(u,v,\bar w)$ holds.
+\end{lem}
+
+\begin{proof}
+We adapt the least-unordered-pair construction of
+\cite[Proposition~3.3]{Kon26} to a family of prescribed pieces, with
+the two orders arbitrary. The two-piece amalgamation is
+\cite[Proposition~2.5]{Sul26}.
+
+A $k$-set contained in a piece takes its orientation from that piece.
+The agreement on overlaps makes the choice independent of the piece.
+A $k$-set in no piece contains an uncovered pair by
+\eqref{eq:covered}. Orient it by the rule in the statement, making
+exactly the even rearrangements of the chosen tuple positive.
+Each $k$-set now has one orientation, and tuples with repetitions
+are excluded.
+
+Suppose that an induced copy $X$ of a member of $\FF$ occurs in $S$.
+Pair-cancellation transfers to $X$ by transporting the linear order
+for each pair along the isomorphism. If all pairs of $X$ are covered,
+\eqref{eq:covered} puts $X$ in a piece, contradicting
+$S_i\in\Forb(\FF)$. Otherwise let $\{u,v\}$ be the least uncovered
+pair of $X$, with $u\prec v$. Every $k$-set of $X$ through $u,v$
+has the same least uncovered pair, since every uncovered pair of
+such a set belongs to $X$. Consequently $R^S(u,v,\bar w)$ holds
+for every increasing $(k-2)$-tuple $\bar w$ in
+$X\setminus\{u,v\}$. This contradicts cancellation for the restricted
+order on $X\setminus\{u,v\}$.
+\end{proof}
+
+\begin{setup}[Limits, types, and stabilisers]\label{setup:limits}
+Let $\mathcal A$ be a nonempty class of finite structures in a
+countable language, closed under isomorphism and with countably
+many isomorphism types. Assume that $\mathcal A$ has the hereditary,
+joint embedding, and amalgamation properties. Fra\"iss\'e's theorem
+gives a countable locally finite homogeneous structure with age
+$\mathcal A$, unique up to isomorphism
+\cite[Theorem~4.4.2, Remark~4.4.3, and Theorem~4.4.4]{TZ12}.
+Local finiteness means that each finite subset lies in a finite
+substructure. For $A\subseteq B$ in $\mathcal A$, every embedding
+of $A$ into the limit extends to an embedding of $B$. The limit is
+countably infinite if $\mathcal A$ has arbitrarily large members.
+The language may include named constants and unary function symbols.
+Substructures contain the named constants and are closed under the
+functions.
+
+Let $\FF$ be a family of finite pair-cancelling $k$-hypertournaments.
+Given two members of $\Forb(\FF)$ agreeing on a common induced
+substructure, first take them disjoint outside this substructure.
+Any set with all its pairs covered by the two sides lies on one side,
+since pairs across the two complements are uncovered.
+Lemma~\ref{lem:covered} thus gives strong amalgamation.
+This is the strong amalgamation assertion of
+\cite[Proposition~2.5]{Sul26} and \cite[Proposition~3.4]{Kon26}.
+Omission gives closure under isomorphism and the hereditary property.
+Amalgamation over the empty structure gives joint embedding.
+There are finitely many structures of each finite size up to
+isomorphism, and iterating disjoint amalgamation of singletons gives
+arbitrarily large ones. Fra\"iss\'e's theorem therefore gives the
+countably infinite limit $M$ of $\Forb(\FF)$.
+For the family $\{F_{k,n}\mid n\in I\}$ we write $\FF_I$ and use
+$M=M_{k,I}$. Lemma~\ref{lem:cycle-cancellation} applies.
+
+For a homogeneous $M$ with this age, put $G=\Aut(M)$ and
+$G_{(E)}=\{g\in G\mid g\restr E=\mathrm{id}_E\}$. For a finite
+$E$, the orbit of a tuple over $E$ is determined by its induced
+structure with $E$, with the tuple entries named in order.
+We identify tuples with their sets of entries in set expressions.
+\end{setup}
+
+We will use the extension property in the following form. If
+$Z\subseteq M$ is finite and $S\in\Age(M)$ extends $M\restr Z$,
+embed $S$ into $M$ by $e$. The isomorphism $e(z)\mapsto z$ on $e(Z)$
+extends to an automorphism by homogeneity. Composing with $e$ embeds
+$S$ over $Z$. Likewise, two tuples are in the same orbit under
+$G_{(E)}$ precisely when the map fixing $E$ and taking one tuple to
+the other is a well-defined isomorphism. In particular $G$ is transitive
+on points, since the one-point induced structures are isomorphic.
+A point orbit over $E$ that contains a point outside $E$ is disjoint
+from $E$.
+
+\begin{lem}[Orbits of pointwise stabilisers]\label{lem:orbits}
+Let $k\geq3$, let $\FF$ be a family of finite pair-cancelling
+$k$-hypertournaments, and let $M$ be a nonempty countable homogeneous
+$k$-hypertournament with age $\Forb(\FF)$. For every finite $E\subseteq M$
+the following assertions hold.
+\begin{enumerate}
+\item Every $G_{(E)}$-orbit outside $E$ is infinite. In particular $M$
+is infinite.
+\item Let $O$ be a $G_{(E)}$-orbit disjoint from $E$, let $E\subseteq
+Z\subseteq M$ be finite, and let $y,y'$ be distinct elements of
+$Z\setminus E$. There are distinct $z_1,\ldots,z_{k-1}\in O\setminus Z$
+such that
+\[
+ R(y,z_1,\ldots,z_{k-1})\quad\text{and}\quad
+ \neg R(y',z_1,\ldots,z_{k-1}).
+\]
+\item Every nonidentity element of $G$ has infinite support.
+\item The action of $G_{(E)}$ on each orbit outside $E$ is faithful.
+\item The action of $G_{(E)}$ on each orbit outside $E$ is primitive.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For (1), fix $x\notin E$ and any finite $Z$ containing $E\cup\{x\}$.
+Use $Z$ and $E\cup\{x^*\}$ as the pieces of
+Lemma~\ref{lem:covered}, where $x^*$ is new and has the induced
+one-point extension of $x$ over $E$. They agree on $E$. Every
+covered pair through $x^*$ has its other point in $E$, so
+\eqref{eq:covered} holds. Embed the completion over $Z$ by the
+extension property. The image of $x^*$ is outside $Z$ and belongs
+to the orbit of $x$ over $E$, by the induced isomorphism over $E$.
+Taking $E=\varnothing$ also gives infinitude of $M$.
+
+For (2), choose $o\in O$. Use the pieces $Z$ and
+$E\cup\{z_i\}$ for $1\leq i\leq k-1$, with the latter copies of
+$E\cup\{o\}$ over $E$ and all $z_i$ new. The pieces agree on $E$.
+A subset with all pairs covered containing $z_i$ is contained in
+$E\cup\{z_i\}$, and any such subset with no $z_i$ lies in $Z$.
+Choose the first two uncovered pairs to be
+$\{y,z_1\}\sqsubset\{y',z_1\}$. Choose the vertex order to begin
+\[
+ y\prec z_1\prec y'\prec z_2\prec\cdots\prec z_{k-1},
+\]
+with the other elements of $Z$ afterward. The least uncovered pair
+in $\{y,z_1,\ldots,z_{k-1}\}$ is $\{y,z_1\}$. In the corresponding
+set through $y'$ it is $\{y',z_1\}$. Lemma~\ref{lem:covered} gives
+$R(y,z_1,\ldots,z_{k-1})$ and $R(z_1,y',z_2,\ldots,z_{k-1})$.
+A transposition gives the required negative orientation. Embedding
+the completion over $Z$ yields distinct points outside $Z$, with
+each point in $O$ by the copied one-point structure over $E$.
+
+For (3), suppose that $g\neq1$ has finite support $Z$. Take $y$ in
+its support and let $y'=g(y)$. Injectivity gives $y'\in Z$.
+Apply (2) with empty base and $O=M$. The separating tuple is fixed
+by $g$, contradicting preservation of $R$ from $y$ to $y'$.
+For (4), if $h\in G_{(E)}$ fixes $O$ pointwise and moves $y$, then
+both $y$ and $y'=h(y)$ lie outside $E\cup O$. Apply (2) to
+$Z=E\cup\{y,y'\}$. The separating tuple lies in $O$ and is fixed
+by $h$, again contradicting preservation of $R$.
+
+For (5), let $\sim_0$ be a $G_{(E)}$-invariant equivalence relation
+on $O$ with $x_0\sim_0 y_0$ for distinct $x_0,y_0$. Fix distinct
+$x,z\in O$ and take new points $y,y'$. Use the piece
+$E\cup\{x,z\}$ with its induced structure, and the three pieces
+over $E$ on the ordered pairs
+\[
+ (x,y),\qquad (y,y'),\qquad (y',z).
+\]
+On each of the last three pieces transport the structure on
+$E\cup\{x_0,y_0\}$ by mapping $(x_0,y_0)$ to the displayed pair.
+The opposite pieces meet only in $E$. Consecutive pieces agree over
+$E$ and the single shared point because $x,z,x_0,y_0$ all belong
+to $O$. All pairs meeting $E$ are covered. Among the four outside
+points the two uncovered pairs are $\{x,y'\}$ and $\{y,z\}$,
+and every triple contains one of them. Thus a subset with all
+pairs covered uses at most two outside points, which lie in one
+piece if there are two. Apply Lemma~\ref{lem:covered} and embed over
+$E\cup\{x,z\}$. If $y^*,y'^*$ are the new images, the orbit
+criterion for pairs gives
+$x\sim_0 y^*\sim_0 y'^*\sim_0 z$.
+Hence $\sim_0$ is universal.
+\end{proof}
+
+\section{Ternary simplicity}\label{sec:ternary-group}
+
+Prime link tournaments and pair-cancellation give the equivariant
+completions used to find short products in a point stabiliser.
+
+\subsection{Prime links and anchored amalgamation}
+
+\begin{notation}
+For distinct $x,y,z$ in a ternary structure $X$, put
+$\omega_X(x,y,z)=0$ if $R^X(x,y,z)$ holds and $1$ otherwise. For $z\in X$,
+the \emph{link tournament} at $z$ has vertex set $X\setminus\{z\}$
+and arrow $x\to y$ when $\omega_X(z,x,y)=0$. A module of a tournament
+is a set $W$ such that each outside vertex beats all of $W$ or loses
+to all of $W$. A tournament is prime if its only modules are the
+empty set, the singletons, and the whole vertex set. Reversing
+all arrows preserves the modules.
+\end{notation}
+
+Write $H_4$ for the $4$-vertex $3$-hypertournament in
+\cite[Definition~2.2 and Example~2.3]{Sul26}. It is pair-cancelling.
+It is the unique such structure on four vertices up to isomorphism.
+Indeed, once a triple is oriented, cancellation on its three pairs
+forces the orientations of the other three triples. The two choices
+of orientation for the initial triple are interchanged by a
+relabeling.
+
+\begin{thm}[Prime links]\label{thm:prime-links}
+For every $n\geq8$, rotation by one modulo $n$ is an automorphism of
+$F_{3,n}$, and every link tournament of $F_{3,n}$ is prime.
+\end{thm}
+
+\begin{proof}
+For $v_0<v_1<v_2$, the value of $\omega(v_0,v_1,v_2)$ is the sum
+modulo $2$ of the three cycle-adjacency indicators by
+\eqref{eq:backward}. The same formula holds for cyclic shifts of an
+increasing triple since a $3$-cycle is even. Rotation preserves
+the cyclic order of such triples and preserves cycle adjacency.
+Every other enumeration differs from one of these by a permutation,
+which changes the value by the same parity before and after rotation.
+Thus rotation is an automorphism. Its powers identify all links
+with the link at $0$.
+
+For $1\leq a<a'\leq n-1$, the parity at $0$ is
+\[
+ \omega(0,a,a')=[a=1]+[a'=n-1]+[a'=a+1]\quad\text{in }\ZZ/2\ZZ.
+\]
+Put $x=1$, $y=n-1$ and $J=\{2,\ldots,n-2\}$. The link on $J$
+has the increasing arrows with consecutive arrows reversed.
+The arrows involving $x,y$ are
+\[
+ x\to2,\quad a\to x\ (3\leq a\leq n-2),\qquad
+ y\to a\ (2\leq a\leq n-3),\quad n-2\to y,\quad x\to y.
+\]
+The last arrow has parity $1+1+0=0$.
+
+Suppose $U$ is a proper module of the link on $J$ with at least two
+vertices. Write $u=\min U$ and $v=\max U$. If $u>2$ then
+$u\to u-1\to v$, so the outside vertex $u-1$ distinguishes $u,v$.
+If $v<n-2$ then $u\to v+1\to v$, and $v+1$ distinguishes them.
+Therefore $u=2$ and $v=n-2$. Every $w$ with $4\leq w\leq n-4$
+satisfies $2\to w\to n-2$, so it belongs to $U$. In particular
+$4,n-4\in U$ since $n\geq8$. The arrows $4\to3\to2$ and
+$n-2\to n-3\to n-4$ force $3,n-3\in U$ as well. This gives
+$U=J$, a contradiction.
+
+If $U$ is a proper module of the whole link with at least two
+vertices, then $U\cap J$ is a module of the link on $J$. If
+$J\subseteq U$, an omitted $x$ distinguishes $2,3$ and an omitted
+$y$ distinguishes $2,n-2$. Thus both must lie in $U$, contrary to
+properness. We may therefore assume that $|U\cap J|\leq1$.
+If $U$ contains both $x,y$, take an outside $w\in\{3,\ldots,n-3\}$,
+which exists since this set has at least three points. Then
+$y\to w\to x$. If $U=\{x,j\}$ with $j\in J$, uniformity at $y$
+forces $j=n-2$. The outside point $2$ then distinguishes $x,n-2$.
+If $U=\{y,j\}$, uniformity at $x$ forces $j=2$, and the outside
+point $3$ distinguishes $y,2$. This proves primeness.
+\end{proof}
+
+For the rest of this section let $I\subseteq\{n\in\NN\mid n\geq8\}$,
+$M=M_{3,I}$, $\KK=\Forb(\FF_I)$, and fix $d\in M$.
+
+\begin{prop}[Anchored products and finite actions]\label{prop:anchored}
+Let $B_1,B_2\in\KK$ agree on $C=B_1\cap B_2$, with $d\in C$.
+The \emph{anchored product} $B_1\otimes_d B_2$ extends the two
+structures and orients cross triples, for distinct entries, by
+\begin{align}
+ R(u,u',w)&\ \Longleftrightarrow\ R^{B_1}(u,u',d),
+   &&u,u'\in B_1\setminus C,\ w\in B_2\setminus C,\label{eq:anchor-left}\\
+ R(w,w',u)&\ \Longleftrightarrow\ R^{B_2}(w,w',d),
+   &&u\in B_1\setminus C,\ w,w'\in B_2\setminus C,\label{eq:anchor-right}\\
+ R(u,w,c)&,
+   &&u\in B_1\setminus C,\ w\in B_2\setminus C,\ c\in C.\label{eq:anchor-base}
+\end{align}
+It belongs to $\KK$ and is associative for pieces with a common
+pairwise intersection. Automorphisms of the pieces fixing $d$,
+preserving $C$, and agreeing on $C$ act by their union on the product.
+In particular finite pointed $\Gamma$-structures in $\KK$ have
+amalgamation and joint embedding for any group $\Gamma$.
+
+Let $(B',d)$ carry a $\Gamma$-action $\rho$ of odd finite image $Q$,
+and let $B'\cup\{x\}\in\KK$ be a one-point extension. Some finite
+$E\in\KK$ extends $B'\cup\{x\}$ and carries an action extending $\rho$
+with image isomorphic to $Q$. For finitely generated $\Gamma$, the
+class of all such pointed finite odd-image actions is a Fra\"iss\'e
+class whose limit has reduct $(M,d)$. Every finite subset of this
+limit lies in a finite invariant substructure, and finite equivariant
+extensions embed over their invariant bases.
+
+The independence relation over bases containing $d$ given by this
+product is invariant and satisfies existence and stationarity.
+It fails base monotonicity.
+\end{prop}
+
+\begin{proof}
+\noindent\textbf{Step 1.} The anchored product omits the forbidden
+structures. The two copying rules are compatible with swapping the
+two points on one side by alternation. Together with
+\eqref{eq:anchor-base} they specify each cross triple once, and the
+structures agree on the other triples in the intersection.
+
+Suppose $X\cong F_{3,n}$ is induced in the product. It meets both
+complements since the pieces belong to $\KK$. Put $X_0=X\cap C$
+and $X_i=X\cap(B_i\setminus C)$ for $i=1,2$. For $u\in X_1$,
+the set $X_2$ is a module in the link at $u$ on $X$. For an
+outside link point $z\in X_1$, $R(u,z,w)$ for $w\in X_2$ is
+determined by $R^{B_1}(u,z,d)$. For $z\in X_0$, it is false
+for all $w\in X_2$ by \eqref{eq:anchor-base}. By
+Theorem~\ref{thm:prime-links} either $X_2$ is a singleton or
+$X_2=X\setminus\{u\}$. In the latter case $X_0=\varnothing$,
+$d\notin X$, and replacing $u$ by $d$ embeds $X$ into $B_2$
+by \eqref{eq:anchor-right}. Thus $X_2$ is a singleton.
+For $w\in X_2$, the set $X_1$ is a module in the link at $w$,
+since \eqref{eq:anchor-right} treats $X_1$ uniformly for outside
+points of $X_2$, and $R(w,z,u)$ for $z\in X_0$ and $u\in X_1$
+follows by the cyclic shift of \eqref{eq:anchor-base}. If
+$X_1=X\setminus\{w\}$, replacing $w$ by $d$ embeds $X$ into $B_1$
+by \eqref{eq:anchor-left}. Hence $X=X_0\cup\{u,w\}$ with
+$|X_0|=n-2\geq6$. Now $R(u,w,z)$ holds for every $z\in X_0$,
+contrary to Lemma~\ref{lem:cycle-cancellation}.
+
+\noindent\textbf{Step 2.} The product is equivariant and associative.
+The union of the two specified automorphisms is a bijection
+preserving both complements. The copying tests
+\eqref{eq:anchor-left} and \eqref{eq:anchor-right} are preserved
+because each automorphism fixes $d$. The base rule
+\eqref{eq:anchor-base} depends only on the part containing each
+point. Thus the union preserves all orientations. Applying this
+to each element of $\Gamma$ gives an action on the amalgam.
+Joint embedding uses $C=\{d\}$. For odd-image actions the union
+image embeds in the product of the two images, so has odd order.
+
+For three pieces agreeing on $C$, both bracketings agree on a
+triple inside a piece. With two points of one complement and one
+of another, both bracketings use the pair's relation to $d$ in its
+piece. For points of two distinct complements and a point of $C$,
+with the complements listed from left to right, both give the
+orientation of \eqref{eq:anchor-base}. For
+$x_i\in B_i\setminus C$, the left bracketing makes $R(x_1,x_2,x_3)$
+equivalent to $R(x_1,x_2,d)$ in the inner product, which holds.
+The right bracketing gives $R(x_2,x_3,x_1)$ by the corresponding
+inner product. This is the same orientation.
+
+\noindent\textbf{Step 3.} A one-point extension can be spread over
+a regular orbit. Let $t$ be the given structure on $B'\cup\{x\}$.
+Take $O=\{x_q\mid q\in Q\}$ with $x_1=x$ and let $Q$ act on
+$O$ by left multiplication, and on $B'$ by the given action.
+Keep $B'$ and for distinct $b,b'\in B'$ prescribe
+\[
+ R(x_q,b,b')\quad\Longleftrightarrow\quad
+ R^t(x,q^{-1}b,q^{-1}b').
+\]
+The $Q$-orbits of unordered pairs in $O$ are
+$o_c=\{\{x_q,x_{qc}\}\mid q\in Q\}$, with $c\neq1$ and
+$o_c=o_{c^{-1}}$. Since $Q$ has odd order, $c\neq c^{-1}$.
+Choose one $c$ from each inverse pair and direct the pairs of
+$o_c$ by $x_q\to x_{qc}$. Each vertex has one outgoing and one
+incoming arrow in each such orbit. Linearly order the orbits.
+For a triple with at least two points of $O$, take the least
+orbit of its $O$-pairs. The arrows from that orbit in the triple
+form a single arrow, a directed path of two arrows, or a directed
+triangle. In the single-arrow case $u\to v$ put $R(u,v,z)$ for
+the third point $z$. In the other cases take the orientation
+along the path or triangle. For the triangle the possible
+starting points give cyclic shifts. Thus for every arrow $u\to v$
+from the selected orbit the rule gives $R(u,v,z)$ toward the
+third point.
+
+The formula for one point of $O$ is preserved by $g\in Q$ because
+$(gq)^{-1}gb=q^{-1}b$. The other rules are equivariant under
+left multiplication and the order on orbit names is fixed.
+A setwise stabiliser of a triple in an odd-order group acts on
+it by the identity or a $3$-cycle, so these rules agree under
+each such stabiliser. The resulting action fixes $d$ and has
+image isomorphic to $Q$. The induced structure on $B'\cup\{x\}$
+is $t$.
+
+A forbidden copy $X$ with at most one point of $O$ lies in some
+$B'\cup\{x_q\}$, which is isomorphic to $t$ via $q^{-1}$ on $B'$
+and $x_q\mapsto x$. Otherwise choose an arrow $u\to v$ from the
+least pair orbit in $X\cap O$. In every triple of $X$ through
+this arrow the least pair orbit remains the same, including when
+the third point is in $B'$. Hence $R(u,v,z)$ holds for every
+$z\in X\setminus\{u,v\}$. Cancellation excludes $X$.
+
+\noindent\textbf{Step 4.} The limit of the finite action class has
+the required reduct. Name $d$ and use unary functions for a finite
+generating set and its inverses. Substructures are invariant subsets
+containing $d$. Restriction of an action is a quotient of the finite
+image, so retains odd order. The class is nonempty because $\{d\}$
+carries the trivial action. It is closed under isomorphism and has
+countably many isomorphism types, since the generators determine
+each action. Step 2 gives joint embedding and amalgamation.
+The form of Fra\"iss\'e's theorem in Setup~\ref{setup:limits} gives
+the limit of the finite action class
+\cite[Definition~4.4.1, Theorem~4.4.2, Remark~4.4.3, and Theorem~4.4.4]{TZ12}.
+This limit is a union of finite invariant substructures.
+The age of its reduct is the pointed class because every pointed
+structure in $\KK$ carries the trivial action.
+
+Given a finite pointed substructure $A$ of the reduct and a
+one-point extension $A\cup\{x\}$, choose a finite invariant
+$B'\supseteq A$ in the limit. The anchored product of $A\cup\{x\}$
+and $B'$ over $A$ gives an extension on $B'\cup\{x\}$. Step 3
+extends the action of $B'$ over a finite structure containing $x$.
+The equivariant extension property of the limit embeds this
+structure over $B'$. Thus the reduct has the one-point extension
+property. The pointed limit $(M,d)$ has the same property by
+Setup~\ref{setup:limits}, so back-and-forth gives the claimed
+identification. The group action and its finite equivariant
+extension property transport through this identification.
+
+\noindent\textbf{Step 5.} The product relation fails base
+monotonicity. For finite sets with $d\in A$ and disjoint
+$B\setminus A,C\setminus A$, write $B\perp_A C$ when the induced
+structure equals $(A\cup B)\otimes_d(A\cup C)$. Invariance follows
+from the rules with $d$ fixed. For existence, take a disjoint copy
+of either side over $A$, form the product, and embed it over the
+other side. For stationarity, an isomorphism over $A$ of one
+piece with its replacement and the identity on the other piece
+preserve the three product rules. Their union is an isomorphism
+over the other piece, and homogeneity extends it.
+
+Let $A=\{d\}$, $B=\{b\}$, $C=\{c\}$, and $D=\{e\}$, and form
+the product of $\{d,b\}$ and $\{d,c,e\}$ with $R(c,e,d)$.
+This four-point structure lies in $\KK$ because the forbidden
+sizes are at least eight, so it occurs over its anchor in $M$.
+It satisfies $B\perp_A C\cup D$ and $R(c,e,b)$, hence
+$\neg R(b,e,c)$. The relation $B\perp_{A\cup C}D$ would give
+$R(b,e,c)$ by \eqref{eq:anchor-base}.
+\end{proof}
+
+\subsection{Finite cyclic extensions}
+
+Every finite cycle of an automorphism fixing $d$ has odd length.
+In fact, on an even cycle of length $2l$ its $l$th power would swap
+two points $u,v$ while fixing $d$, which reverses $R(d,u,v)$.
+The argument applies also to automorphisms of finite structures
+containing $d$. Such a finite automorphism therefore has odd order.
+
+\begin{lem}[Fresh realisations and controlled closing]\label{lem:closing}
+Let $G=\Aut(M)$ and $w\in G\setminus\{1\}$. For every finite
+$E\subseteq M$ and every orbit $O\subseteq M\setminus E$ of
+$G_{(E)}$, the set $O\setminus\Fix(w)$ is infinite.
+Consequently, if $F\in\KK$ extends $M\restr A$ for a finite
+$A\subseteq M$, and $S\subseteq M$ is finite, then $F$ embeds
+over $A$ by $e$ with
+\[
+ e(x)\notin S,\qquad e(x)\neq w(e(y))\qquad (x,y\in F\setminus A).
+\]
+
+Let $\phi$ be a finite partial isomorphism of $M$ fixing $d$ in
+its domain, and write $A=\dom\phi\cup\ran\phi$. Its components
+are cycles and maximal directed paths $(z_0,\ldots,z_s)$ with
+$s\geq1$, $z_0\notin\ran\phi$, and $z_s\notin\dom\phi$.
+Let $l\geq2$ bound the number of vertices of each path, put
+$D=\lceil(l-1)/2\rceil$, and let $P$ be an odd multiple of the
+cycle lengths with $P>6D$. There is an automorphism $\phi^+$ of a
+finite induced substructure on $A^+\supseteq A$ extending $\phi$
+with $(\phi^+)^P=1$. Its orbits are the original cycles and,
+for each maximal path, one $P$-cycle meeting $A$ exactly in that
+path. The successor of the last point and the predecessor of the
+first point of each path are outside $A$. For any finite $S$ and
+nonidentity $w$, the points of $A^+\setminus A$ may be chosen
+to avoid $S$ and to satisfy $x\neq w(y)$ for all
+$x,y\in A^+\setminus A$.
+\end{lem}
+
+\begin{proof}
+Suppose $O\setminus\Fix(w)$ is a finite set $S_0$. The orbit $O$
+is infinite by Lemma~\ref{lem:orbits}. Take a
+$G_{(E\cup S_0)}$-orbit $O_1$ of a point of $O\setminus S_0$.
+It stays inside $O\setminus S_0$ because the stabiliser preserves
+$O$ and fixes $S_0$. Choose $y$ moved by $w$ with both $y,w(y)$
+outside $E\cup S_0$, using infinite support. Orbital separation
+over $E\cup S_0$ gives two points of $O_1$ distinguishing $y,w(y)$.
+Both are fixed by $w$, a contradiction.
+
+Enumerate the new vertices of $F$ and embed them one at a time.
+The realisations of the next one-point extension comprise an orbit
+outside the current embedded set, by the extension and orbit
+properties. Infinitely many are moved by $w$. Choose one outside
+$S$, the $w$-images of previously embedded new vertices, and
+their $w^{-1}$-images. The two exclusions give the required
+inequality for distinct vertices, and being moved gives it for
+equal vertices.
+
+For the closing assertion, the graph of $\phi$ on $A$ has in-degree
+and out-degree at most one. Every point has an incident arrow.
+Consequently each component is a cycle or one of the stated
+paths, and every point belongs to exactly one component.
+
+\noindent\textbf{Step 1.} Extend $\phi$ to an automorphism $g$
+whose orbits meet $A$ in the given components. In a back-and-forth
+enumeration, when adding a prescribed domain point, choose its
+image with the transported finite type outside the current domain
+and range and outside the point itself. When adding a prescribed
+range point, impose the corresponding condition on its preimage.
+Each choice is possible by the infinite-orbit assertion of
+Lemma~\ref{lem:orbits}. Every added arrow has a fresh endpoint
+outside the previous domain and range, and its endpoints differ.
+
+If a finite $g$-path starts and ends in $A$, or forms a cycle, all
+of its arrows are in $\phi$. To see this, among its arrows outside
+$\phi$ take the one added last. Its fresh endpoint is outside $A$.
+It is incident with a different arrow of the path or cycle,
+since it is interior in the first case and the added arrow is
+not a loop in the second. The other arrow would have put it in
+the domain or range earlier, a contradiction. Thus the finite
+$g$-orbits meeting $A$ are exactly the $\phi$-cycles.
+Each infinite orbit meeting $A$ meets it in one maximal path,
+because any two points of its intersection with $A$ are joined
+along $g$ by arrows of $\phi$. Every maximal path lies in an
+infinite orbit, since its first point has no $\phi$-predecessor.
+
+\noindent\textbf{Step 2.} Close the paths into cycles of length
+$P$. Let $B_{\rm fin}$ be the union of the $\phi$-cycles.
+For each maximal path $(z_{j,0},\ldots,z_{j,s_j})$, let
+$c_j=\lfloor s_j/2\rfloor$ and $a_j=z_{j,c_j}$. Its vertices are
+$g^t(a_j)$ for $-c_j\leq t\leq s_j-c_j$, a range contained in
+$[-D,D]$. Use the finite set
+\[
+ B=B_{\rm fin}\ \dot\cup\ \{x_{j,s}\mid j\text{ indexes a path},
+                                      \ s\in\ZZ/P\ZZ\}.
+\]
+Let $\beta$ equal $g$ on $B_{\rm fin}$ and send
+$x_{j,s}$ to $x_{j,s+1}$. Then $\beta^P=1$.
+
+Call a subset $U$ of $B$ liftable if the residues of its points
+$x_{j,s}$ admit representatives in a single integer interval of
+length at most $2D$. For fixed representatives, the lift
+$\lambda_U$ fixes the points in $B_{\rm fin}$ and sends
+$x_{j,s}$ to $g^t(a_j)$ for the representative $t$ of $s$.
+Different paths lie in different infinite orbits, so this is
+injective. Two choices of interval change all representatives
+by the same multiple $\mu P$. Indeed, if the changes are
+$\mu_x P,\mu_y P$, then $|\mu_x-\mu_y|P\leq4D<P$.
+Thus the two lifts differ by $g^{\mu P}$, which fixes
+$B_{\rm fin}$ pointwise. When there are no residues the lift
+is the identity.
+
+A subset is liftable exactly when every pair is liftable. For the
+reverse implication, take any one residue $p$ and choose all
+representatives in $[p-2D,p+2D]$ using the pairwise circular
+distance bound. If $r$ and $s$ are the extreme representatives,
+$|s-r|\leq4D$. The complementary circular gap is at least
+$P-4D>2D$. Therefore $s-r\leq2D$, since the circular distance
+between the extreme residues is at most $2D$.
+On a liftable triple take the orientation transported from $M$
+along a lift. The common shift calculation proves independence
+of the choice. Identify $g^t(a_j)\in A$ with $x_{j,t\bmod P}$.
+The entire $A$ is liftable in $[-D,D]$ with the identity lift
+under this identification. Thus the orientations on $A$ are
+preserved, and $\beta$ extends $\phi$ there. Shifting the
+interval of a lift by one intertwines $\beta$ with $g$, including
+on $B_{\rm fin}$. Hence $\beta$ preserves the orientation on
+liftable triples.
+
+A nonliftable pair consists of $x_{j,s},x_{j',s'}$ with
+circular distance greater than $2D$. Orient its arrow from the
+smaller path index to the larger when the indices differ.
+Within one cycle orient $x_{j,s}\to x_{j,s+e}$ for
+$0<e<P/2$. Exactly one direction is chosen since $P$ is odd.
+Each $\beta$-orbit of nonliftable pairs is an oriented matching
+between cycles or a fixed-step set of arrows in one cycle.
+It has in-degree and out-degree at most one. Order these
+orbits linearly. On any nonliftable triple use its least
+nonliftable pair orbit, giving the orientation along its
+single arrow, directed path, or directed triangle as in
+Proposition~\ref{prop:anchored}. In particular the directed
+pair from any arrow of the least orbit is positive toward the
+third point. The rule is $\beta$-invariant. Any power of $\beta$
+preserving the set of a triple has odd order and acts by the
+identity or a $3$-cycle, consistently with that orientation.
+
+If a forbidden copy $X$ in $B$ has all pairs liftable, a lift
+embeds $X$ into $M$. For a triple of $X$, the restriction of
+this lift gives its prescribed orientation by the
+independence of the interval. Otherwise choose a directed
+nonliftable pair from the least orbit of such pairs in $X$.
+It stays in the least orbit in every triple of $X$ through
+it. Its link is constant, contrary to cancellation.
+Therefore $B\in\KK$.
+
+The cycles of $\beta$ in $B_{\rm fin}$ are the original ones.
+Each other cycle has $P$ points and meets $A$ in exactly the
+residues of its path. This path has at most $2D+1<P$ points,
+and the next and previous residues at its two ends are outside
+the path. Thus each end has the required fresh successor or
+predecessor.
+
+\noindent\textbf{Step 3.} Realise the finite model. Embed $B$ over
+$A$ using the first part with $S,w$ when these are prescribed.
+For the resulting embedding $e$, take $A^+=e(B)$ and
+$\phi^+=e\beta e^{-1}$. This transfers the orbit and freshness
+properties to $M$.
+\end{proof}
+
+\subsection{Generic automorphisms and powers}
+
+We give the comeagre class argument directly from finite actions.
+For the general criterion in terms of joint embedding and weak
+amalgamation, see \cite[Theorem~3.4]{KR07}.
+
+\begin{prop}[The generic class of a finite stabiliser]\label{prop:generic}
+Let $D\subseteq M$ be finite and nonempty. The pointwise stabiliser
+$G_{(D)}$ has a unique comeagre conjugacy class $\mathcal C_D$.
+An element $\gamma\in G_{(D)}$ belongs to it exactly when
+\begin{enumerate}
+\item every orbit of $\gamma$ on $M$ is finite,
+\item for each finite $\gamma$-invariant $B\supseteq D$, and each
+$E\in\KK$ extending $M\restr B$ with $\epsilon\in\Aut(E)$ extending
+$\gamma\restr B$, there is an embedding $e\colon E\to M$ over $B$
+with $\gamma e=e\epsilon$.
+\end{enumerate}
+If $\gamma\in\mathcal C_D$, then $\gamma^n\in\mathcal C_D$ for
+every integer $n\neq0$.
+\end{prop}
+
+\begin{proof}
+Use any $d\in D$ as anchor. Write $H=G_{(D)}$ with the
+pointwise convergence topology. Fix an enumeration $M=(v_i)_{i\geq0}$.
+For distinct $g,h\in\Sym(M)$, let $\rho(g,h)=2^{-i}$, where $i$ is
+the first index at which $g(v_i)\neq h(v_i)$ or
+$g^{-1}(v_i)\neq h^{-1}(v_i)$. Set $\rho(g,g)=0$.
+If $g,f$ and $f,h$ agree on forward and inverse values through an
+index, then $g,h$ agree through that index. Hence
+\[
+ \rho(g,h)\leq \max\{\rho(g,f),\rho(f,h)\},
+\]
+so $\rho$ is an ultrametric. Its balls prescribe finitely many
+forward and inverse values. The condition $g^{-1}(v)=u$ is equivalent
+to $g(u)=v$, so these balls are open in the pointwise topology.
+Conversely, any finite forward-value condition containing $g$
+contains a ball about $g$ obtained by requiring agreement on a
+sufficiently long initial segment. Thus $\rho$ induces the
+pointwise convergence topology.
+
+If $(g_n)$ is $\rho$-Cauchy, then for each $x\in M$ the values
+$g_n(x)$ and $g_n^{-1}(x)$ eventually stabilise. Write $g(x)$ and
+$h(x)$ for their respective eventual values. For fixed $x$, take
+$n$ with $g_n^{-1}(x)=h(x)$ and $g_n(h(x))=g(h(x))$. Then
+$g(h(x))=g_n(g_n^{-1}(x))=x$. Taking $n$ with $g_n(x)=g(x)$ and
+$g_n^{-1}(g(x))=h(g(x))$ gives $h(g(x))=g_n^{-1}(g_n(x))=x$.
+Thus $g$ is a permutation with inverse $h$. Eventually $g_n$ and
+$g$ agree in both directions on each finite initial segment.
+This gives $g_n\to g$ in $\rho$.
+
+If the $g_n$ are automorphisms, then for any tuple $\bar x$,
+eventual agreement on its entries gives
+\[
+ R(\bar x)\quad\Longleftrightarrow\quad R(g_n\bar x)
+ \quad\Longleftrightarrow\quad R(g\bar x)
+\]
+for all sufficiently large $n$. Thus $\Aut(M)$ is closed in
+$\Sym(M)$. If each $g_n$ fixes $D$ pointwise, then $g$ fixes each
+point of $D$ by eventual agreement. Therefore $H$ is closed and
+complete in the restricted metric. The finite map conditions give
+a countable base for $H$. Choosing one point from each nonempty
+basic open set gives a countable dense subset, so $H$ is a Polish
+group.
+
+Let $X$ be a nonempty complete metric space and let $(U_n)_{n\geq1}$
+be dense open subsets of $X$. To meet their intersection inside
+a nonempty open set $U$, choose a closed ball $B_1$ of positive
+radius at most $2^{-1}$ contained in $U\cap U_1$. For $n\geq2$,
+choose a closed ball $B_n$ of positive radius at most $2^{-n}$
+contained in the interior of $B_{n-1}$ and in $U_n$. The interior
+contains the centre of $B_{n-1}$, so density and openness of $U_n$
+allow this choice. All later centres lie in $B_n$, and their
+pairwise distances are at most $2^{1-n}$. The centres are Cauchy.
+Completeness gives a limit, and closedness of each $B_n$ puts
+that limit in $U\cap\bigcap_{n\geq1}U_n$. Thus the intersection
+is dense. This applies to $H$ and to each of its nonempty closed
+subspaces with the restricted metric.
+
+The complements of two comeagre subsets of $H$ are covered
+by countably many nowhere dense sets. The complements of their
+closures are dense open, and their intersection lies in both
+comeagre sets. The category argument therefore gives a point
+in common. Left translation by $t\in H$ carries the condition
+$g(u)=v$ to $(tg)(u)=t(v)$ and has inverse translation by
+$t^{-1}$. Thus left translations are homeomorphisms and preserve
+comeagreness.
+
+A finite partial isomorphism fixing
+$D$ extends to a finite automorphism fixing $D$ by
+Lemma~\ref{lem:closing}. To apply that lemma, extend first by
+homogeneity to a member of $H$ to see that every existing cycle is
+odd, and choose a sufficiently large odd common multiple of the
+cycle lengths. Finite invariant extensions over a common invariant
+base containing $D$ amalgamate equivariantly by
+Proposition~\ref{prop:anchored}.
+
+\noindent\textbf{Step 1.} The two extension conditions hold on a
+comeagre set. For $x\in M$, the condition $g^j(x)=x$ for some
+$j\geq1$ is open. It is dense because a finite partial
+isomorphism specifying a basic open set can be enlarged to include
+$x$, closed by Lemma~\ref{lem:closing}, and then extended to $H$.
+Use requirements
+\[
+ r=(B,\beta_0,(E,\epsilon)),
+\]
+where $D\subseteq B\subseteq M$ is finite, $\beta_0\in\Aut(M\restr B)$
+fixes $D$, and $(E,\epsilon)$ extends $(M\restr B,\beta_0)$.
+There are countably many requirements up to isomorphism over $B$.
+For each take the open set
+\begin{equation}\label{eq:generic-requirements}
+ V_r=\{g\in H\mid g\restr B\neq\beta_0\}
+ \ \cup\
+ \{g\in H\mid \exists e\colon E\hookrightarrow M,\
+                e\restr B=\mathrm{id}_B,\ ge=e\epsilon\}.
+\end{equation}
+The first condition depends on $g$ on $B$. For a fixed $e$ the
+second depends on $g$ on $e(E)$.
+
+Let a nonempty basic open set specify $\psi$ with $\dom\psi=A\supseteq D$.
+If $\psi\cup\beta_0$ fails to be a partial isomorphism, all its
+elements belong to the first set in \eqref{eq:generic-requirements}.
+Otherwise close $\psi\cup\beta_0$ on a finite extension of
+$A\cup B\cup\psi(A)$ by Lemma~\ref{lem:closing}.
+The resulting action preserves $B$ and agrees with $\epsilon$
+there. Take the anchored product with a copy of $(E,\epsilon)$
+over $B$, disjoint outside $B$. Embed the resulting finite
+structure over $A\cup B\cup\psi(A)$ and extend the finite union
+action to $H$ by homogeneity. This element extends $\psi$ and
+realises the second alternative of \eqref{eq:generic-requirements}.
+Hence every $V_r$ is dense. An element in the intersection of
+these open sets and all the local finiteness conditions satisfies
+both (1) and (2), by taking $\beta_0=g\restr B$ in each applicable
+requirement.
+
+\noindent\textbf{Step 2.} The two conditions determine one
+conjugacy class. They are invariant under conjugation by $H$.
+For two elements $g,g'$ satisfying them, start with the identity
+of $D$ and build an isomorphism by back-and-forth over finite
+invariant substructures, intertwining the two elements.
+To add a point on the $g$-side, take the invariant closure of
+the current domain and the new point, which is finite by (1).
+Transport this extension over the current range and embed it
+using (2) for $g'$. For a point on the $g'$-side, take the
+invariant closure of the range and use (2) for $g$. The union
+is an element of $H$ conjugating $g$ to $g'$. Since the set of
+elements meeting the conditions contains a dense $G_\delta$,
+it is comeagre, and the Baire theorem gives uniqueness.
+
+\noindent\textbf{Step 3.} Inversion and squaring preserve the
+class. The inverse of $\gamma\in\mathcal C_D$ has finite orbits.
+An extension by $\epsilon$ over a finite $\gamma^{-1}$-invariant
+base is an extension by $\epsilon^{-1}$ for $\gamma$ on the same
+base. Intertwining $\gamma$ with $\epsilon^{-1}$ intertwines
+$\gamma^{-1}$ with $\epsilon$.
+
+All $\gamma$-cycles are odd. Squaring on a finite odd cycle
+does not split it, so a finite $\gamma^2$-invariant base $B$
+is also $\gamma$-invariant. Let $(E,\beta)$ extend the action of
+$\gamma^2$ on $B$. If $P$ is the odd order of $\beta$,
+put $\epsilon=\beta^{(P+1)/2}$. Then $\epsilon^2=\beta$.
+The order of $\gamma\restr B$ is odd, equals the order of its
+square $\beta\restr B$, and divides $P$. Consequently
+$\epsilon\restr B=\gamma^{P+1}\restr B=\gamma\restr B$.
+Apply (2) for $\gamma$ to $\epsilon$ and square the
+intertwining equality. This proves (2) for $\gamma^2$.
+
+\noindent\textbf{Step 4.} Odd powers preserve the class. Let
+$n\geq3$ be odd. Let $B\supseteq D$ be finite and
+$\gamma^n$-invariant, and $(E,\beta)$ extend
+$(M\restr B,\gamma^n\restr B)$. Let $B'$ be the finite
+$\gamma$-invariant closure of $B$. Rename so that $E\cap B'=B$.
+Use Proposition~\ref{prop:anchored} to obtain the structure
+$F=(M\restr B')\otimes_d E$ and the automorphism
+$\varphi=(\gamma^n\restr B')\cup\beta$ on it.
+Put $O=E\setminus B$, and for each $r\in\ZZ/n\ZZ$ take a
+sector $S_r=\{r\}\times O$. On $B'\cup S_r$ transport $F$
+along the bijection $\tau_r$ given by
+\[
+ \tau_r(b)=\gamma^r(b)\quad(b\in B'),\qquad
+ \tau_r(o)=(r,o)\quad(o\in O),
+\]
+where $r$ is represented in $\{0,\ldots,n-1\}$. The pieces all
+induce the same structure on $B'$. Define a permutation $\epsilon$
+of $E'=B'\cup\bigcup_r S_r$ by $\epsilon\restr B'=\gamma\restr B'$,
+by $(r,o)\mapsto(r+1,o)$ for $r<n-1$, and by
+$(n-1,o)\mapsto(0,\varphi(o))$. Then
+$\epsilon\tau_r=\tau_{r+1}$ for $r<n-1$ and
+$\epsilon\tau_{n-1}=\tau_0\varphi$. Thus $\epsilon$ maps the
+pieces isomorphically around the sectors, and
+$\epsilon^n\tau_r=\tau_r\varphi$.
+
+For residues $r\neq s$ write $r\to s$ if $s-r\bmod n$ lies in
+$\{1,\ldots,(n-1)/2\}$. This is a tournament invariant under
+rotation. Orient cross triples as follows.
+\begin{enumerate}
+\item For $u,u'\in S_r$ and $v\in S_s$ with $s\neq r$, give
+$R(u,u',v)$ the value of $R(u,u',d)$ in the piece at $r$.
+\item For $u\in S_r,v\in S_s,w\in S_t$ in distinct sectors, put
+$R(u,v,w)$ if $s-r\bmod n<t-r\bmod n$, using representatives
+in $\{0,\ldots,n-1\}$.
+\item For $u\in S_r,v\in S_s$ in distinct sectors and $c\in B'$,
+put $R(u,v,c)$ if $r\to s$.
+\end{enumerate}
+The first rule respects swapping the pair by alternation.
+The second is a cyclic orientation, and the third uses exactly
+one direction of the sector pair. Therefore these are
+consistent orientations extending all the pieces. Since
+$\epsilon$ fixes $d$ and rotates the sectors, it preserves all
+three rules and is an automorphism.
+
+Suppose $X$ is a forbidden copy in $E'$. It must meet at
+least two sectors because one sector and $B'$ form a copy of $F$.
+For a point $u\in X\cap S_r$ and a different sector $S_s$
+met by $X$, the set $X\cap S_s$ is a module in the link of $u$.
+An outside link point in $S_r$ uses the test at $d$ in rule (1),
+one in a third sector uses only the indices in rule (2), and
+one in $B'$ uses the reverse of the orientation from rule (3).
+None of these tests depends on the point in $X\cap S_s$.
+Primeness gives a singleton or the whole link. If it is the
+whole link, then $d\notin X$, and replacing $u$ by $d$ embeds
+$X$ into the piece at $s$ by rule (1), a contradiction. Thus
+each met sector contributes one point $u_r$.
+
+The positive cyclic gaps between consecutive met sectors sum to
+$n$. There are at least two, so some gap from $r$ to $s$ is at
+most $(n-1)/2$. Rule (3) gives $R(u_r,u_s,c)$ for all
+$c\in X\cap B'$. Every other met sector has larger positive
+distance from $r$ than the distance to $s$. Rule (2) gives
+$R(u_r,u_s,u_t)$ for all such $t$. This constant pair link
+contradicts cancellation. Hence $E'\in\KK$.
+
+Apply (2) for $\gamma$ to $(E',\epsilon)$ over $B'$ to obtain
+$e\colon E'\to M$ with $\gamma e=e\epsilon$. On $E$, the
+embedding $e\tau_0$ fixes $B$ and satisfies
+$\gamma^n e\tau_0=e\tau_0\beta$, since
+$\epsilon^n\tau_0=\tau_0\varphi$. This proves (2) for $\gamma^n$,
+whose orbits are finite by (1) for $\gamma$. Applying the
+odd-power and square arguments to $n=2^a m$ with $m$ odd,
+and using inversion for negative exponents, proves the assertion.
+\end{proof}
+
+\begin{lem}[Normal generation by a finite stabiliser]\label{lem:finite-stabiliser}
+For a finite nonempty $D\subseteq M$, the normal closure of
+$G_{(D)}$ in $G$ is $G$.
+\end{lem}
+
+\begin{proof}
+Let $g\in G$, put $A=D\cup gD$, and take a disjoint copy $D_*$ of
+$D$. Take two disjoint copies $E_0,E_1$ of $D$, new and disjoint
+from $A\cup D_*$. Fix a structure in $\KK$ on two disjoint
+labelled copies of $D$, which exists by strong amalgamation
+over the empty set. Prescribe this same structure on the four
+ordered pairs of pieces
+\[
+ (D,E_0),\qquad (D_*,E_0),\qquad (D_*,E_1),\qquad (gD,E_1),
+\]
+using the identification by $g$ on $gD$. Also prescribe the
+induced structure on $A$. On overlaps these prescriptions agree
+since a common part of distinct pieces is contained in one copy
+of $D$ or in its induced substructure. A subset all of whose
+pairs are covered that meets $E_0$ lies in $D\cup E_0$ or
+$D_*\cup E_0$, because pairs between $D$ and $D_*$ and between
+$E_0$ and $E_1$ are uncovered. The same check for $E_1$ uses
+$gD$ and $D_*$. A subset meeting neither lies in $A$ or $D_*$
+since no pair between them is covered. Apply
+Lemma~\ref{lem:covered} and embed the result over $A$.
+
+There is an automorphism $h_0$ fixing $E_0$ and taking the
+labelled $D$ to $D_*$, by the transported isomorphism on the first
+two pieces. There is an automorphism $h_1$ fixing $E_1$ and
+taking the labelled $D_*$ to $gD$, by the isomorphism on the
+other two pieces. Then $(h_1h_0)^{-1}g\in G_{(D)}$. Since each
+$E_i$ is an induced copy of $D$, its pointwise stabiliser is
+conjugate to $G_{(D)}$. This exhibits $g$ in the normal closure.
+\end{proof}
+
+\subsection{Bounded-order perturbations and the ambient group}
+
+Put $H=G_{(\{d\})}$ and $\mathcal C=\mathcal C_{\{d\}}$.
+
+\begin{thm}[Generic products in the ternary stabiliser]\label{thm:ternary}
+For every odd $m\geq7$ and $w\in H\setminus\{1\}$, the set
+\[
+ \{a\in\Tor_m\mid wa\in\mathcal C\},\qquad
+ \Tor_m=\{a\in H\mid a^m=1\},
+\]
+is comeagre in $\Tor_m$ and is nonempty. In particular there is
+$a$ with $a^7=1$ such that $(wa)^7\in\mathcal C$ is a product
+of seven $H$-conjugates of $w$. Every element of $H$ is a product
+of fourteen $H$-conjugates of $w$. Both $H$ and $G$ are simple.
+\end{thm}
+
+\begin{proof}
+Fix $m,w$. Let $\mathcal A_m$ consist of automorphisms $a_0$ of
+finite induced substructures on $A_0\ni d$, fixing $d$ and satisfying
+$a_0^m=1$. Write $U(a_0)$ for their extension sets in $\Tor_m$.
+
+\noindent\textbf{Step 1.} The sets $U(a_0)$ form a basis for
+density arguments in $\Tor_m$. A point $x\notin A_0$ can be
+included by applying the orbit extension in
+Proposition~\ref{prop:anchored} to the $\ZZ$-action generated
+by $a_0$ and $M\restr(A_0\cup\{x\})$. The resulting action has
+image of the same order as $\langle a_0\rangle$, which divides
+$m$, and embeds over $A_0\cup\{x\}$. This gives an extension in
+$\mathcal A_m$. Iteration along an enumeration of $M$ gives a
+total automorphism in $U(a_0)$. Conversely, if $a\in\Tor_m$
+is in a relatively open set specified by its values on a finite
+set, close that set and $\{d\}$ under $a$. The closure is finite
+since $a^m=1$. Restricting $a$ to it gives an $a_0$ whose
+$U(a_0)$ lies in the open set.
+
+\noindent\textbf{Step 2.} For each $x\in M$, the elements $a$ for
+which the $wa$-orbit of $x$ is finite form a dense open set.
+Openness follows since a return $(wa)^j(x)=x$ is witnessed by
+finitely many values of $a$. Start with $a_0\in\mathcal A_m$,
+enlarging it to include $x$. The map $\phi=wa_0$ is a partial
+isomorphism from $A_0$ to $w(A_0)$ fixing $d$. Write
+$A=A_0\cup w(A_0)$. The cycles of $\phi$ are odd by extending
+to a total automorphism fixing $d$. Take a path-size bound $l\geq2$
+and an odd multiple $P$ of the cycle lengths with
+$P>6\lceil(l-1)/2\rceil$. Use Lemma~\ref{lem:closing} with
+$S=w(A)\cup w^{-1}(A)$ to close $\phi$ to an automorphism
+$\widehat\phi$ on a finite $F\supseteq A$. With $J=F\setminus A$,
+we have $J\cap S=\varnothing$ and $J\cap w(J)=\varnothing$.
+The successor and predecessor of the respective ends of each old
+path are outside $A$.
+
+Put $a'=w^{-1}\widehat\phi$ with domain $F$. This fixes $d$ and
+extends $a_0$. It permutes $A_0$, and for $z\in F\setminus A_0$
+we have
+\[
+ \widehat\phi(z)\in
+ \bigl(A_0\setminus w(A_0)\bigr)\cup J.
+\]
+If $\widehat\phi(z)\in J$, then $a'(z)\notin F$ because
+$J$ avoids $w(A)\cup w(J)=w(F)$. If
+$\widehat\phi(z)=z_0\in A_0\setminus w(A_0)$, then $z_0$
+starts a maximal $\phi$-path, so $z\in J$ by the closing
+property. In this case $w^{-1}(z_0)$ is outside $A_0$ and
+outside $J$ by freshness. It belongs to $F$ only if it lies
+in $w(A_0)\setminus A_0$. Each point of $w(A_0)\setminus A_0$
+ends a maximal $\phi$-path, so its image under $\widehat\phi$
+lies in $J$ and its image under $a'$ is outside $F$.
+In the case $\widehat\phi(z)=z_0$ just considered, the point
+$z\in J$ has no $a'$-predecessor, since
+$w(z)\notin A$ and $w(z)\notin J$.
+
+It follows that the only $a'$-cycles are those of $a_0$.
+A path of $a'$ outside $A_0$ either leaves $F$ in one step
+or starts in $J$, goes to $w(A_0)\setminus A_0$, and then
+leaves $F$. Thus every maximal path has at most three points.
+Apply Lemma~\ref{lem:closing} with $l=3$, $D=1$, and $P=m$.
+The cycle lengths divide $m$ and $m>6$. The resulting
+$a_1\in\mathcal A_m$ extends $a'$. Every $a\in U(a_1)$ has
+$wa\restr F=\widehat\phi$, so the orbit of $x$ lies in $F$.
+
+\noindent\textbf{Step 3.} For each requirement in
+\eqref{eq:generic-requirements}, the elements $a$ with $wa\in V_r$
+form a dense open set. Openness follows by continuity of left
+multiplication. Fix $r=(B,\beta_0,(E,\epsilon))$ and extend any
+$a_0$ to $a_0'\in\mathcal A_m$ on a finite $A'\supseteq A_0\cup B$.
+If $wa_0'\restr B\neq\beta_0$, the whole set $U(a_0')$ works.
+Otherwise let $\phi=wa_0'$ on $A'$, so that $\phi(B)=B$ and
+$\phi\restr B=\beta_0$. Let $(E',\epsilon')$ be a copy of
+$(E,\epsilon)$ meeting $M$ in $B$. Use the anchored product
+\[
+ S_r=\bigl(M\restr(A'\cup w(A'))\bigr)\otimes_d E'
+\]
+over $B$. Define $\psi$ on $A'\cup(E'\setminus B)$ by $\phi$
+on $A'$ and $\epsilon'$ on $E'\setminus B$. These maps agree
+on $B$ when both are restricted there, and $\phi$ maps
+$A'\setminus B$ outside $B$. The map preserves $\psi$'s
+domain triples internal to either side. For cross triples
+with a pair in $A'\setminus B$, the orientation is the test
+$R(u,u',d)$, which $\phi$ preserves. When the pair lies
+in $E'\setminus B$, the test at $d$ is preserved by $\epsilon'$.
+The third rule is constant with the two complements fixed
+as sides. Thus $\psi$ is a partial isomorphism.
+
+Embed $S_r$ into $M$ over $A'\cup w(A')$ by $e$, using the
+freshness part of Lemma~\ref{lem:closing} for $w$.
+The new set $Y=e(E'\setminus B)$ satisfies $Y\cap w(Y)=\varnothing$.
+Transport $\psi$ by $e$ to $\psi'$, and put $a''=w^{-1}\psi'$
+on $A'\cup Y$. It extends $a_0'$. On $Y$, $\psi'$ acts by
+the permutation transported from $\epsilon'$, so $a''$ sends
+$Y$ to $w^{-1}(Y)$. The images avoid $A'$ by injectivity and
+$a''(A')=A'$, and avoid $Y$ by freshness. The range is
+$A'\cup w^{-1}(Y)$ and is disjoint from $Y$. Thus every new
+path of $a''$ consists of its starting point $y\in Y$ and
+$a''(y)$. The cycles are those of $a_0'$. Close with $l=2$,
+$D=1$, and $P=m$ to obtain $a_1\in\mathcal A_m$. For every
+$a\in U(a_1)$ the embedding of $E$ given by the copy map into
+$E'$ followed by $e$ fixes $B$ and intertwines $\epsilon$ with
+$wa$. On $B$ this follows from $\phi\restr B=\beta_0$, and off
+$B$ it follows from $wa\restr Y=\psi'\restr Y$. This puts
+$U(a_1)$ in the required open set.
+
+\noindent\textbf{Step 4.} Apply Baire and take the seventh power.
+For $a\in H$ and $x\in M$, prescribe
+$b(a^j(x))=a^{j+1}(x)$ for $0\leq j<m$. These finitely many
+conditions define a neighbourhood of $a$ in $H$. Induction on
+$j$ gives $b^j(x)=a^j(x)$ for $0\leq j\leq m$ throughout this
+neighbourhood. Thus the power map is continuous in the pointwise
+topology. When $a^m(x)\neq x$, the neighbourhood is disjoint from
+$\Tor_m$, which proves that $\Tor_m$ is closed. It contains $1$
+and is complete in the restricted metric. The countable base
+of $H$ restricts to a countable base of $\Tor_m$, so $\Tor_m$
+is a nonempty Polish space.
+
+The nested-ball argument in the proof of
+Proposition~\ref{prop:generic} shows that the countable intersection
+from Steps 2 and 3 is dense in $\Tor_m$. Its complement is a
+countable union of closed sets with empty interior, so the
+intersection is comeagre. For every $a$ in it, $wa$ has finite
+orbits and meets all the requirements for the extension property, so
+$wa\in\mathcal C$ by Proposition~\ref{prop:generic}.
+Take $m=7$. For $j\geq1$,
+\[
+ (wa)^j=\left(\prod_{i=0}^{j-1}a^iwa^{-i}\right)a^j
+\]
+with factors in increasing order of $i$. The induction follows
+by multiplying by $wa$ and bringing $a^j$ past $w$.
+Since $a^7=1$, the seventh power is a product of seven conjugates,
+and Proposition~\ref{prop:generic} puts it in $\mathcal C$.
+Every element of $\mathcal C$ is thus a product of seven
+$H$-conjugates of $w$. For $g\in H$, the comeagre sets
+$\mathcal C$ and $g\mathcal C$ meet, giving
+$g=\gamma_1\gamma_2^{-1}$ with $\gamma_i\in\mathcal C$.
+Inversion preserves $\mathcal C$, so fourteen conjugates of $w$
+suffice, with exactly fourteen factors in this expression.
+This proves simplicity of $H$.
+
+\noindent\textbf{Step 5.} Simplicity transfers to the whole
+group. Let $N$ be a nontrivial normal subgroup of $G$ and let
+$f\in N\setminus\{1\}$. Choose $v$ moved by $f$ and outside
+$\{d,f(d),f^{-1}(d)\}$, using Lemma~\ref{lem:orbits}.
+Then $f(v)\notin\{d,f(d),v\}$. Choose an element $g$ fixing
+$\{d,f(d),v\}$ that moves $f(v)$, using the infinite orbit
+over that set. The element $w=g^{-1}f^{-1}gf$ lies in $N$,
+fixes $d$, and moves $v$. The movement follows because
+$f^{-1}gf(v)\neq v$ and $g$ fixes $v$. Therefore $N\cap H$
+is a nontrivial normal subgroup of $H$, so $H\subseteq N$.
+Lemma~\ref{lem:finite-stabiliser} gives $N=G$.
+\end{proof}
+
+\begingroup
+\renewcommand{\restatednumber}{\ref{thm:uniform}}
+\begin{restated}[Uniform simplicity in arity three]
+\uniformstatement
+\end{restated}
+\endgroup
+
+\begin{proof}
+Fix $f\neq1$. Choose $v$, $g$, and $w=g^{-1}f^{-1}gf$ as in
+Step 5 of Theorem~\ref{thm:ternary}. Explicitly, $v$ is moved
+by $f$ and avoids $d,f(d),f^{-1}(d)$, and $g$ fixes $d,f(d),v$
+while moving $f(v)$. The computation
+$w(d)=g^{-1}f^{-1}f(d)=d$ and the inequality
+$g^{-1}f^{-1}gf(v)\neq v$ give $w\in H\setminus\{1\}$.
+It is a product of a conjugate of $f^{-1}$ and $f$.
+Theorem~\ref{thm:ternary} expresses every element of $H$ as a
+product of fourteen $H$-conjugates of $w$. Expanding each
+conjugate gives exactly fourteen $G$-conjugates of $f^{-1}$ and
+fourteen of $f$.
+
+Let $x\in G$. If $x\in H$, write $x=x\cdot1$ and use these
+expressions for both factors. If $x(d)\neq d$, take
+$e_0\notin\{d,x(d)\}$, possible by Lemma~\ref{lem:orbits}.
+The map fixing $e_0$ and sending $d$ to $x(d)$ is an isomorphism
+of two-point induced substructures, since a ternary relation
+has no injective tuple there. Extend it to $y\in G$ by
+homogeneity. Then $z=y^{-1}x\in H$, and transitivity gives
+$k_0\in G$ with $k_0(d)=e_0$. Thus $k_0^{-1}yk_0\in H$.
+Use the expression in $H$ for $z$ and for $k_0^{-1}yk_0$,
+and conjugate the latter by $k_0$. Concatenating the products
+for $x=yz$ gives exactly twenty-eight conjugates of each of
+$f,f^{-1}$. The stabiliser assertion is
+Theorem~\ref{thm:ternary}.
+\end{proof}
+
+\section{Higher-arity simplicity}\label{sec:higher-group}
+
+For $k\geq4$, positivity of the mixed $k$-sets gives a stationary
+weak independence relation on the generically ordered expansion.
+We use its order condition to reduce bases in the commutator argument.
+
+\subsection{Mixed-positive amalgamation}
+
+\begin{lem}[Positivity of mixed sets]\label{lem:mixed}
+Let $k\geq4$ and $I\subseteq\{n\in\NN\mid n\geq4k-4\}$. Let
+$(V,R,<)$ be a finite linearly ordered $k$-hypertournament on
+the disjoint union of $A,B',C'$. Assume the structures on
+$A\cup B'$ and $A\cup C'$ omit $\FF_I$, and every $k$-set
+meeting both $B'$ and $C'$ is positive in its increasing
+enumeration. Then $(V,R)$ omits $\FF_I$.
+\end{lem}
+
+\begin{proof}
+All parity calculations here are in $\ZZ/2\ZZ$.
+
+\noindent\textbf{Step 1.} A consecutive triple and an isolated
+vertex in $C_n$ give a nonconstant ternary link at every pair.
+Write $\delta=\delta_{T_n}$ and let $R_3=\Sigma_3(T_n)$.
+For distinct $x,y,z,z'$, using \eqref{eq:backward}, we have
+\begin{align*}
+ [R_3(x,y,z)]+[R_3(x,y,z')]
+ &=\delta(x,z)+\delta(y,z)+\delta(x,z')+\delta(y,z')\\
+ &=\beta(z)+\beta(z')+e_C(\{x,y\},\{z,z'\}),
+\end{align*}
+where $\beta(t)=[t\text{ lies strictly between }x\text{ and }y]$
+in the integer order and $e_C$ counts cycle edges across the pair
+partition modulo $2$. The two terms $\delta(x,y)$ have cancelled.
+
+Take $V_0=\{b,c-1,c,c+1\}$ with $b<c-1$ or $b>c+1$, and assume
+the only cycle edges inside $V_0$ are $\{c-1,c\}$ and
+$\{c,c+1\}$. For each pair $\{x,y\}$ in $V_0$, the two terms
+$\beta(z)+\beta(z')$ and $e_C$ for its complementary pair
+are as follows:
+\[
+\begin{array}{c|cc}
+ \{x,y\} &\beta(z)+\beta(z')&e_C\\ \hline
+ \{c-1,c\}   &0&1\\
+ \{c,c+1\}   &0&1\\
+ \{c-1,c+1\} &1&0\\
+ \{b,c-1\}   &0&1\\
+ \{b,c\}     &1&0\\
+ \{b,c+1\}   &0&1
+\end{array}
+\]
+For $\{c-1,c+1\}$ only $c$ is between the pair and two edges
+cross the partition. For $\{b,c\}$ exactly one of $c-1,c+1$
+is between the pair and two edges cross. For either outer pair
+through $b$, the two other vertices are both between or both
+outside the pair, and one edge crosses. For the consecutive
+pairs neither complementary vertex is between them and one
+edge crosses. The sum is $1$ in each row.
+
+\noindent\textbf{Step 2.} Mixed positivity forces constant
+ternary parity away from a fixed cross pair. Suppose
+$\phi\colon F_{k,n}\to X\subseteq V$ is an induced copy with
+$n\in I$. Take $u\in X\cap B'$ and $v\in X\cap C'$, since
+otherwise the copy is contained in one of the prescribed sides.
+Transfer $T_n$ to a tournament $T$ on $X$ via $\phi$.
+For distinct $x,y\in X$ put $D_{xy}=D_{yx}=\delta_T(x,y)$
+when $x<y$. An increasing enumeration of a $k$-set has
+positive orientation precisely when the sum of its $D$-values
+over unordered pairs is zero. Let $W=X\setminus\{u,v\}$ and
+$m=k-2\geq2$. For every $m$-set $S\subseteq W$, positivity
+on the set through $u,v$ gives
+\begin{equation}\label{eq:mixed-linear}
+ \sum_{\{x,y\}\subseteq S}D_{xy}
+   +\sum_{x\in S}(D_{ux}+D_{vx})+D_{uv}=0.
+\end{equation}
+For distinct $i,j,r,s\in W$, take
+$S_0\subseteq W\setminus\{i,j,r,s\}$ of size $m-2$,
+possible since $|W|=n-2\geq4k-6$. Add \eqref{eq:mixed-linear}
+for the four sets obtained by adjoining $(i,r),(i,s),(j,r),(j,s)$
+to $S_0$. Each pair inside $S_0$ occurs four times and each
+pair between $S_0$ and $\{i,j,r,s\}$ occurs twice. Each
+term $D_{ux}+D_{vx}$ occurs two or four times and $D_{uv}$
+occurs four times. The pairs $\{i,j\},\{r,s\}$ are absent, so
+\begin{equation}\label{eq:mixed-four}
+ D_{ir}+D_{is}+D_{jr}+D_{js}=0 .
+\end{equation}
+Write $E_{xyz}=D_{xy}+D_{xz}+D_{yz}$ for a triple in $W$.
+If we replace $z$ by $w$ then
+\[
+ E_{xyz}+E_{xyw}=D_{xz}+D_{xw}+D_{yz}+D_{yw}=0
+\]
+by \eqref{eq:mixed-four}. Successively replacing a point outside
+a target triple by a missing point of that triple connects any
+two triples in $W$. Hence $E_{xyz}$ is constant. On increasing
+triples this value equals the parity for $\Sigma_3(T)$, so for
+any $q_1<q_2<q_3<q_4$ in $W$, the triples $(q_1,q_2,q_3)$
+and $(q_1,q_2,q_4)$ have equal orientations.
+
+\noindent\textbf{Step 3.} A four-point set contradicts the forced
+parity. Since $n\geq12$, at least one of $\{0,1,2\}$,
+$\{3,4,5\}$, and $\{6,7,8\}$ avoids $\phi^{-1}(u),\phi^{-1}(v)$.
+Let $c$ be its middle point. Choose $b$ outside
+\[
+ \{\phi^{-1}(u),\phi^{-1}(v),c-2,c-1,c,c+1,c+2\}
+\]
+and, when $c=1$, outside $\{n-1\}$ as well. At most eight
+values are excluded. Then $b$ is not adjacent in the cycle to
+any point of the block. The wrap-around edge is absent from
+$V_0$, since $c+1\leq8<n-1$ and $b\neq n-1$ when $c-1=0$.
+Thus $V_0$ is as in Step 1. Transporting its ternary parity
+by $\phi$ gives a four-set in $W$ with different orientations
+at every pair toward the two remaining points. Its least two
+points contradict Step 2.
+\end{proof}
+
+\subsection{Ordered independence and base reduction}
+
+\begin{defn}[Independence in the ordered expansion]\label{defn:swir}
+For $k\geq4$ and $I\subseteq\{n\in\NN\mid n\geq4k-4\}$,
+let $\KK=\Forb(\FF_I)$ and $\KK_<$ be its class of free linear-order
+expansions. Let $M_<$ be the Fra\"iss\'e limit of $\KK_<$ and
+$G_<=\Aut(M_<)$. Types over finite sets are orbits of pointwise
+stabilisers. For finite sets or tuples write $AB=A\cup B$.
+For finite $A,B,C\subseteq M_<$, put $A\wi_B C$ if
+\begin{enumerate}
+\item[(D)] $(A\setminus B)\cap(C\setminus B)=\varnothing$,
+\item[(O)] for $a\in A\setminus B$ and $c\in C\setminus B$,
+$a<c$ implies $a<b<c$ for some $b\in B$,
+\item[(H)] every $k$-set of $ABC$ meeting both $A\setminus B$
+and $C\setminus B$ is positive in its increasing enumeration.
+\end{enumerate}
+For a tuple the relation uses its set of entries.
+\end{defn}
+
+\begin{prop}[The ordered independence relation]\label{prop:swir}
+The class $\KK_<$ has strong amalgamation and $M_<$ has
+dense order without endpoints. The relation of
+Definition~\ref{defn:swir} satisfies invariance and
+\begin{enumerate}
+\item \emph{Monotonicity.} From $A\wi_B CD$ follow $A\wi_B C$
+and $A\wi_{BC}D$. From $AD\wi_B C$ follow $A\wi_B C$ and
+$D\wi_{AB}C$.
+\item \emph{Transitivity.} From $A\wi_B C$ and $A\wi_{BC}D$
+follows $A\wi_B CD$. From $A\wi_B C$ and $D\wi_{AB}C$
+follows $AD\wi_B C$.
+\item \emph{Existence.} Every finite tuple type over $B$ has
+realisations $\bar a,\bar a'$ with $\bar a\wi_B C$ and
+$C\wi_B\bar a'$.
+\item \emph{Stationarity.} If $\bar a,\bar a'$ realise the
+same type over $B$ and are both independent from $C$ over $B$
+on the same side, then they have the same type over $BC$.
+\end{enumerate}
+In particular it is a stationary weak independence relation in
+the sense of \cite[Definition~2.1]{Li19} and
+\cite[Definition~3.1.1]{Li21}.
+
+If $A\cap B_1=C\cap B_1=\varnothing$, $A\wi_{B_1B_2} C$,
+and for each $b\in B_1\setminus B_2$ and $c\in C\setminus B_2$
+with $b<c$ there is $b'\in B_2$ with $b<b'<c$, then $A\wi_{B_2}C$.
+
+Let $p$ be a tuple type over a finite $X$ with distinct
+coordinates outside $X$, and let $B$ be finite. If $g(a)<a$
+for every point $a$, there is a realisation $\bar a$ of $p$
+such that $\bar a\wi_X B$ and whenever $a_i\leq g(a_j)$
+there is $x\in X$ with $a_i\leq x\leq g(a_j)$. If $g(a)>a$
+for every point, there is a realisation with $B\wi_X\bar a$
+and whenever $a_i\geq g(a_j)$ there is $x\in X$ with
+$a_i\geq x\geq g(a_j)$. In both cases $\bar a\cap g\bar a=\varnothing$.
+
+Every nonidentity element of $G_<$ fixes no nonempty open
+interval pointwise. In particular it fixes neither a left ray
+nor a right ray pointwise.
+\end{prop}
+
+\begin{proof}
+For a strong amalgam of two members of $\KK_<$, order the disjoint
+parts over the common base by their cuts, keeping their own order
+and choosing a side to come first when the cuts agree. Orient
+mixed sets positively and apply Lemma~\ref{lem:mixed}.
+The class contains the empty ordered structure and is closed under
+isomorphism and substructures. Amalgamation over the empty structure
+gives joint embedding, and iterated disjoint amalgamation of
+singletons gives arbitrarily large members. There are finitely many
+isomorphism types of each finite size. The form of Fra\"iss\'e's
+theorem in Setup~\ref{setup:limits} gives the limit $M_<$
+\cite[Theorem~4.4.2, Remark~4.4.3, and Theorem~4.4.4]{TZ12}.
+The extension property and orbit description hold by embedding
+and carrying the finite base back via homogeneity as in
+Setup~\ref{setup:limits}, with the order now part of the structure.
+To realise any cut of a finite $Z$, add a point there and orient
+all sets through it positively. Lemma~\ref{lem:mixed} applies
+with sides $Z$ and the singleton and empty common base.
+The extension property gives a point in the cut. In particular
+the order is dense without endpoints.
+
+\noindent\textbf{Step 1.} Verify the independence axioms.
+Invariance follows because automorphisms preserve the structure
+and the order. The second monotonicity clause corrects the repeated
+right-hand set in \cite[Definition~2.1(ii)]{Li19} and agrees with
+\cite[Definition~3.1.1(ii)]{Li21}. The stated transitivity clauses
+imply the corresponding conclusions for the added set alone by
+monotonicity, as used in \cite[Definition~3.1.1]{Li21}.
+
+For monotonicity from $A\wi_B CD$, restricting $CD$ to $C$
+preserves (D), (O), and (H). For $A\wi_{BC}D$ the two
+outside sets lie within $A\setminus B$ and $CD\setminus B$
+respectively. This gives disjointness and positivity for
+their mixed sets, and a separator in $B$ is still a separator
+in $BC$. From $AD\wi_B C$, restriction on the left gives
+$A\wi_B C$. For $D\wi_{AB}C$ the outside sets lie within
+$AD\setminus B$ and $C\setminus B$, and any separator in
+$B$ belongs to $AB$. These same inclusions give positivity.
+
+For the first transitivity clause, assume $A\wi_B C$ and
+$A\wi_{BC}D$. By (D), $A\setminus B=A\setminus BC$.
+Any intersection of $A\setminus B$ with $CD\setminus B$
+would lie in $D\setminus BC$, contradicting (D) over $BC$.
+If $a\in A\setminus B$ is below $x\in CD\setminus B$ and
+$x\in C$, the first independence gives a separator in $B$.
+For $x\in D\setminus BC$, use the separator $y\in BC$ from
+the second independence. If $y\notin B$, apply the first
+independence to $a<y$ to find $b\in B$ between them.
+A mixed set meeting $D\setminus BC$ is positive by (H)
+over $BC$. Otherwise it lies in $ABC$ and meets
+$C\setminus B$, so (H) over $B$ applies there.
+
+For the second transitivity clause assume $A\wi_B C$ and
+$D\wi_{AB}C$. Here $C\setminus B=C\setminus AB$. An
+intersection of $AD\setminus B$ with $C\setminus B$ could
+only lie in $D\setminus AB$, which (D) over $AB$ excludes.
+If $x<c$ with $x\in AD\setminus B$ and $c\in C\setminus B$,
+use the first independence for $x\in A$. For
+$x\in D\setminus AB$, the second gives $y\in AB$ between
+$x,c$. When $y\notin B$, the first independence gives
+$b\in B$ between $y,c$. A mixed set meeting $D\setminus AB$
+is positive by (H) over $AB$. Any remaining mixed set lies in
+$ABC$ and meets $A\setminus B$, so (H) over $B$ applies.
+
+For existence, let $\bar a_0$ realise the type and let $A^*$
+be a disjoint copy of its entries outside $B$, via the
+identification $\sigma$ which fixes $B$. Use the prescribed
+structures on $B\cup A^*$ and $BC$, agreeing on $B$.
+Order the points outside $B$ by their cut
+$\{b\in B\mid b<x\}$, with points of $C\setminus B$ preceding
+points of $A^*$ within each cut and each side retaining its
+order. Put the points of $B$ at their prescribed positions.
+Orient all mixed sets positively. Lemma~\ref{lem:mixed}
+with common side $B$ shows admissibility. Embed over $BC$.
+The resulting tuple $\bar a$ has the required type.
+Disjointness follows from injectivity. If an outside point
+of $\bar a$ lies below one of $C$, they have different cuts
+and a point of $B$ separates them. All mixed sets are
+positive by construction. Placing $A^*$ before $C\setminus B$
+within each cut instead gives the realisation for $C\wi_B\bar a'$,
+with the same positivity check.
+
+For stationarity with $\bar a\wi_B C$ and $\bar a'\wi_B C$,
+the map fixing $BC$ and sending $a_i$ to $a_i'$ is a
+bijection of the underlying finite sets. The type over $B$
+gives all coordinate equalities and identifications with $B$,
+and (D) ensures no other identifications with $C$.
+For cross pairs $a\in\bar a\setminus B$, $c\in C\setminus B$,
+$a<c$ is equivalent by (O) to the existence of $b\in B$
+with $a<b<c$. This is preserved by the type over $B$.
+For $C\wi_B\bar a$ and $C\wi_B\bar a'$, the same argument
+uses $c<a$ and $c<b<a$. In both cases the map is increasing.
+It preserves the structures on each side by type equality
+and the identity on $BC$, and on mixed $k$-sets because
+both increasing enumerations are positive. Homogeneity then
+extends it over $BC$.
+
+\noindent\textbf{Step 2.} Remove the specified part of the base.
+Disjointness of $A,C$ from $B_1$ gives
+$A\setminus B_2=A\setminus B_1B_2$ and
+$C\setminus B_2=C\setminus B_1B_2$. Thus (D) and (H) over
+$B_2$ follow by restriction from the larger base.
+For $a<c$ in the respective outside sets choose a separator
+$y\in B_1B_2$. If $y\in B_2$ it suffices. Otherwise the
+hypothesis gives $a<y<b'<c$ with $b'\in B_2$, proving (O).
+
+\noindent\textbf{Step 3.} Choose ordered realisations. For
+$g(a)<a$, permute the coordinates of a realisation of $p$ to
+decreasing order $(x_1,\ldots,x_n)$ and work with the type of
+this permuted tuple. Reversing the permutation afterward
+preserves the set of entries and the condition on all pairs
+of coordinates. Inductively realise the type over $X$ of
+$(x_1,\ldots,x_j)$ by $(a_1,\ldots,a_j)$, independent from
+$B$ on the left, with the stated separator for all pairs
+among the chosen coordinates. For the singleton, existence
+suffices since $g(a_1)<a_1$.
+
+Given $\bar a_{j-1}$, transport the type of $x_j$ using an
+automorphism fixing $X$ that sends the first $j-1$ entries
+to $\bar a_{j-1}$. Choose the resulting type over $X\bar a_{j-1}$
+by left existence so that
+\[
+ a_j\wi_{X\bar a_{j-1}} B\cup g(\bar a_{j-1}).
+\]
+Monotonicity and left-side transitivity give
+$\bar a_j\wi_X B$. All pairs of old entries satisfy the
+separator by induction. A pair with the right index $j$
+cannot satisfy $a_i\leq g(a_j)$, since $g(a_j)<a_j\leq a_i$.
+If $a_j\leq g(a_i)$ for $i<j$, the point $g(a_i)$ cannot
+lie in $\bar a_{j-1}$, since an equality with an old entry
+would put that entry in $X$ by induction. If $g(a_i)\in X$
+it is a separator. Otherwise (D) excludes equality, and
+(O) gives $a_j<y<g(a_i)$ with $y\in X\bar a_{j-1}$.
+For $y\in X$ this suffices. For $y=a_t$ induction supplies
+$x\in X$ with $a_t\leq x\leq g(a_i)$.
+
+For $g(a)>a$ sort increasingly and at the induction step
+choose the transported one-point type with
+$B\cup g(\bar a_{j-1})\wi_{X\bar a_{j-1}}a_j$.
+Monotonicity followed by right-side transitivity gives
+$B\wi_X\bar a_j$. The same-coordinate inequality is impossible
+at the first step, and no new pair with right index $j$ has
+$a_i\geq g(a_j)$ since $a_i\leq a_j<g(a_j)$.
+For $i<j$ and $a_j\geq g(a_i)$, equality of $g(a_i)$
+with an old entry is again excluded by induction. If
+$g(a_i)\in X$ take that point. Otherwise (D) gives
+$g(a_i)<a_j$, and (O) gives
+$g(a_i)<y<a_j$ with $y\in X\bar a_{j-1}$. If $y\in X$
+it suffices. If $y=a_t$, induction gives
+$g(a_i)\leq x\leq a_t$ for some $x\in X$. This proves
+the second order condition. In either case equality
+$a_i=g(a_j)$ would require $a_i\in X$, proving disjointness.
+
+\noindent\textbf{Step 4.} A nonidentity automorphism cannot
+fix an interval pointwise. Suppose $g$ fixes $(x,y)$ pointwise
+and sends $b$ to $c\neq b$. Put $Z=\{x,y,b,c\}$. Place new
+points $a_1<\cdots<a_{k-1}$ above $x$ and below the next point
+of $Z$ after $x$. Keep the structure on $Z$ and prescribe
+$R(\bar a,b)$ and $\neg R(\bar a,c)$, orienting other sets
+arbitrarily. This has at most $k+3<4k-4$ points, so is
+admissible. Embed over $Z$. The points $a_i$ lie in $(x,y)$
+and are fixed by $g$, contradicting the two orientations.
+Every left or right ray contains a nonempty open interval
+by density and the absence of endpoints.
+\end{proof}
+
+\subsection{Simplicity of the ordered group}
+
+\begin{prop}[Normal generation in the ordered expansion]\label{prop:ordered-simple}
+Let $k\geq4$ and $I\subseteq\{n\in\NN\mid n\geq4k-4\}$.
+For every $g\in G_<\setminus\{1\}$, every element of $G_<$ is
+a product of conjugates of $g$ and $g^{-1}$. Thus $G_<$ is simple.
+\end{prop}
+
+\begin{proof}
+For a finite partial isomorphism $\widetilde\kappa\colon A\to B$
+we write $\widetilde\kappa\cdot\tp(\bar a/A)$ for the type over
+$B$ carried by any total extension of $\widetilde\kappa$.
+Two such extensions differ on the image by an element fixing
+$B$, so the transported type is well defined. A type over $X$
+is exterior if its coordinates are outside $X$. An automorphism
+$s$ moves a type almost right-maximally if some realisation
+$\bar a$ satisfies $\bar a\wi_X s\bar a$, and almost left-maximally
+if some realisation satisfies $s\bar a\wi_X\bar a$. We use
+$[\kappa,h]=\kappa^{-1}h^{-1}\kappa h$, with inverse $[h,\kappa]$.
+
+We use three results about automorphisms of homogeneous structures.
+First consider a strong amalgamation class and its expansion by
+arbitrary linear orders as in \cite[Definition~2.1]{Li20}.
+An element of the ordered group is unbounded if it fixes neither ray
+pointwise. An orbital is the convex hull of an orbit, and its sign
+is constant by the observation after \cite[Definition~2.7]{Li20}.
+By \cite[Definitions~2.6--2.8 and Theorem~2.15]{Li20}, an unbounded
+$g$ yields a product $h$ of conjugates of $g^{\pm1}$ whose single
+orbital is the full ordered domain and has negative sign. Thus
+$h(a)<a$ for every $a$. The strong amalgamation hypothesis
+holds for $\KK$ by Lemma~\ref{lem:covered}. The simplicity theorem
+in \cite[Theorem~1.5]{Li20} has more restrictive hypotheses.
+We use the single-orbital theorem and verify the commutator
+conditions for the present class.
+
+The ordered strong amalgamation in Proposition~\ref{prop:swir}
+gives trivial algebraic closure. Given an extension of a finite base
+$X$ by one point, repeatedly amalgamate copies of the extension
+over $X$ with their new points pairwise distinct. The extension
+property embeds each resulting finite amalgam into $M_<$ over $X$.
+By homogeneity, all the new points realise the given one-point type
+over $X$. Each such type has arbitrarily many distinct realisations,
+so $\acl(X)=X$. Finite character gives trivial algebraic closure
+over arbitrary bases.
+
+The exterior-type reduction in
+\cite[Fact~2.12]{BSWY26}, also \cite[Lemma~5.0.1]{Li21}, says
+that almost maximal movement in a specified direction on all
+exterior types implies almost maximal movement in that direction
+on all types. Exterior types with repeated coordinates can be
+handled by choosing their distinct coordinates first and repeating
+as required, since independence depends only on the entry sets.
+Finally, in a countable homogeneous structure with a stationary
+weak independence relation, if $s$ moves almost right-maximally
+and $s^{-1}$ moves almost left-maximally, every element is a
+product of at most sixteen conjugates of $s$ and $s^{-1}$
+\cite[Corollary~2.16]{Li19}. See also \cite[Fact~1.4(i)]{BSWY26}
+and \cite[Corollary~4.2.4]{Li21}.
+
+Fix $h$ with $h(a)<a$ for every $a$. We construct $\kappa$
+so that $[\kappa,h]$ and $[h,\kappa]$ meet the right and left
+requirements respectively, adapting the ordered construction
+of \cite[Lemma~2.20, Lemma~3.1, and the proof of Theorem~3.2]{Li20}.
+Enumerate the points $v_i$ and the pairs $(X_i,p_i)$ of finite
+bases and exterior types with distinct coordinates. At stage
+$3i$ put $v_i$ into the domain and range of a finite partial
+isomorphism by extending a total automorphism of the current
+finite map. At stages $3i+1,3i+2$, perform the right and left
+tasks for $(X_i,p_i)$ described below. Each condition will hold
+for every total extension of the resulting finite map. The
+union of the finite maps is a total automorphism.
+
+\noindent\textbf{Step 1.} The right task yields
+$\bar a\wi_X[\kappa,h]\bar a$ for a realisation of $p$.
+Enlarge the current map $\widetilde\kappa\colon A\to B$ so
+$X\cup hX\subseteq A$ and $h(\widetilde\kappa X)\subseteq B$,
+by restricting a total extension on a large enough finite set.
+Use the decreasing ordered realisation of Proposition~\ref{prop:swir}
+to choose $\bar a$ realising $p$ with $\bar a\wi_X A$,
+$\bar a\cap h\bar a=\varnothing$, and the separator in $X$
+whenever $a_j\leq h(a_i)$. By (D) and exteriority,
+$\bar a\cap A=\varnothing$.
+
+Apply the same ordered realisation property to the exterior
+type $\widetilde\kappa\cdot\tp(\bar a/A)$ over $B$ to choose
+$\bar b$ with $\bar b\wi_B h^{-1}B$ and
+$\bar b\cap h\bar b=\varnothing$. Since $\bar b$ avoids $B$,
+(D) gives $\bar b\cap h^{-1}B=\varnothing$. Extend the map by
+$\bar a\mapsto\bar b$. Invariance gives
+$\bar b\wi_{\widetilde\kappa X} B$. Now use left existence over
+$\bar a A$ to choose $\bar c$ realising the inverse transport
+of $\tp(h\bar b/\bar b B)$ with $\bar c\wi_{\bar a A}h\bar a$.
+Since $h\bar b$ avoids $\bar b B$, the type ensures that
+$\bar c$ avoids $\bar a A$. Extend the finite map by
+$\bar c\mapsto h\bar b$.
+
+We reduce the base in $\bar c\wi_{\bar a A}h\bar a$ to $A$.
+Both outside sides avoid $\bar a$. If $a_j<h(a_i)$ and
+$h(a_i)\notin A$, the chosen order condition gives a point
+$x\in X$ between them, with strict inequalities because
+$a_j\notin X$ and $h(a_i)\notin A$. This is the base-reduction
+hypothesis of Proposition~\ref{prop:swir}, so
+$\bar c\wi_A h\bar a$.
+
+By transitivity and monotonicity, $\bar b\wi_{\widetilde\kappa X}B$
+and $\bar b\wi_B h^{-1}B$ give
+$\bar b\wi_{\widetilde\kappa X}h^{-1}B$.
+For any total extension $\kappa$, put
+$Y=\kappa^{-1}h\kappa X$. Then $Y\subseteq A$ because
+$h(\widetilde\kappa X)\subseteq B$.
+Applying $\kappa^{-1}h$ gives $\bar c\wi_Y A$.
+Transitivity with $\bar c\wi_A h\bar a$ followed by
+monotonicity gives $\bar c\wi_Y h\bar a$. Applying
+$\kappa^{-1}h^{-1}\kappa$ sends $\bar c$ to $\bar a$, $Y$
+to $X$, and $h\bar a$ to $[\kappa,h]\bar a$, as required.
+
+\noindent\textbf{Step 2.} The left task yields
+$[h,\kappa]\bar a\wi_X\bar a$ for a realisation of $p$.
+Enlarge the current map so $X\cup hX\subseteq A$.
+Use the increasing realisation property for $h^{-1}$ to
+choose $\bar a$ realising $p$ with
+$A\cup h^{-1}A\wi_X\bar a$, with
+$\bar a\cap h^{-1}\bar a=\varnothing$, and with an $x\in X$
+satisfying $a_i\geq x\geq h^{-1}(a_j)$ whenever
+$a_i\geq h^{-1}(a_j)$. Consequently $\bar a\cap A=\varnothing$,
+$\bar a\cap h\bar a=\varnothing$, and
+$A\wi_{hX}h\bar a$ by monotonicity and application of $h$.
+The separator implication transports under $h$ to
+$h(a_i)\geq h(x)\geq a_j$ whenever $h(a_i)\geq a_j$.
+
+For $\widetilde\kappa\cdot\tp(\bar a/A)$, use the decreasing
+realisation property for $h$ with the finite set $h^{-1}B$.
+It gives $\bar b\wi_B h^{-1}B$ with
+$\bar b\cap h\bar b=\varnothing$, and $h\bar b\cap B=\varnothing$
+by (D), since the type is exterior. Extend the finite map by
+$\bar a\mapsto\bar b$. Use left existence to realise the
+inverse transport of $\tp(h\bar b/\bar b B)$ by $\bar c$ with
+$\bar c\wi_{\bar a A}h\bar a$. Then $\bar c$ avoids $\bar a A$,
+so extend by $\bar c\mapsto h\bar b$. If $a_j<h(a_i)$ and
+$h(a_i)\notin A$, the transported separator $h(x)$ lies in
+$hX\subseteq A$ and is strictly between the two points.
+Indeed $a_j\notin A$ and $a_i\notin X$. The base reduction
+therefore gives $\bar c\wi_A h\bar a$. The left-side
+transitivity clause with $A\wi_{hX}h\bar a$ gives
+$\bar c A\wi_{hX}h\bar a$, and monotonicity gives
+$\bar c\wi_{hX}h\bar a$. For every total extension
+$\kappa$, $\bar c=\kappa^{-1}h\kappa\bar a$. Applying
+$h^{-1}$ gives the required $[h,\kappa]\bar a\wi_X\bar a$.
+
+\noindent\textbf{Step 3.} Apply the movement theorem. For the
+union $\kappa$, both tasks hold at every exterior type with
+distinct coordinates. The reduction to distinct coordinates
+and the exterior-type reduction apply to $s=[\kappa,h]$
+and $s^{-1}=[h,\kappa]$ in their respective directions.
+Proposition~\ref{prop:swir} supplies the stationary weak
+independence relation. The product theorem therefore expresses
+every element of $G_<$ in conjugates of $s,s^{-1}$.
+
+Finally let $g\neq1$. Proposition~\ref{prop:swir} makes it
+unbounded. The single-orbital theorem gives $h$ as a product
+of conjugates of $g,g^{-1}$, with $h(a)<a$ everywhere.
+The commutator $s=(\kappa^{-1}h^{-1}\kappa)h$ lies in the
+normal closure of $g$, as does its inverse. Expanding each
+conjugate of these elements in the product theorem proves
+the assertion for $g$.
+\end{proof}
+
+\subsection{Factorisation through two generic orders}
+
+\begin{thm}[Simplicity of the higher-arity reduct]\label{thm:higher-simple}
+Let $k\geq4$ and $I\subseteq\{n\in\NN\mid n\geq4k-4\}$.
+Then $\Aut(M_{k,I})$ is simple, including for nonempty $I$.
+\end{thm}
+
+\begin{proof}
+Put $M=M_{k,I}$, $G=\Aut(M)$, and $\KK=\Age(M)$.
+On $\LO(M)$ let $G$ act by
+\[
+ (g\cdot <)(x,y)\quad\Longleftrightarrow\quad g^{-1}x<g^{-1}y.
+\]
+Thus $g$ is an isomorphism from the expansion by $<$ to the
+expansion by $g\cdot<$, and the stabiliser of $<$ is denoted
+$\Aut(M,<)$. Let $\KK_{<<}$ be the class of expansions by
+two arbitrary linear orders. Call an order or a pair
+\emph{generic} if the expansion has the one-point extension
+property for $\KK_<$ or $\KK_{<<}$ respectively. These classes
+have strong amalgamation by \cite[Proposition~3.4]{Kon26} for
+one order and, for two orders, by amalgamating the reducts
+via Lemma~\ref{lem:covered} and extending the two orders
+independently by cuts.
+
+The one-point extension property gives uniqueness by
+back-and-forth: a new point on either side specifies a
+one-point extension over the image of the finite map, which
+is realised on the other side. A generic pair has each order
+generic, since an extension for one order can be expanded
+by inserting its new point arbitrarily in the other.
+All generic single orders are conjugate by $G$, since an
+isomorphism of the expansions preserves the reduct. Their
+stabilisers are simple by Proposition~\ref{prop:ordered-simple}.
+
+\noindent\textbf{Step 1.} Every nonidentity element moves points
+in each exterior one-point orbit outside each finite set.
+Let $f\neq1$, let $Z$ be finite, let $O$ be an orbit outside
+$Z$ over $Z$, and let $F$ be finite. If $f$ fixed $O\setminus F$
+pointwise, use its infinite support from Lemma~\ref{lem:orbits}
+to take $y$ moved by $f$ with $y,f(y)\notin Z$. Use orbital
+separation with base $Z$ over $Z\cup F\cup\{y,f(y)\}$.
+It gives a tuple in $O\setminus F$ distinguishing $y$ and
+$f(y)$, which is impossible if $f$ fixes that tuple.
+
+\noindent\textbf{Step 2.} A nontrivial normal subgroup meets
+a generic order stabiliser nontrivially. Let $N\lhd G$ and
+take $f\in N\setminus\{1\}$. Construct $<$ with
+$(<,f^{-1}\cdot<)$ generic. Build increasing finite domains
+$D_s$ with union $M$ and compatible orders. Enumerate the tasks
+$(Z,q,i_1,i_2)$ where $Z\subseteq M$ is finite, $q$ is a
+one-point $\KK$-extension over $Z$, and the $i_j$ are cut
+indices from $0$ to $|Z|$. Treat a task once
+$Z\cup f(Z)\subseteq D_s$, so both orders are already defined
+on $Z$. The orbit of realisations of $q$ outside $Z$ is
+nonempty by extension and is a single orbit by the
+orbit criterion. Step 1 gives $b$ realising $q$ with
+$b\notin D_s\cup f^{-1}(D_s)$ and $b\neq f(b)$. Insert $b$
+in the first prescribed cut over $Z$. Insert $f(b)$ in
+the cut over $f(Z)$ corresponding to the second cut under
+$f$. Both are new, and each placement is specified only
+relative to $D_s$, so the insertions are compatible.
+Interleave the tasks with adding the next point of an enumeration
+of $M$, at an arbitrary position. Every task is eventually
+eligible and can be treated by choosing the earliest eligible
+untreated task in the enumeration. The union order makes the
+pair generic.
+
+Pick $v$ moved by $f$. In the generic pair choose
+$w\notin\{v,f(v)\}$ having the same two order positions
+relative to $v$ as $f(v)$. This is a possible one-point
+extension over $\{v,f(v)\}$ since $k\geq4$ and there is no
+relation on this three-point structure. The generic pair
+is isomorphic to the homogeneous limit of $\KK_{<<}$.
+The two-point isomorphism fixing $v$ and carrying $f(v)$
+to $w$ therefore extends to $h$ preserving both orders.
+Then $fh(v)=f(v)\neq w=hf(v)$, so
+$c=fhf^{-1}h^{-1}$ is nonidentity. By normality $c\in N$.
+Since $h$ preserves both orders, we have
+\[
+ c\cdot< = f\cdot\bigl(h\cdot(f^{-1}\cdot<)\bigr)=< .
+\]
+Thus $N\cap\Aut(M,<)$ is nontrivial. It is normal in this
+simple stabiliser, so $N$ contains the stabiliser. By conjugacy
+and normality $N$ contains the stabiliser of every generic order.
+
+\noindent\textbf{Step 3.} Every element factors through two
+generic order stabilisers. Fix $g\in G$. Build orders $<_1,<_2$
+on increasing finite sets $D_s$, with union $M$, so both
+$(<_1,<_2)$ and $(<_1,g\cdot<_2)$ are generic.
+For the first pair, once $Z\subseteq D_s$, choose $b$
+realising the desired one-point extension outside $D_s$,
+using infinitude of the orbit from Lemma~\ref{lem:orbits}.
+Insert $b$ in the two prescribed cuts independently.
+For the second pair, wait until $Z\subseteq D_s\cap g(D_s)$.
+Choose $b$ realising the extension outside $D_s\cup g(D_s)$,
+so $b'=g^{-1}(b)$ is also outside $D_s$. Insert $b$ into the
+cut of $<_1$ over $Z$, and insert $b'$ into the cut of $<_2$
+over $g^{-1}(Z)$ prescribed by the desired cut of $g\cdot<_2$.
+When $b\neq b'$ give the other position of each point
+arbitrarily. When $b=b'$, the specified positions pertain to
+different orders and are compatible. Adding the enumerated
+points of $M$ and treating eligible tasks as in Step 2 gives
+both extension properties.
+
+Back-and-forth for the two generic pairs yields $\sigma\in G$
+with $\sigma\cdot<_1=<_1$ and $\sigma\cdot<_2=g\cdot<_2$.
+Thus $\sigma\in\Aut(M,<_1)$ and
+$g^{-1}\sigma\in\Aut(M,<_2)$. Therefore
+$g=\sigma(g^{-1}\sigma)^{-1}$ is a product from the two
+generic order stabilisers. Step 2 places both in $N$, so
+any nontrivial normal subgroup $N$ equals $G$.
+\end{proof}
+
+\begingroup
+\renewcommand{\restatednumber}{\ref{thm:normal}}
+\begin{restated}[Normal subgroups]
+\normalstatement
+\end{restated}
+\endgroup
+
+\begin{proof}
+For $k=3$ the threshold $4k-4$ is $8$, and
+Theorem~\ref{thm:ternary} proves simplicity for every such $I$.
+For $k\geq4$ the assertion is Theorem~\ref{thm:higher-simple}.
+The groups are nontrivial since they act transitively on an
+infinite set by Lemma~\ref{lem:orbits} and the orbit criterion.
+The two cases therefore give the stated normal subgroup
+classification, including for $I=\varnothing$.
+\end{proof}
+
+\section{Ternary dividing lines}\label{sec:ternary-theory}
+
+A minimal forbidden ternary structure gives incompatible
+three-way completion, whereas pair-cancellation permits a
+four-cycle completion in every arity.
+
+\subsection{Finite diagrams and a forbidden template}
+
+In Setup~\ref{setup:limits}, homogeneity makes each realised
+quantifier-free type an orbit in $M$. The finite relational language
+gives only finitely many such types at each arity. Thus each formula
+without parameters is equivalent in $\Th(M)$ to a disjunction of
+quantifier-free types, proving quantifier elimination.
+
+Every model of $\Th(M)$ satisfies the universal sentences omitting
+$\FF$. For each $A\subseteq B$ in the age it also satisfies the
+extension sentence saying that every copy of $A$ extends to a copy
+of $B$. Thus a finite partial isomorphism between countable models
+can be extended by one point on either side. Alternating along
+enumerations of the models gives an isomorphism by back-and-forth,
+proving $\omega$-categoricity.
+
+Suppose that a small structure $Y$ agrees with a monster model
+$\MM$ on a small base $A$ and that every finite substructure of
+$Y$ belongs to the age. Name the elements of $\MM$ and give each
+point of $Y\setminus A$ a fresh constant. Combine the elementary
+diagram of $\MM$ with the quantifier-free diagram of $Y$ over $A$,
+using the same names for the points of $A$. In a finite fragment
+of this union, the points named from $Y$ form a finite structure
+in the age. The finite extension sentences allow this structure
+to be embedded into $\MM$ over its named points in $A$. Interpreting
+the fresh constants by this embedding realises the fragment in
+$\MM$ with its original names.
+
+Compactness gives a model of the full diagram containing the
+named copy of $\MM$ as an elementary substructure
+\cite[Theorem~2.2.1]{TZ12}. By saturation, the type of the new
+points over $A$ is realised in $\MM$. Choose their images one at
+a time, preserving their types over $A$ and the earlier images.
+The equalities, inequalities, and atomic orientations in the
+diagram give an embedding of $Y$ into $\MM$ over $A$.
+For a countable $Y$ over a finite base in $M$, successive
+applications of the finite extension property embed $Y$ into $M$.
+
+\begin{prop}[Free pairs and an incompatible ternary template]
+\label{prop:ternary-obstruction}
+Let $Y$ be a linearly ordered set with a well-ordered set
+$\mathcal P$ of pairs, and suppose every triple containing no
+member of $\mathcal P$ has a prescribed orientation. Complete
+the other triples by putting $R(u,v,z)$ when $\{u,v\}$ is the
+least free pair in the triple, $u<v$, and $z$ is the remaining
+point. No pair-cancelling induced substructure of this completion
+contains a free pair.
+
+Let $\FF$ be a nonempty family of pair-cancelling
+$3$-hypertournaments, let $n$ be the least size in $\FF$, and
+fix $F_0\in\FF$ of size $n$. There are a set
+$V=D\ \dot\cup\ \{a,b,c\}$ with $|D|=2(n-3)$ and an orientation
+$Q$ of all triples other than $\{a,b,c\}$ such that each
+restriction $Q^{uv}$ to $D\cup\{u,v\}$ is in $\Forb(\FF)$
+for $\{u,v\}\subseteq\{a,b,c\}$ of size two. Each orientation
+of $\{a,b,c\}$ completes $Q$ to a structure containing $F_0$.
+
+In the limit $M$ of $\Forb(\FF)$, identify $D$ with a copy of
+$Q\restr D$. Write $\theta_{uv}(x,y)$ for the quantifier-free
+diagram of $Q^{uv}$ over $D$, with $x,y$ the points $u,v$.
+Each formula is satisfiable in $M$, but
+\[
+ \theta_{ab}(a',b')\ \wedge\
+ \theta_{bc}(b',c')\ \wedge\
+ \theta_{ac}(a',c')
+\]
+is never realised. Thus $\Forb(\FF)$ fails disjoint
+$3$-amalgamation over $D$.
+\end{prop}
+
+\begin{proof}
+If a pair-cancelling induced substructure on $X\subseteq Y$
+contains a free pair, choose its least such pair $\{u,v\}$,
+with $u<v$. Every triple $\{u,v,z\}$ with
+$z\in X\setminus\{u,v\}$ has the same least free pair, since
+all its free pairs lie in $X$. Its orientation is $R(u,v,z)$,
+contradicting cancellation at $(u,v)$.
+
+For the template choose distinct $p,q,r$ in $F_0$ and let
+$E=F_0\setminus\{p,q,r\}$. We have $|E|=n-3\geq1$.
+Use disjoint copies $D_1,D_2$ of $E$, with bijections from $E$,
+and put $D=D_1\cup D_2$. The bijection $\psi_1$ from $F_0$
+to $D_1\cup\{a,b,c\}$ extends the first copy map by
+$(p,q,r)\mapsto(a,b,c)$. For $\psi_2$ onto
+$D_2\cup\{a,b,c\}$ use $(q,p,r)\mapsto(a,b,c)$.
+Outside $\{a,b,c\}$, triples missing one of the $D_i$ lie in
+exactly one side, and we orient them by that copy map.
+Order $V$ with $D_1$ before $D_2$ and take all cross pairs
+between $D_1$ and $D_2$ as free, in any well-order.
+Orient the triples meeting both by the free-pair rule.
+This defines $Q$ on all claimed triples.
+
+For any $\{u,v\}$, a forbidden copy in $Q^{uv}$ would contain
+no free pair by the first part. Hence it lies entirely in
+one $D_i$ together with $\{u,v\}$, a set of $n-1$ vertices.
+This is smaller than every forbidden member, proving omission
+and omission in all substructures of $Q^{uv}$. The orientation
+$R(a,b,c)$ equal to $R^{F_0}(p,q,r)$ completes the first
+copy of $F_0$. The opposite orientation is the value of
+$R^{F_0}(q,p,r)$ and completes the second copy.
+
+Since $Q\restr D$ is a substructure of $Q^{ab}$, it embeds
+into $M$. Each $\theta_{uv}$ asserts that the two variables
+are distinct outside $D$, and specifies both positive and
+negative atomic orientations on all injective triples
+involving either variable, according to $Q^{uv}$. In particular
+$\theta_{vu}(y,x)$ is equivalent to $\theta_{uv}(x,y)$.
+The finite extension property over $D$ realises each formula.
+If the conjunction were realised, its three entries would be
+distinct outside $D$. Every triple except that of the three
+entries is contained in $D$ together with two of them. Its
+orientation is fixed by the copy of $Q\restr D$ or by the
+corresponding formula. The induced structure would be a
+completion of $Q$, so would contain $F_0$. This contradicts
+omission. Equivalently, the three structures $Q^{ab},Q^{bc},Q^{ac}$
+agree on their single-role overlaps over $D$, but every
+disjoint amalgam would restrict to a completion of $Q$.
+\end{proof}
+
+\subsection{The strict order and tree properties}
+
+\begin{thm}[Ternary witnesses for the order and tree properties]
+\label{thm:ternary-patterns}
+Let $\FF$ be a nonempty family of finite pair-cancelling
+$3$-hypertournaments and let $M$ be the limit of $\Forb(\FF)$.
+Use the template and formulas of
+Proposition~\ref{prop:ternary-obstruction}, with
+$\theta_{ca}(x,y)=\theta_{ac}(y,x)$. The formula
+\[
+ \varphi(\bar x,\bar y)=
+ \theta_{ab}(x_1,y_2)\wedge\theta_{bc}(x_2,y_3)
+                    \wedge\theta_{ca}(x_3,y_1)
+\]
+has an infinite chain in $M$ and no directed triangle.
+The formula $\psi(x;y,z)=\theta_{ab}(x,y)\wedge\theta_{ac}(x,z)$
+has a $\TP_2$ array in $M$ with $2$-inconsistent rows, and every
+choice of one entry per row is consistent. Thus $\Th(M)$ has
+$\SOP_3$, $\SOP_2$, $\SOP_1$, and $\TP_2$, and is neither
+simple nor $\NTP_2$. This applies to every $M_{3,I}$ with
+$I\neq\varnothing$ and to the generic $H_4$-free structure.
+\end{thm}
+
+\begin{proof}
+\noindent\textbf{Step 1.} Construct a chain with no triangle.
+A directed $\varphi$-triangle $\bar e_0,\bar e_1,\bar e_2$
+would give
+\[
+ \theta_{ab}(e_{0,1},e_{1,2}),\qquad
+ \theta_{bc}(e_{1,2},e_{2,3}),\qquad
+ \theta_{ca}(e_{2,3},e_{0,1}),
+\]
+contrary to Proposition~\ref{prop:ternary-obstruction}.
+For the chain use distinct new points $e_{i,s}$ for $i<\omega$
+and $1\leq s\leq3$, together with $D$. Let $\rho(1)=a$,
+$\rho(2)=b$, $\rho(3)=c$. A pair of new points is linked
+if it has the form $\{e_{i,s},e_{j,t}\}$ for $i<j$ and
+$t\equiv s+1\pmod3$. Take all other pairs of new points as
+free, with some well-order, and linearly order the universe.
+Keep the structure on $D$. Orient a triple with one new point
+by its role in $Q$, and one with two linked new points and a
+point of $D$ by the corresponding pair of roles in $Q$.
+These are exactly the triples without a free pair. In fact,
+three pairwise linked points would have indices $i<j<l$ and
+roles $s,t,u$ with $t\equiv s+1$, $u\equiv t+1$ and
+$u\equiv s+1$, an impossibility.
+
+Complete by Proposition~\ref{prop:ternary-obstruction}.
+A forbidden copy would have no free pair, so would contain
+at most two new points, linked if there are two.
+The role map, with the identity on $D$, is injective there
+and preserves each orientation by the prescriptions. Its
+image lies in one $Q^{uv}$, contradicting omission.
+Embed the countable structure into $M$ over $D$ and denote
+the image triples by $\bar e_i$. For $i<j$, the pairs from
+coordinates $(1,2),(2,3),(3,1)$ are linked and induce the
+respective pair diagrams. Thus $\varphi(\bar e_i,\bar e_j)$
+holds.
+
+To absorb parameters, let $\bar d$ enumerate $D$ and
+$\chi(\bar w)$ give its quantifier-free type. Each realisation
+in $M$ is an automorphic image of $\bar d$ by homogeneity.
+Use the formula
+\[
+ \varphi'(\bar x\bar w,\bar y\bar w')=
+ \varphi(\bar x,\bar y;\bar w)\wedge\bar w=\bar w'
+                                  \wedge\chi(\bar w).
+\]
+The tuples $\bar e_i\bar d$ form a chain. A cycle for $\varphi'$
+would give one common parameter tuple satisfying $\chi$.
+Transporting it to $\bar d$ would give a $\varphi$-triangle.
+Absence of the triangle is a first-order sentence true in $M$.
+This proves $\SOP_3$.
+
+\noindent\textbf{Step 2.} Construct the array with inconsistent
+rows. Use distinct new points $\beta_{i,j},\gamma_{i,j}$
+for $i,j<\omega$, with roles $b,c$ respectively. Link
+$\{\beta_{i,j},\gamma_{i,j'}\}$ exactly when $j<j'$ in the
+same row $i$. Declare all other pairs of array points free,
+with some well-order, and choose a linear order on the
+universe. Prescribe $D$ as in $M$, triples with one array
+point by its role in $Q$, and triples of a linked pair and
+one point of $D$ by the roles $(b,c)$. Three array points
+must include two of the same kind, hence a free pair, so
+these prescriptions cover precisely the triples with no free
+pair. Use the free-pair completion. A forbidden copy avoids
+free pairs, hence contains at most two array points, with
+distinct linked roles if there are two. Its role map into the
+appropriate pair piece $Q^{uv}$ preserves orientations,
+which contradicts omission. The completed structure embeds
+over $D$ into $M$, and we keep the array names and the orders
+on it.
+
+If $j<j'$ and $x'$ satisfies both instances of $\psi$ in
+row $i$ at columns $j,j'$, then it satisfies
+$\theta_{ab}(x',\beta_{i,j})$ and
+$\theta_{ac}(x',\gamma_{i,j'})$. The linked cross pair gives
+$\theta_{bc}(\beta_{i,j},\gamma_{i,j'})$. This is the
+incompatible conjunction from Proposition~\ref{prop:ternary-obstruction}.
+
+\noindent\textbf{Step 3.} Every path in the array is consistent.
+Let $f\colon\omega\to\omega$, put
+$\beta_i=\beta_{i,f(i)}$ and $\gamma_i=\gamma_{i,f(i)}$,
+and fix a finite $J\subseteq\omega$. All pairs among
+$\Pi_J=\{\beta_i,\gamma_i\mid i\in J\}$ are free, because
+links require two different columns in a single row.
+Over $D\cup\Pi_J$ add a point $x$ of role $a$.
+For triples $\{x,d,d'\}$ with $d,d'\in D$, take the
+orientation of $\{a,d,d'\}$ in $Q$. With $\beta_i$ or
+$\gamma_i$ and $d\in D$, take it from $(a,b,d)$ or $(a,c,d)$
+via the role map. For $u<v$ in $\Pi_J$, orient the triple
+through $x$ by $R(u,v,x)$.
+
+If a forbidden copy $X$ in this extension contains two or
+more points of $\Pi_J$, choose its least free pair in
+$\Pi_J$, say $\{u,v\}$ with $u<v$. Toward a third point in
+$D$, it is the only free pair in the triple. Toward a
+third point in $\Pi_J$ it remains the least free pair.
+Toward $x$ the orientation was prescribed as $R(u,v,x)$.
+Hence its link is constant, a contradiction. If $X$ has at most
+one array point and omits $x$, it lies in $M$. If it contains
+$x$, the role map into $Q^{ab}$ or $Q^{ac}$ preserves the
+orientations on the old points and the prescribed triples
+through $x$. This again contradicts omission.
+The finite extension property now realises $x$ over
+$D\cup\Pi_J$ in $M$, giving all the required instances of
+$\psi$ for $J$. Since $J$ was arbitrary, every finite subset of
+the path instances is realised in $M$. Compactness with the array
+parameters named gives consistency on the infinite path
+\cite[Theorem~2.2.1]{TZ12}. The formula with $\bar d$ made into
+additional parameter variables and repeated in every array entry
+witnesses $\TP_2$.
+
+The implications $\SOP_3\Rightarrow\SOP_2\Rightarrow\SOP_1$
+are \cite[Claim~2.3]{DjS04}, and simple theories are $\NSOP_1$
+\cite[Claim~2.5]{DjS04}\cite[Introduction]{KR17}. The $\TP_2$
+array directly excludes $\NTP_2$. Each $F_{3,n}$ with
+$n\geq8$ is pair-cancelling by Lemma~\ref{lem:cycle-cancellation},
+and $H_4$ is pair-cancelling by \cite[Example~2.3]{Sul26}.
+For the comparison case see \cite[Theorem~1.0.1]{MG24}.
+\end{proof}
+
+\subsection{Four-cycle completion}
+
+\begin{lem}[The root of an indiscernible sequence]\label{lem:root}
+Let $(\bar b_i)_{i<\omega}$ be an indiscernible sequence of
+injective finite tuples over a set $C$. Its coordinate sets
+have a common root $D_0$ of constant coordinates, and their
+complements $P_i$ in the respective tuples are pairwise disjoint
+and disjoint from $D_0$.
+\end{lem}
+
+\begin{proof}
+If $b_{i,s}=b_{j,t}$ for $i<j$, indiscernibility gives the
+equality for every ordered pair of indices. In particular
+$b_{0,s}=b_{1,t}=b_{2,t}$. Equality of $b_{1,t},b_{2,t}$
+makes $t$ constant by indiscernibility. Then
+$b_{0,s}=b_{1,t}=b_{2,t}=b_{1,s}$, so $s$ is also constant,
+with the same value. Injectivity gives $s=t$. Thus any
+two tuples meet only in constant coordinates, which yields
+the claimed root and disjoint petals.
+\end{proof}
+
+\begin{thm}[Four-cycles for pair-cancelling families]\label{thm:four-cycle}
+Let $\FF$ be a family of finite pair-cancelling
+$k$-hypertournaments, with $k\geq3$, and let $M$ be the limit
+of $\Forb(\FF)$. For every indiscernible sequence
+$(\bar b_i)_{i<\omega}$ in a monster model $\MM$ of $\Th(M)$,
+put $p(\bar x,\bar y)=\tp(\bar b_0,\bar b_1)$. Then
+\[
+ p(\bar x_0,\bar x_1)\ \cup\ p(\bar x_1,\bar x_2)\
+ \cup\ p(\bar x_2,\bar x_3)\ \cup\ p(\bar x_3,\bar x_0)
+\]
+is realised. Consequently $\Th(M)$ is $\NSOP_4$, including
+for formulas with parameters. In particular every $T_{k,I}$
+is $\NSOP_4$, and each $T_{3,I}$ with $I\neq\varnothing$
+is strictly $\NSOP_4$.
+\end{thm}
+
+\begin{proof}
+The four-cycle of pair types extends the strategy for the
+$H_4$-free case in \cite[Proposition~4.0.5, first proof]{MG24}.
+
+The repeated-coordinate pattern is constant along the
+sequence. Delete repeated coordinates and duplicate them
+again in the eventual realisation, so we may work with
+injective tuples. Apply Lemma~\ref{lem:root} with empty
+parameter set, and let $S$ be the set of constant coordinate
+indices and $D_0$ the root. Take disjoint new petals $V_l$
+for $l\in\ZZ/4\ZZ$, each indexed by the nonconstant coordinates.
+Let $\bar x_l$ consist of the root entries in positions $S$
+and the points of $V_l$ in the remaining positions. On
+$D_0\cup V_l\cup V_{l+1}$ prescribe the transport of the
+structure on $\bar b_0\cup\bar b_1$ along the map sending
+these tuples to $\bar x_l,\bar x_{l+1}$. It is a bijection
+by the equality pattern in Lemma~\ref{lem:root}. Adjacent pieces
+agree on their common petal with the root since
+$\bar b_0\equiv\bar b_1$, and opposite pieces agree on the
+root by the identity. A $k$-set is outside the pieces precisely
+when it meets both $V_0,V_2$ or both $V_1,V_3$, since a set
+of sector indices avoiding both diagonals is contained in a
+pair of adjacent indices.
+
+Choose a linear order on the union. For an undetermined
+$k$-set use the least point of its intersection with $V_0$
+and that with $V_2$ when it meets both. Otherwise use the
+least points of its intersections with $V_1$ and $V_3$,
+in that order. Put the selected pair first and the other
+entries in increasing order, and declare that enumeration
+positive. If a forbidden copy $X$ were contained in a
+piece it would embed into $\MM$ by the inverse transport.
+Otherwise suppose first that $X$ meets $V_0,V_2$ and choose
+their minima $u,w$ in $X$. Every $k$-set in $X$ through
+$u,w$ uses them as its selected pair. Thus
+$R(u,w,\bar z)$ holds for every increasing $(k-2)$-tuple
+$\bar z$ in the complement in $X$. If $X$ meets $V_1,V_3$
+and does not meet both $V_0,V_2$, choose the minima from
+$V_1,V_3$. Every $k$-set of $X$ through them then uses the
+second rule and gives the same constant link. Moving the
+selected pair to the end changes parity by $2(k-2)$, so
+either case contradicts pair-cancellation.
+
+This finite structure embeds over $D_0$ in $\MM$ by the
+diagram realisation property above
+Proposition~\ref{prop:ternary-obstruction}. Each consecutive
+pair of the image tuples has the prescribed quantifier-free
+type and therefore realises $p$ by quantifier elimination.
+
+For a formula $\phi(\bar x,\bar y;\bar c)$ with an infinite chain,
+require $(\bar b_i)_{i<\omega}$ to be indiscernible over $\bar c$
+and to satisfy $\phi(\bar b_i,\bar b_j;\bar c)$ for every $i<j$.
+For a finite set of these requirements, colour the increasing
+tuples of each required length from the original chain by the
+truth vectors of the finitely many formulas over $\bar c$ of that
+length. Apply the infinite Ramsey theorem successively for these
+lengths, restricting at each application to an infinite homogeneous
+subsequence. The final subsequence satisfies the specified
+indiscernibility requirements and retains the chain formula on
+every increasing pair. Thus each finite set of requirements is
+realised in $\MM$. Compactness with the elementary diagram of
+$\MM$ gives the required sequence in an elementary extension.
+Saturation realises it in $\MM$ over $\bar c$
+\cite[Lemmas~5.1.3 and~7.1.1]{TZ12}.
+
+Apply the result to $(\bar b_i\bar c)_{i<\omega}$. The
+realising tuples $\bar x_l\bar z_l$ have identical
+$\bar z_l=\bar z$ because the pair type equates the parameter
+parts. Also $\bar z\equiv\bar c$, so an automorphism of
+$\MM$ carrying $\bar z$ to $\bar c$ carries the four edges
+to $\phi$-edges with the original parameters. Thus every
+such chain admits a directed four-cycle.
+Lemma~\ref{lem:cycle-cancellation} gives the application to
+$T_{k,I}$, and Theorem~\ref{thm:ternary-patterns} gives
+$\SOP_3$ for the nonempty ternary families.
+\end{proof}
+
+\subsection{Dependence at the arity bound}
+
+\begin{prop}[Higher independence and dependence]\label{prop:dependence}
+For every $k\geq3$ and $I\subseteq\{n\in\NN\mid n\geq4k-4\}$,
+the formula $R(x;y_1,\ldots,y_{k-1})$ has $\IP_{k-1}$ in
+$T_{k,I}$. The theory has $\IP$, is unstable, and is $\NIP_k$.
+\end{prop}
+
+\begin{proof}
+For $\IP_{k-1}$ one needs patterns for every $m\geq1$ given
+by points $b_i^j$, $1\leq i\leq m$, $1\leq j\leq k-1$,
+and witnesses $c_g$ for all $g\subseteq\{1,\ldots,m\}^{k-1}$,
+where
+\[
+ R(c_g,b_{i_1}^1,\ldots,b_{i_{k-1}}^{k-1})
+ \quad\Longleftrightarrow\quad (i_1,\ldots,i_{k-1})\in g .
+\]
+Use the disjoint parts $P_1=\{c_g\mid g\subseteq
+\{1,\ldots,m\}^{k-1}\}$ and
+$P_{j+1}=\{b_i^j\mid 1\leq i\leq m\}$. Linearly order the
+parts as consecutive intervals in index order, with arbitrary
+internal orders. Orient transversal sets by the displayed
+rule and all other $k$-sets positively in increasing order.
+
+If an induced $X$ is pair-cancelling, $|X|\geq k+1$ implies
+some part contains at least two points of $X$. Take consecutive
+$u<w$ of $X$ in that part. The part is an interval, so no
+point of $X$ lies strictly between $u,w$. Every set through
+them has two points in one part and is positive in increasing
+order. For an increasing $(k-2)$-tuple $\bar z$ disjoint
+from the pair in $X$, the inversions of $(\bar z,u,w)$ have
+count $|\{i\mid z_i>u\}|+|\{i\mid z_i>w\}|$, which is even
+since no $z_i$ lies between them. Thus $R(\bar z,u,w)$
+holds for every such tuple, contrary to cancellation.
+By Lemma~\ref{lem:cycle-cancellation} the finite pattern
+omits $\FF_I$ and embeds into $M_{k,I}$.
+
+To pass to an infinite grid, name distinct points $b_i^j$ for
+$i<\omega$ and $1\leq j\leq k-1$. For every subset
+$U\subseteq\omega^{k-1}$, name a witness $c_U$ and prescribe the
+displayed equivalence at every position of the grid with $U$
+in place of $g$. In a finite fragment, assign the finitely many
+indices mentioned to distinct indices in $\{1,\ldots,m\}$ for
+some $m$. For each witness name in the fragment, extend its
+prescribed truth values arbitrarily to a pattern on this finite
+grid. The finite construction realises the grid and supplies a
+witness for each of these patterns simultaneously. Hence each
+finite fragment is realised in $M_{k,I}$. Compactness gives the
+infinite grid, with a witness for every prescribed pattern, in
+a model of $T_{k,I}$ \cite[Theorem~2.2.1]{TZ12}.
+This proves $\IP_{k-1}$. Fix $\bar b=(b_0^2,\ldots,b_0^{k-1})$.
+The sets $\{i<\omega\mid R(c_U,b_i^1,\bar b)\}$ range over all
+subsets of $\omega$, giving $\IP$. In particular, choose $a_j$
+for the initial segment $\{i\mid i<j\}$. Then
+$R(a_j,b_i^1,\bar b)$ holds exactly when $i<j$, witnessing the
+order property and hence instability.
+
+For $\NIP_k$, use the quantifier elimination proved above
+Proposition~\ref{prop:ternary-obstruction}. By
+\cite[Proposition~6.5(4)]{CPT14},
+it suffices to check atomic formulas
+$\phi(x;\bar y_0,\ldots,\bar y_{k-1})$ in one object variable.
+The atomic formulas are $R(t_1,\ldots,t_k)$ and $t_1=t_2$,
+with variable terms. If $x$ is absent the truth value cannot
+vary with the object witness. If $x$ occurs, at most
+$k-1$ argument places are available for the parameter
+variables, so one whole block is absent. The truth value
+is constant when varying its index with other indices fixed.
+A pattern that includes one index tuple but excludes another
+differing only in that block therefore cannot be encoded for
+$m\geq2$. No atomic formula has $\IP_k$, proving $\NIP_k$.
+\end{proof}
+
+\section{Higher-arity supersimplicity}\label{sec:higher-theory}
+
+Triple-cancellation permits the simultaneous extension of a type
+over all tuples of an indiscernible sequence. We prove that the only
+dividing comes from a coordinate shared with the parameters outside
+the base.
+
+\begin{thm}[Supersimplicity from triple-cancellation]\label{thm:triple-simple}
+Let $k\geq4$ and let $\FF$ be a family of finite triple-cancelling
+$k$-hypertournaments. Every member is pair-cancelling, so
+$\Forb(\FF)$ is a Fra\"iss\'e class with strong amalgamation.
+Let $M$ be its limit, $T=\Th(M)$, and $\MM$ a monster model of $T$.
+\begin{enumerate}
+\item If $C\subseteq B\subseteq\MM$ are small and
+$\bar a\cap B\subseteq C$ for a finite tuple $\bar a$, then
+$\tp(\bar a/B)$ does not divide over $C$.
+\item For every $A\subseteq\MM$, $\acl(A)=A$. The theory is
+supersimple of $\SU$-rank $1$. For every finite tuple $\bar a$
+and small $B,C$, the type $\tp(\bar a/B\cup C)$ forks over $C$
+if and only if it divides over $C$, if and only if
+$\bar a\cap B\not\subseteq C$.
+\item The theory is simple, $\NTP_2$, and $\NSOP_n$ for every
+$n\geq1$.
+\end{enumerate}
+These assertions apply to $T_{k,I}$ for $k\geq4$ and every $I$,
+including $I=\varnothing$.
+\end{thm}
+
+\begin{proof}
+To obtain pair-cancellation, fix $v,w\in F\in\FF$ distinct,
+with a linear order on their complement. Let $u$ be its least
+point, which exists since $|F|\geq k+1$. Triple-cancellation at
+$(v,w,u)$ gives increasing tuples $\bar z,\bar z'$ in the
+remaining complement with opposite truth values.
+Then $(u,\bar z)$ and $(u,\bar z')$ are increasing in the
+original complement and give the required pair-cancellation.
+Moving $v,w$ to the end is even. The strong amalgamation
+and limit assertions follow from Setup~\ref{setup:limits}
+and \cite[Proposition~2.5]{Sul26}. In particular quantifier
+elimination and the finite diagram realisation property from
+Section~\ref{sec:ternary-theory} apply.
+
+\noindent\textbf{Step 1.} Reduce dividing to a single sequence
+of finite parameter tuples. Let $C\subseteq B$ and
+$\bar a\cap B\subseteq C$. Each formula of $\tp(\bar a/B)$
+uses a finite tuple $\bar b$ from $B\setminus C$ and perhaps
+parameters from $C$. If it divides over $C$, some
+$C$-indiscernible sequence $(\bar b_i)_{i<\omega}$ with
+$\bar b_0=\bar b$ gives inconsistent instances.
+It therefore suffices to show that the union of the copies
+$p_i$ of $p=\tp(\bar a/C\bar b)$ under
+$\bar b\mapsto\bar b_i$ is consistent for every such sequence.
+Deleting repeated coordinates of the tuples only removes
+equality constraints that can be restored. Write $\bar a''$
+for the coordinates in $C$ and
+$\bar a'=(a'_1,\ldots,a'_m)$ for the remaining entries.
+The former variables are fixed by their equalities to $C$,
+and the latter lie outside $C\bar b$. If $m=0$, the in-base
+tuple realises every $p_i$.
+
+Each $\bar b_i$ lies outside $C$ since $\bar b_i\equiv_C\bar b$.
+Lemma~\ref{lem:root} gives the set $D_0$ of constant coordinates
+and the pairwise disjoint petals $P_i$. In particular the
+overlap of any two parameter sets $C\bar b_i,C\bar b_j$ is
+$C\cup D_0$.
+
+\noindent\textbf{Step 2.} Complete the simultaneous diagram
+using a witness and two petals. Take new points
+$X=\{x_1,\ldots,x_m\}$ and let $Y$ have universe
+$C\cup D_0\cup\bigcup_{i<\omega}P_i\cup X$.
+On the old points keep the structure of $\MM$. For each $i$,
+let $\sigma_i$ fix $C$, send $b_{0,s}$ to $b_{i,s}$, and send
+$a'_t$ to $x_t$. For each $k$-set contained in $C\bar b_i\cup X$
+and meeting $X$, transport its orientation from $\MM$ via
+$\sigma_i$. Two such pieces intersect in $C\cup D_0\cup X$,
+where the inverse maps agree, so the orientations agree.
+The remaining $k$-sets are exactly those meeting $X$ and
+at least two distinct petals.
+
+Fix a linear order $<$ on $Y$. For each remaining $k$-set $Z$,
+let $x_Z$ be the least point of $Z\cap X$. Take the least two
+indices $i_1<i_2$ whose petals meet $Z$, and the least
+points $p_Z,q_Z$ in the intersections with their respective
+petals. Declare $R(x_Z,p_Z,q_Z,\bar y_Z)$, where $\bar y_Z$
+increasingly enumerates the complement in $Z$ of the three
+selected points. Extend this orientation by the parity rule.
+
+Suppose $G_0\subseteq Y$ is a finite forbidden copy. If it
+misses $X$ it is already in $\MM$. If it meets at most one
+petal and meets $X$, it is contained in some $C\bar b_i\cup X$.
+The inverse of $\sigma_i$ preserves orientations meeting
+$X$ by construction, and orientations elsewhere by
+$\bar b_i\equiv_C\bar b_0$. Hence $G_0$ embeds into $\MM$.
+In the remaining case choose the least $x_*$ of $G_0\cap X$,
+the least two petal indices meeting $G_0$, and their least
+points $p_*,q_*$ in $G_0$. Every $k$-set of $G_0$ through
+$x_*,p_*,q_*$ meets these two petals. No earlier petal can
+occur there because it does not meet $G_0$. Each intersection
+contains its selected minimum, so the same three points are
+selected in every such $k$-set. Thus
+$R(x_*,p_*,q_*,\bar y)$ holds for every increasing
+$(k-3)$-tuple from $G_0\setminus\{x_*,p_*,q_*\}$.
+This contradicts triple-cancellation in the order restricted
+from $Y$. Every finite substructure of $Y$ is therefore
+in the age.
+
+Embed $Y$ into $\MM$ over $C\cup\bigcup_i\bar b_i$ by finite
+diagram realisation. The images of $x_t$ together with the
+original $\bar a''$ have the prescribed quantifier-free type
+over each $C\bar b_i$ under $\sigma_i$. Quantifier elimination
+gives all the complete types $p_i$ on this tuple. This proves
+(1).
+
+\noindent\textbf{Step 3.} Compute algebraic closure, forking, and
+rank. Fix a small $A$ and $e\notin A$. Make $A\cup\{e_j\mid
+j<\omega\}$ with new distinct $e_j$, each $A\cup\{e_j\}$
+a copy of $A\cup\{e\}$ over $A$. On any $k$-set with
+at least two new points, put the two least-indexed new points
+first in index order and the other points in increasing order
+in a fixed linear order. Declare that enumeration positive.
+A finite forbidden copy with at most one new point embeds
+into $\MM$. In any other forbidden copy, each $k$-set
+through its two least-indexed new points uses that pair first.
+The resulting constant link contradicts pair-cancellation.
+The diagram therefore embeds over $A$, and quantifier
+elimination makes the infinitely many new images realisations
+of $\tp(e/A)$. Hence $e\notin\acl(A)$. Finite character of
+algebraic closure gives $\acl(A)=A$ for arbitrary $A$.
+
+Simplicity is equivalent to the existence, for every complete
+finite-tuple type over a small set $B$, of a subset $C\subseteq B$
+with $|C|\leq |T|$ over which the type does not divide
+\cite[Proposition~7.2.5(b)]{TZ12}. For $\tp(\bar a/B)$, part (1)
+gives the finite base $C=\bar a\cap B$, so $T$ is simple.
+Forking and dividing agree in a simple theory
+\cite{Kim98}\cite[Proposition~7.2.15]{TZ12}.
+The finite bases then give supersimplicity. If $\bar a\cap B\subseteq C$, (1)
+applied over $B\cup C$ gives nondividing and hence
+nonforking over $C$. If a coordinate $a_t=e$ lies in
+$B\setminus C$, then $e\notin\acl(C)$.
+
+Choose a sequence of distinct realisations of $\tp(e/C)$.
+Require a new sequence to be indiscernible over $C$, to realise
+$\tp(e/C)$ at each entry, and to have pairwise distinct entries.
+For finitely many of the indiscernibility requirements, colour
+increasing tuples of each required length from the chosen
+sequence by the truth vectors of the finitely many formulas over
+$C$ of that length. Repeated applications of the infinite Ramsey
+theorem give an infinite subsequence homogeneous for all these
+colourings. Its entries still realise $\tp(e/C)$ and are pairwise
+distinct. Thus every finite set of requirements is realised in
+$\MM$. Compactness with the elementary diagram of $\MM$ gives a
+sequence satisfying all the requirements in an elementary extension.
+Saturation realises the sequence in $\MM$ over $C$
+\cite[Lemmas~5.1.3 and~7.1.1]{TZ12}.
+An automorphism over $C$ sends its first point to $e$. Write
+$(e_i)_{i<\omega}$ for the transported sequence. The instances
+$x_t=e_i$ are $2$-inconsistent. Thus the equality $x_t=e$
+in $\tp(\bar a/B\cup C)$ divides and forks over $C$.
+
+For a nonalgebraic singleton type over $B$, any extension
+over $B'\supseteq B$ which remains nonalgebraic has its
+realisation outside $B'$ and hence does not fork over $B$.
+Every forking extension is therefore algebraic. A nonalgebraic
+singleton type has rank at least $1$, since naming its
+realisation gives a forking extension by the equality just
+considered. Thus the singleton ranks in the home sort are $0$ for
+elements of $\acl(B)=B$ and $1$ otherwise. This gives $\SU$-rank $1$
+in the home sort.
+
+\noindent\textbf{Step 4.} Apply the dividing-line implications.
+A $\TP_2$ array gives a tree-property witness by assigning
+row $i$ to level $i$ and letting each node's successors range
+over the columns of the next row. Branches are consistent
+and each set of siblings is inconsistent. Thus simplicity
+implies $\NTP_2$. Simple theories are $\NSOP_1$ by
+\cite[Claim~2.5]{DjS04} and \cite[Introduction]{KR17}.
+For $n\geq3$, the implications $\SOP_{n+1}\Rightarrow\SOP_n$
+are recalled with their original attribution in
+\cite[opening paragraph of Section~2]{DjS04}. The lower
+implications are \cite[Claim~2.3]{DjS04}. Consequently
+$\NSOP_n$ holds for every $n\geq1$.
+Lemma~\ref{lem:cycle-cancellation} with $j=3$ supplies
+triple-cancellation for $\FF_I$, with the empty case vacuous.
+\end{proof}
+
+\begingroup
+\renewcommand{\restatednumber}{\ref{thm:dividing}}
+\begin{restated}[Dividing lines]
+\dividingstatement
+\end{restated}
+\endgroup
+
+\begin{proof}
+For $k\geq4$, Theorem~\ref{thm:triple-simple} gives the full
+forking and dividing assertions, including the empty forbidden
+family. For $k=3$ and nonempty $I$, pair-cancellation from
+Lemma~\ref{lem:cycle-cancellation} gives the hypotheses of
+Theorems~\ref{thm:ternary-patterns} and~\ref{thm:four-cycle}.
+The first gives $\SOP_3$ and $\TP_2$ and their lower
+consequences, while the second gives $\NSOP_4$. Proposition~\ref{prop:dependence}
+proves the arity bounds for all $k,I$.
+
+For the higher-arity comparison, let $H_{k+1}$ be the structure
+of \cite[Definition~2.2]{Sul26}, on the points $c_0,\ldots,c_k$.
+An ordered tuple of $k$ distinct entries is positive if
+appending the omitted vertex gives an even permutation of
+$(c_0,\ldots,c_k)$. Fix distinct $u,v,w$ and linearly order the
+remaining $k-2$ vertices. Let $\bar z$ list the $k-4$ largest
+in increasing order, and let $x<x'$ be the other two.
+The two increasing completions $(x,\bar z)$ and
+$(x',\bar z)$ give the appended tuples
+\[
+ (u,v,w,x,\bar z,x')\qquad\text{and}\qquad
+ (u,v,w,x',\bar z,x).
+\]
+They differ by one transposition, so exactly one of the
+two completions is positive. Since $|H_{k+1}|=k+1$,
+this is triple-cancellation. Theorem~\ref{thm:triple-simple}
+now gives the stated supersimplicity, rank, and forking for
+the generic $H_{k+1}$-free structure. In arity three the
+corresponding comparison is \cite[Theorem~1.0.1]{MG24}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem[BSW$^+$26]{BSWY26}
+T. Bernert, R. Sullivan, J. Winkel, and S. Yang,
+\emph{Determining the normal subgroups of the automorphism groups of ultrahomogeneous structures via stabilisers},
+\href{https://arxiv.org/abs/2603.27890v3}{arXiv:2603.27890v3}, 2026.
+
+\bibitem[CPT19]{CPT14}
+A. Chernikov, D. Palac\'{\i}n, and K. Takeuchi,
+\emph{On $n$-Dependence},
+Notre Dame J. Formal Log. \textbf{60} (2019), no.~2, 195--214.
+\href{https://doi.org/10.1215/00294527-2019-0002}{doi:10.1215/00294527-2019-0002},
+\href{https://arxiv.org/abs/1411.0120v1}{arXiv:1411.0120v1}.
+
+\bibitem[DjS04]{DjS04}
+M. D\v{z}amonja and S. Shelah,
+\emph{On $\vartriangleleft^{*}$-maximality},
+Ann. Pure Appl. Logic \textbf{125} (2004), no.~1--3, 119--158.
+\href{https://doi.org/10.1016/j.apal.2003.11.001}{doi:10.1016/j.apal.2003.11.001}.
+
+\bibitem[KR20]{KR17}
+I. Kaplan and N. Ramsey, \emph{On Kim-independence},
+J. Eur. Math. Soc. \textbf{22} (2020), no.~5, 1423--1474.
+\href{https://doi.org/10.4171/JEMS/948}{doi:10.4171/JEMS/948},
+\href{https://arxiv.org/abs/1702.03894}{arXiv:1702.03894}.
+
+\bibitem[KR07]{KR07}
+A. S. Kechris and C. Rosendal,
+\emph{Turbulence, amalgamation, and generic automorphisms of homogeneous structures},
+Proc. Lond. Math. Soc. \textbf{94} (2007), no.~2, 302--350.
+\href{https://doi.org/10.1112/plms/pdl007}{doi:10.1112/plms/pdl007},
+\href{https://arxiv.org/abs/math/0409567v4}{arXiv:math/0409567v4}.
+
+\bibitem[Kim98]{Kim98}
+B. Kim, \emph{Forking in simple unstable theories},
+J. Lond. Math. Soc. \textbf{57} (1998), no.~2, 257--267.
+\href{https://doi.org/10.1112/S0024610798005985}{doi:10.1112/S0024610798005985}.
+
+\bibitem[Kon26]{Kon26}
+M. Kone\v{c}n\'y, \emph{On homogeneous hypertournaments},
+\href{https://arxiv.org/abs/2611.20784v1}{arXiv:2611.20784v1}, 2026.
+
+\bibitem[Li19]{Li19}
+Y. Li, \emph{Automorphism groups of homogeneous structures with stationary
+weak independence relations},
+\href{https://arxiv.org/abs/1911.08540v1}{arXiv:1911.08540v1}, 2019.
+
+\bibitem[Li20]{Li20}
+Y. Li, \emph{Automorphism groups of linearly ordered homogeneous structures},
+\href{https://arxiv.org/abs/2009.02475v1}{arXiv:2009.02475v1}, 2020.
+
+\bibitem[Li21]{Li21}
+Y. Li, \emph{Normal Subgroups of the Automorphism Groups of Some Homogeneous Structures},
+Ph.D. thesis in mathematics, Imperial College London, degree awarded 2021.
+\href{https://doi.org/10.25560/89167}{doi:10.25560/89167}.
+
+\bibitem[MG25]{MG24}
+A. Miguel-G\'omez, \emph{Classification properties for some ternary structures},
+Model Theory \textbf{4} (2025), no.~3, 203--230.
+\href{https://doi.org/10.2140/mt.2025.4.203}{doi:10.2140/mt.2025.4.203},
+\href{https://arxiv.org/abs/2404.04381v2}{arXiv:2404.04381v2}.
+
+\bibitem[Sul26]{Sul26}
+R. Sullivan, \emph{Ultrahomogeneous hypertournaments},
+\href{https://arxiv.org/abs/2611.07292v1}{arXiv:2611.07292v1}, 2026.
+
+\bibitem[TZ12]{TZ12}
+K.~Tent and M.~Ziegler, \emph{A Course in Model Theory},
+Lecture Notes in Logic~40, Cambridge University Press, 2012.
+\href{https://doi.org/10.1017/CBO9781139015417}{doi:10.1017/CBO9781139015417}.
+
+\end{thebibliography}
+
+\end{document}

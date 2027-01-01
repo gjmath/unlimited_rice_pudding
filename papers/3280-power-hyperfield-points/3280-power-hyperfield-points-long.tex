@@ -1,0 +1,2710 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{alphthm}{Theorem}
+\renewcommand{\thealphthm}{\Alph{alphthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{conj}[thm]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{setup}[thm]{Setup}
+\newtheorem{notation}[thm]{Notation}
+\newtheorem{construction}[thm]{Construction}
+\newtheorem{example}[thm]{Example}
+
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\VF}{\mathbf{VF}}
+\newcommand{\RF}{\mathbf{RF}}
+\newcommand{\RV}{\mathrm{RV}}
+\newcommand{\Mac}{\mathrm{Mac}}
+\newcommand{\LM}{\cL_{\Mac}}
+\newcommand{\LG}{\cL_{\Mac}^{\Gamma}}
+\newcommand{\LR}{\cL_{\mathrm{ring}}}
+\newcommand{\sX}{S_X^{\mathrm{w}}(K)}
+\newcommand{\hX}{\widehat{X}_T(K)}
+\newcommand{\hadd}{\boxplus}
+\newcommand{\gadd}{\mathbin{[+]}}
+\newcommand{\vbar}{\overline{v}}
+\newcommand{\phihat}{\widehat{\phi}}
+\newcommand{\Ak}{\mathrm{A}_k}
+\newcommand{\Rk}{\mathrm{R}_k}
+\newcommand{\Rd}[1]{\mathrm{R}_{#1}}
+\newcommand{\Ginf}{\Gamma_{\infty}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\rv}{rv}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\Th}{Th}
+\DeclareMathOperator{\Img}{im}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\ini}{in}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rr}{rr}
+\DeclareMathOperator{\Reg}{Reg}
+
+\title[Power-hyperfield points and orthogonal types]
+{Power-hyperfield points and types orthogonal to the value group}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove a criterion for the surjectivity of the comparison from types
+weakly orthogonal to the value group to power-hyperfield points of a
+fixed affine variety. For a nontrivial valuation, the criterion involves
+the dimension of the closure of the rational points, a condition on
+ruled extensions of the residue field, and two finite lists of residue
+fields. Over a bounded Macintyre field, the comparison from definable
+types imposes an additional condition on maximal completeness and on
+residue types of that dimension. We give a separate criterion for the
+trivial valuation in terms of function fields and definable sets of
+coefficients. The main result of this paper was obtained with the
+assistance of the Danus system, an automated proof-search and
+verification system.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+\subsection*{The comparison maps}
+
+A power-hyperfield point of an affine variety records the values of
+regular functions together with the power classes of their leading
+terms. The construction of Cubides Kovacsics, Vicar\'{\i}a and Ye
+\cite[Sections~3.1, 4 and 5.2]{CKVY26} gives two model-theoretic
+comparisons with this space. The first uses complete types over the
+ground field which add no new values. The second uses global definable
+types orthogonal to the value group.
+
+For certain Hahn fields with divisible value group, the first
+comparison is a homeomorphism. Under an additional definability
+hypothesis there is a corresponding result for the second comparison
+over Hahn fields with value group $\bbR$
+\cite[Theorem~5.16 and Corollary~5.17]{CKVY26}. Surjectivity of the
+first comparison can already fail on the affine line
+\cite[Proposition~5.18]{CKVY26}. We ask which conditions are necessary
+and sufficient for surjectivity on a given affine variety.
+
+\begin{setup}\label{setup:ground}
+Let $(K,v)$ be a henselian valued field with value group
+$\Gamma=v(K^\times)$, valuation ring $\cO_K$ and residue field $k$ of
+characteristic zero. Assume that
+\begin{equation}\label{eq:finite-index}
+ [K^\times:(K^\times)^n]<\infty\qquad(n\geq 2).
+\end{equation}
+Let $X\subseteq\bbA^N_K$ be an affine variety, with radical ideal
+$I_X$ and coordinate ring $K[X]$. By the Hilbert basis theorem
+\cite[Tag~00FN]{Stacks}, every ideal of $K[x_1,\ldots,x_N]$ is
+finitely generated. We allow reducible varieties and the empty
+variety. Put
+\[
+ Z=\overline{X(K)}^{\,\mathrm{Zar}}\subseteq X,
+ \qquad d=\dim Z,
+\]
+with $d=0$ if $X(K)=\varnothing$. We give $Z$ its reduced structure.
+\end{setup}
+
+We call $Z$ the \emph{rational closure} of $X$. Every point of $X$
+in an elementary extension of $K$ belongs to $Z$ in that extension.
+In fact, the implication from the equations of $X$ to the equations
+of $Z$ is a first-order sentence over $K$. A power-hyperfield point
+can fail to satisfy this implication. This accounts for a separate
+condition on the complement of $Z$.
+
+The equality $d=0$ is equivalent to finiteness of $X(K)$. In this case
+$Z$ is the finite union of the corresponding rational points, possibly
+empty. When $d>0$, a component of $Z$ of dimension $d$ admits a smooth
+rational point at which we can prescribe $d$ local coordinates. These
+coordinates will determine the dimension of the residue-field test.
+
+Write $H(K)$ for the power hyperfield of
+Definition~\ref{defn:power-hyperfield}, with canonical map
+$\rho\colon K\to H(K)$. The comparison for ordinary types is
+\[
+ \Xi_K\colon \sX\longrightarrow X(H(K)),
+ \qquad
+ \sX=\{\tp(b/K)\mid b\in X(K^*),\ vK(b)=\Gamma,\ K\preceq K^*\}.
+\]
+It records the values and power classes of the $f(b)$ for $f\in K[X]$.
+Its definition under Setup~\ref{setup:ground} is given in
+Section~\ref{sec:points}.
+
+For the comparison for definable types we assume in addition that
+$K$ is a \emph{bounded Macintyre field}, in the sense of
+\cite[Definition~5.1]{CKVY26}. Thus the residue field admits
+quantifier elimination in Macintyre's language after naming constants,
+and the power indices in $\RV_K^\times$ are finite. The latter
+condition is equivalent to \eqref{eq:finite-index} by
+\cite[Lemma~2.1(1)]{CKVY26}. With $T$ the valued-field theory specified
+in Section~\ref{sec:preliminaries}, the second comparison is
+\[
+ \Theta_K\colon\hX\longrightarrow X(H(K)),
+ \qquad p\longmapsto\Xi_K(p|_K).
+\]
+Here $\hX$ consists of the global $K$-definable types on $X$ whose
+definable pushforwards to finite powers of $\Ginf$ are realized.
+The ordinary comparison throughout the paper requires neither
+quantifier elimination in the residue field nor a divisibility
+assumption on $\Gamma$.
+
+\subsection{The residue conditions}
+
+The obstruction to lifting a point is a prescribed collection of
+power classes on an extension of $k$.
+
+\begin{defn}\label{defn:labels}
+For $n\geq2$ let
+\[
+ G_n(k)=\{0\}\sqcup k^\times/(k^\times)^n,\qquad
+ g\gadd_n h=\{[a+b]_n\mid [a]_n=g,\ [b]_n=h\},
+\]
+where $[0]_n=0$. Let $G(k)$ be the set of compatible threads under the
+reductions for $m\mid n$, with coordinatewise multiplication and
+hyperaddition. Write $\iota_k(a)=([a]_n)_n$.
+
+A \emph{label map} on a field extension $L/k$ is a map
+$\chi\colon L\to G(k)$ preserving $0$, $1$ and products, restricting
+to $\iota_k$ on $k$, and satisfying
+$\chi(x+y)_n\in\chi(x)_n\gadd_n\chi(y)_n$ for every $n$.
+The pair $(L,\chi)$ is \emph{realizable} if there are an elementary
+extension $k'\succeq k$ in the ring language and a $k$-embedding
+$\epsilon\colon L\to k'$ such that
+\begin{equation}\label{eq:realization}
+ \chi(r)_n=[a]_n
+ \quad\Longrightarrow\quad
+ \epsilon(r)/a\in(k'^\times)^n
+ \qquad(r\in L^\times,\ a\in k^\times,\ n\geq2).
+\end{equation}
+Write $\Ak(L)$ if a label map on $L$ exists, and $\Rk(L)$ if every
+label map on $L$ is realizable. The latter condition holds vacuously
+when $\Ak(L)$ fails.
+\end{defn}
+
+\begin{defn}\label{defn:ruled}
+A field $L/k$ is \emph{ruled} over $k$ if $L=C(T_0)$ for a subfield
+$C\supseteq k$ and an element $T_0$ transcendental over $C$.
+For $d\geq1$ let $\Rd{d}(k)$ denote the condition that
+$\Rk(M(T_0))$ holds for every finitely generated $M/k$ of
+transcendence degree $d-1$ and an indeterminate $T_0$ over $M$.
+\end{defn}
+
+Two finite lists enter the classification. Their construction uses
+the geometry of $X$ and the valuation on its ground field.
+
+\begin{construction}\label{con:lists}
+The ideal $I_Z$ is finitely generated and $Z$ has finitely many
+irreducible components by \cite[Tags~00FN and~00FR]{Stacks}.
+Choose generators $g_1,\ldots,g_l$ of $I_Z$ in $K[x_1,\ldots,x_N]$,
+taking $g_1=1$ if $Z$ is empty. Put $U_j=X\cap D(g_j)$.
+
+For each $j$ choose a constructible $k$-set $W_j$ such that, for every
+henselian extension $E/K$ with value group $\Gamma$ and residue field
+$k_E$,
+\begin{equation}\label{eq:Wj}
+ U_j(E)\ne\varnothing
+ \quad\Longleftrightarrow\quad W_j(k_E)\ne\varnothing.
+\end{equation}
+Such sets exist by Proposition~\ref{prop:existential}.
+Choose a finite cover of $W_j$ by smooth integral locally closed
+strata $S_{j,i}$ as in Proposition~\ref{prop:strata}. The first list
+consists of the fields $k(S_{j,i})$.
+
+For $d\geq1$ let $Y_1,\ldots,Y_r$ be the components of $Z$ of
+dimension $d$. For each $Y_c$ let $\cS(Y_c)$ consist of the valuation
+rings of $K(Y_c)$ extending $\cO_K$ for which the associated valuation
+$w$ satisfies
+\[
+ wK(Y_c)=\Gamma,\qquad
+ \trdeg_k K(Y_c)w=d,\qquad
+ K(Y_c)w\ \text{is not ruled over }k.
+\]
+Let $\cE$ be the list of their residue fields, over all $c$.
+Theorem~\ref{thm:finiteness} proves that this list is finite.
+For $d=0$ take $\cE$ empty.
+\end{construction}
+
+A valued field is \emph{maximally complete} if it has no proper
+extension with the same value group and residue field. We say that
+$k$ has \emph{definable $d$-types} if every complete type of a
+$d$-tuple over $k$ in the ring language is definable over $k$.
+
+\begin{alphthm}[Nontrivial valuations]\label{thm:nontrivial}
+Assume that $\Gamma\ne\{0\}$. With the notation of
+Setup~\ref{setup:ground} and Construction~\ref{con:lists}, the map
+$\Xi_K$ is surjective for $X$ if and only if the following conditions
+hold.
+\begin{enumerate}
+\item[\textup{(C1)}] $\Ak(k(S_{j,i}))$ fails for every $j,i$.
+Equivalently, every point of $X(H(K))$ vanishes on $I_Z$.
+\item[\textup{(C2)}] If $d\geq1$, then $\Rd{d}(k)$ holds.
+\item[\textup{(C3)}] If $d\geq1$, then $\Rk(L)$ holds for every
+$L\in\cE$.
+\end{enumerate}
+If $K$ is a bounded Macintyre field, then $\Theta_K$ is surjective for
+$X$ if and only if \textup{(C1)}--\textup{(C3)} hold and either
+$d=0$, or $K$ is maximally complete and $k$ has definable $d$-types.
+
+A failure of \textup{(C1)} gives a missing point off $Z$.
+A failure of \textup{(C2)} gives one with a non-realizable label map
+on a finitely generated ruled field of transcendence degree $d$.
+A failure of \textup{(C3)} gives one supported on some $Y_c$ with
+valuation ring in $\cS(Y_c)$.
+\end{alphthm}
+
+The condition on ruled fields depends only on $k$ and $d$. In
+Proposition~\ref{prop:threshold} we describe a threshold $d_0$,
+depending on $k$, such that \textup{(C2)} for $d\geq1$ is equivalent
+to $d<d_0$. The finite lists in Construction~\ref{con:lists} account
+for the remaining dependence on $X$. Their finiteness makes no
+assertion about effective computation.
+
+\begin{cor}[Ruled components and affine space]\label{cor:affine}
+Assume that $\Gamma\ne\{0\}$ and $d\geq1$. If $K(Y_c)=M(z)$ with
+$K\subseteq M$ and $z$ transcendental over $M$, then
+$\cS(Y_c)=\varnothing$. In particular, \textup{(C3)} is vacuous if
+every $Y_c$ is birational to a product of a variety with $\bbA^1$.
+
+For $X=\bbA^d_K$ the map $\Xi_K$ is surjective if and only if
+$\Rd{d}(k)$ holds. In the bounded Macintyre case the map $\Theta_K$
+is surjective if and only if $\Rd{d}(k)$ holds, $K$ is maximally
+complete and $k$ has definable $d$-types.
+\end{cor}
+
+\subsection{The trivial valuation}
+
+For the trivial valuation the power hyperfield is $G(k)$ itself.
+A point is specified by its integral support and a label map on the
+function field of that support. This gives a different prescription
+on the rational closure.
+
+\begin{alphthm}[Trivial valuations]\label{thm:trivial}
+Assume that $\Gamma=\{0\}$, so that $K=k$. There is a bijection
+between $X(H(K))$ and the pairs $(V,\chi)$ where $V$ is an integral
+closed subvariety of $X$ and $\chi$ is a label map on $k(V)$.
+The pair lies in the image of $\Xi_K$ if and only if
+$(k(V),\chi)$ is realizable.
+
+The map $\Xi_K$ is surjective if and only if both of the following
+conditions hold.
+\begin{enumerate}
+\item $\Ak(k(V))$ fails for every integral closed $V\subseteq X$
+with $V\not\subseteq Z$. Equivalently, \textup{(C1)} holds with
+$W_j=U_j$.
+\item $\Rk(k(V))$ holds for every integral closed $V\subseteq Z$.
+\end{enumerate}
+Assume in addition that $K$ is a bounded Macintyre field. Then
+$\Xi_K$ is injective on the complete types on $X$ over $K$, and
+$\Img\Theta_K$ consists precisely of the images of the definable
+ones. Consequently, $\Theta_K$ is surjective if and only if $\Xi_K$
+is surjective and every complete type over $k$ concentrating on $X$
+is definable over $k$.
+
+Equivalently, in addition to surjectivity of $\Xi_K$, one may require
+that for every $\phi\in X(H(K))$, every $n\geq2$ and every finite
+tuple $h=(h_1,\ldots,h_m)$ of monomials, the set
+\begin{equation}\label{eq:coefficients}
+ D(\phi,n,h)=
+ \left\{a\in k^m\ \middle|\
+ \phi\left(\sum_i a_i h_i\right)_n\in\{0,[1]_n\}\right\}
+\end{equation}
+be definable over $k$.
+\end{alphthm}
+
+If $X(K)$ is empty, the first condition of either theorem decides
+whether $X(H(K))$ is empty. If $X(K)$ is finite and nonempty, it
+decides whether all hyperfield points are evaluations at those
+rational points. There is no further definability condition in either
+case.
+
+\subsection*{Outline of the proofs}
+
+We first recover a valued function field and a residue label map from
+each hyperfield point. Normalizing a function by a ground-field
+element of the same value avoids a choice of cross-section.
+Proposition~\ref{prop:ordinary-lift} reduces lifting to the embedding
+problem \eqref{eq:realization}.
+
+Off $Z$, relative embedding for tame fields and compactness replace
+existence of a valued-field point by an existential residue-field
+condition. A label map at a point of a smooth stratum extends to its
+function field by taking leading coefficients in regular parameters.
+This gives the first finite list.
+
+On $Z$, adjoining independent variables accounts for all residue
+fields of transcendence degree less than $d$. For the converse,
+Proposition~\ref{prop:transport} realizes a ruled field of
+transcendence degree $d$ using just $d$ local coordinates. The last
+coordinate records both a primitive algebraic element and a rational
+variable. For the remaining fields, an ultraproduct of henselizations
+reduces an infinite family of valuations to a simple transcendental
+extension. The ruled residue theorem
+\cite{Ohm83}, in the form recalled in
+\cite[Theorem~3.4 and its proof]{BGM23}, then rules out such a family.
+
+Finally, a separated basis permits the definitions of residue types
+to be used in the power predicates over $K$. Conversely, definitions
+over $K$ yield best approximations in finite-dimensional subspaces.
+The smooth chart detects both the failure of maximal completeness
+and the failure of definability in the required residue dimension.
+
+\subsection*{Structure of the paper}
+
+Section~\ref{sec:preliminaries} fixes the conventions and constructs
+valued extensions with prescribed residue field.
+Section~\ref{sec:points} proves the pointwise lifting criterion.
+Section~\ref{sec:outside} gives the finite test off $Z$.
+Section~\ref{sec:ruled} treats rational extensions and transport at a
+smooth point.
+Section~\ref{sec:finiteness} proves finiteness for nonruled residue
+fields.
+Section~\ref{sec:ordinary} proves the assertions about ordinary types
+in Theorems~\ref{thm:nontrivial} and~\ref{thm:trivial}.
+Section~\ref{sec:definability} gives the pointwise criterion for
+definable types.
+Section~\ref{sec:dimension} completes the classification.
+
+\subsection*{Acknowledgements}
+
+\begin{rem}\label{rem:assistance}
+The main result of this paper was obtained with the assistance of the
+Danus system, an automated proof-search and verification system.
+Because automated systems have limitations, it is possible that we
+have missed related references in the literature, and we welcome
+comments from experts.
+\end{rem}
+
+\section{Preliminaries}\label{sec:preliminaries}
+
+In this section we fix the valuation-theoretic conventions and give
+the extension construction used in both comparison problems.
+
+\subsection{Valuations and elementary extensions}
+
+\begin{notation}\label{notation:valuations}
+For a valued field $(E,w)$ write $wE=w(E^\times)$, $Ew=k_E$,
+$\cO_E$ and $\fm_E$ for its value group, residue field, valuation ring
+and maximal ideal. We put $w(0)=\infty$. An extension of valued fields
+restricts to the given valuation ring on the smaller field.
+We identify its value group and residue field with substructures of
+those of the larger field. In particular, an extension with value
+group $\Gamma$ has a unique normalization extending $v$ with values
+in $\Gamma$. We use $\res_E$ on $\cO_E$, extending it by zero outside
+$\cO_E$ when we use it as a function symbol.
+\end{notation}
+
+We use the fundamental inequality
+\cite[Theorem~3.3.4]{EP05}. For a finite extension $E'/E$ and a
+chosen extension of the valuation, it gives
+$(wE':wE)[E'w:Ew]\leq[E':E]$. There are at most $[E':E]$ extensions
+of the valuation. In particular an algebraic extension induces an
+algebraic residue extension.
+
+The henselization $E^h/E$ is immediate and algebraic, and admits a
+unique valued embedding over $E$ into every henselian extension of
+$E$ \cite[Theorems~5.2.2 and 5.2.5]{EP05},
+\cite[Section~2.1]{Kuh14}. We speak of the henselization \emph{inside}
+a given henselian field. If $E\subseteq R\subseteq H$ with $R,H$
+henselian, uniqueness puts the henselization of $E$ inside $H$ in
+$R$. Algebraic extensions of henselian fields are henselian.
+
+We use the simple-root characterization of henselianity
+\cite[Theorem~4.1.3(4)]{EP05}. A simple root of the reduction of a
+monic integral polynomial lifts to a unique root with that residue.
+For uniqueness, factor the polynomial as $(Y-y)g_1$ at one lift $y$.
+The value of $g_1$ at any other lift is a unit since the residual root
+is simple.
+
+For henselian $E$ of residue characteristic zero and $E'/E$ finite,
+the lemma of Ostrowski \cite[(10)]{Kuh14} gives
+\begin{equation}\label{eq:ostrowski}
+ [E':E]=(wE':wE)[E'w:Ew].
+\end{equation}
+Hence there is no proper immediate algebraic extension of $E$. It
+follows that a henselian immediate algebraic extension $D/E_0$ of
+residue characteristic zero is the henselization of $E_0$ inside $D$.
+The henselization inside $D$ is intermediate and $D$ is immediate
+algebraic over it. The same identification holds inside any larger
+henselian field.
+
+Henselian fields of residue characteristic zero are tame and
+defectless \cite[Theorem~1.2 and Lemma~3.1]{Kuh14}. We use the
+elementary embedding principle for tame fields
+\cite[Theorem~1.4]{Kuh14}. A valued inclusion between such fields is
+elementary if the inclusions on value groups and residue fields are
+elementary. We also use the relative embedding property
+\cite[Section~6 and Theorem~7.1]{Kuh14}, with its hypotheses specified
+in the proof of Proposition~\ref{prop:existential}.
+
+\begin{notation}\label{notation:languages}
+The language $\LM$ is the ring language with predicates $P_n$ for
+$n$th powers, including zero, for $n\geq2$. The language $\LG$
+has in addition an ordered abelian group sort with $\infty$ and a
+valuation map. Write $T=\Th_{\LG}(K)$. The value group, the residue
+field and their natural maps are interpretable in the valued-field
+language. The power predicates are ring-definable. We thus use
+elementary extensions in these presentations interchangeably.
+
+A type $q(x)$ over a model $M$ is definable over $M$ if for each
+formula $\psi(x,y)$ there is a formula $d_q\psi(y)$ over $M$ defining
+the set of $c$ from $M$ with $\psi(x,c)\in q$. The same definition
+for a global type uses parameters $c$ from the monster model.
+We use the conventions on weak orthogonality and orthogonality of
+\cite[Definitions~5.3 and 5.4]{CKVY26}.
+\end{notation}
+
+\subsection{Independent values and residues}
+
+The following calculation will also be used for valuations whose
+value group is larger than $\Gamma$.
+
+\begin{lem}[Independent values and residues]\label{lem:independence}
+Let $(E,w)/(K,v)$ be a valued extension. Let $t_1,\ldots,t_s$ be
+units whose residues are algebraically independent over $k$, and let
+$x_1,\ldots,x_r\in E^\times$ have values $\bbZ$-linearly independent
+modulo $\Gamma$. Then $t,x$ are algebraically independent over $K$,
+and for a nonzero polynomial in these elements,
+\begin{equation}\label{eq:independent-values}
+ w\left(\sum_{\alpha,\beta}c_{\alpha\beta}t^\alpha x^\beta\right)
+ =\min_{\alpha,\beta}
+ \bigl(v(c_{\alpha\beta})+\beta\cdot w(x)\bigr).
+\end{equation}
+The value group of $K(t,x)$ is
+$\Gamma+\sum_j\bbZ w(x_j)$ and its residue field is $k(\bar t)$.
+Consequently
+\begin{equation}\label{eq:abhyankar}
+ \trdeg_k Ew+\rr(wE/\Gamma)\leq\trdeg_K E,
+\end{equation}
+where $\rr(A)=\dim_{\bbQ}(\bbQ\otimes_{\bbZ} A)$.
+\end{lem}
+
+\begin{proof}
+Write the polynomial as $\sum_\beta P_\beta(t)x^\beta$.
+Dividing a nonzero $P_\beta$ by a coefficient of least value gives a
+nonzero reduction at $\bar t$. Hence $w(P_\beta(t))$ is that least
+value and belongs to $\Gamma$. The nonzero summands for different
+$\beta$ have distinct values by independence modulo $\Gamma$. This
+proves \eqref{eq:independent-values} and algebraic independence.
+
+For a quotient of value zero the minimizing $x$-exponents of the
+numerator and denominator must coincide. Dividing each by its
+minimizing summand leaves a principal unit. Cancelling the common
+$x$-monomial and dividing the two remaining coefficients in $K[t]$
+by a common scalar of their value gives a residue in $k(\bar t)$.
+Conversely the residues $\bar t$ occur, and the asserted value group
+follows from \eqref{eq:independent-values}. Taking independent tuples
+of both kinds gives \eqref{eq:abhyankar}, also recorded in
+\cite[(6)]{Kuh14}.
+\end{proof}
+
+For a finitely generated extension $E/K$, equality in
+\eqref{eq:abhyankar} implies that $Ew/k$ is finitely generated and
+$wE/\Gamma$ is a finitely generated group
+\cite[Corollary~2.3]{Kuh14}.
+
+\begin{construction}[Gauss extension]\label{con:gauss}
+For a valued field $(M,u)$ and any set of indeterminates $(T_i)_{i\in I}$,
+put $u_G(\sum c_\nu T^\nu)=\min_\nu u(c_\nu)$ on nonzero polynomials.
+Dividing two polynomials by respective coefficients of least value
+gives nonzero reductions in the polynomial ring over $Mu$. Their
+product has nonzero reduction, which proves multiplicativity.
+The triangle inequality holds coefficientwise, so $u_G$ extends to
+$M(T_i\mid i\in I)$. Its value group is $uM$. Reduction of normalized
+quotients of value zero gives the field $Mu(\bar T_i\mid i\in I)$.
+The residues are algebraically independent since a nonzero polynomial
+in them lifts to a polynomial of Gauss value zero.
+\end{construction}
+
+We will use the associated monic factorization property. If a monic
+integral polynomial is a product of two monic polynomials over $M$,
+then both factors have Gauss value at most zero and their values add
+to zero. Hence both have integral coefficients.
+
+\subsection{Prescribing the residue field}
+
+\begin{lem}[Extensions with unchanged value group]\label{lem:extension}
+Let $(E_0,w_0)$ be henselian of residue characteristic zero and let
+$\ell/E_0w_0$ be a field extension. There is a henselian extension
+$E/E_0$ with $wE=w_0E_0$ and an $E_0w_0$-isomorphism $Ew\to\ell$.
+
+More generally, given a valued extension $F/K$ of value group
+$\Gamma$ and a $k$-embedding $\epsilon\colon Fw\to\ell$, there is a
+henselian extension $E/F$ of value group $\Gamma$ and an
+identification $Ew=\ell$ inducing $\epsilon$. If $k\preceq\ell$,
+then $K\preceq E$.
+\end{lem}
+
+\begin{proof}
+Choose a transcendence basis $(\tau_i)$ of $\ell/E_0w_0$ and use
+Construction~\ref{con:gauss} on $E_0(T_i\mid i\in I)$. Identify
+$\bar T_i$ with $\tau_i$ and take the henselization $M$ of this
+field. Its value group is $\Delta=w_0E_0$, and $\ell/Mw$ is algebraic
+under the chosen identification.
+
+In a fixed algebraic closure of $M$ with the extended valuation,
+consider intermediate fields $N$ with $wN=\Delta$, equipped with
+embeddings $\lambda\colon Nw\to\ell$ extending the identification on
+$Mw$. Unions of chains give upper bounds. Choose a maximal pair by
+Zorn's lemma. The field $N$ is henselian.
+
+Suppose that $\theta\in\ell\setminus\lambda(Nw)$. Pull its monic
+minimal polynomial back to $Nw[Y]$ and lift it to a monic
+$g\in\cO_N[Y]$. The monic factorization property shows that $g$ is
+irreducible. If $b$ is a root and $m=\deg g$, then $b$ is integral
+and its residue has degree $m$ over $Nw$. Thus
+\[
+ m=[N(b):N]=(wN(b):\Delta)[N(b)w:Nw]
+ \ \geq\ (wN(b):\Delta)m
+\]
+by \eqref{eq:ostrowski}. We obtain $wN(b)=\Delta$ and
+$N(b)w=Nw(\bar b)$. Sending $\bar b$ to $\theta$ extends $\lambda$,
+contrary to maximality. Hence $\lambda$ is onto.
+
+For the second assertion first henselize $F$ and identify its residue
+field with $\epsilon(Fw)$. Apply the construction just given.
+The inclusions $\Gamma=wE$ and $k\preceq Ew$ give $K\preceq E$ by
+\cite[Theorems~1.2 and 1.4]{Kuh14}.
+\end{proof}
+
+\begin{lem}[An elementary subfield with prescribed values]
+\label{lem:subfield}
+Let $F/K$ be henselian with $\Gamma\preceq wF$ as ordered groups.
+There is a henselian subfield $K\subseteq E\subseteq F$ with
+$wE=\Gamma$, $Ew=Fw$ and $E\preceq F$.
+\end{lem}
+
+\begin{proof}
+Choose a maximal henselian subfield $E$ of $F$ containing $K$ and
+having value group $\Gamma$. Such a field exists by Zorn's lemma.
+The union of a chain has value group $\Gamma$, and any monic
+polynomial and lift of a simple residual root in the union occur
+together in some member of the chain.
+
+Suppose that $a\in Fw\setminus Ew$. If $a$ is transcendental over
+$Ew$, choose a lift $t$ in $F$. Normalizing the coefficients of a
+polynomial in $t$ as in Lemma~\ref{lem:independence} shows that
+$wE(t)=\Gamma$. Its henselization inside $F$ contradicts maximality.
+
+If $a$ is algebraic over $Ew$, its minimal polynomial is separable.
+Lift it to a monic integral polynomial $g$ over $E$ and lift the
+simple root $a$ in $F$ to a root $t$ of $g$. Irreducibility by
+reduction and \eqref{eq:ostrowski} give
+$[E(t):E]=[Ew(a):Ew]$ and $wE(t)=\Gamma$. The algebraic extension
+$E(t)$ is henselian, again a contradiction.
+
+Thus $Ew=Fw$. The elementary embedding principle of
+\cite[Theorem~1.4]{Kuh14} applies to $E\subseteq F$.
+\end{proof}
+
+\section{Hyperfield points and residue embeddings}\label{sec:points}
+
+We prove that a hyperfield point is specified by a valuation on the
+function field of its support and a label map on the residue field.
+We then identify the image of $\Xi_K$.
+
+\subsection{Power classes and normalization}
+
+\begin{defn}\label{defn:power-hyperfield}
+Put $\RV_K^\times=K^\times/(1+\fm_K)$ and write $\rv$ for the
+quotient map. For $n\geq2$ let $\rv_n$ be its composite with reduction
+modulo $n$th powers. Let $\vbar_n$ be the map from the resulting
+quotient to $\Gamma/n\Gamma$ induced by $v$. Following
+\cite[Section~3.1]{CKVY26}, put
+\[
+ H_n(K)=\{0\}\sqcup
+ \left\{(\gamma,\xi)\in
+ \Gamma\times\RV_K^\times/(\RV_K^\times)^n
+ \ \middle|\ \vbar_n(\xi)=\gamma+n\Gamma\right\}.
+\]
+Multiplication is coordinatewise, with addition in the first
+coordinate and $0$ absorbing. Put $\rho_n(0)=0$ and
+$\rho_n(a)=(v(a),\rv_n(a))$ for $a\ne0$. Let $\vbar$ denote projection
+to the value coordinate, with $\vbar(0)=\infty$. Define
+\[
+ x\hadd_n y=
+ \{\rho_n(a+b)\mid \rho_n(a)=x,\ \rho_n(b)=y\}.
+\]
+For $m\mid n$ the transition map $\tau_{mn}\colon H_n(K)\to H_m(K)$
+preserves the value and reduces the second coordinate, sending zero
+to zero. Let $H(K)$ be the set of compatible threads with coordinatewise
+multiplication, $\rho=(\rho_n)_n$, and $z\in x\hadd y$ if and only if
+$z_n\in x_n\hadd_n y_n$ for every $n$.
+\end{defn}
+
+A morphism from a ring to $H(K)$ preserves $0$, $1$ and products and
+takes sums into hypersums. We consider morphisms over $\rho$, meaning
+that their restriction to $K$ is $\rho$. The set of these morphisms
+on $K[X]$ is $X(H(K))$. For $U=V(f_1,\ldots,f_s)\cap D(g)$ we use
+$U(H(K))$ for morphisms on the ambient polynomial ring killing the
+$f_j$ and taking $g$ to a nonzero element.
+
+\begin{lem}[The value-zero part]\label{lem:unit-part}
+The map $\rho_n$ is onto. The rule
+$j_n([a]_n)=\rho_n(\widetilde a)$ for a unit lift of $a\in k^\times$,
+together with $j_n(0)=0$, defines a multiplicative injection
+$j_n\colon G_n(k)\to H_n(K)$. Its image consists of zero and the
+elements of value zero. It commutes with the transition maps.
+\end{lem}
+
+\begin{proof}
+For $(\gamma,\xi)\ne0$ take $c\in K^\times$ of value $\gamma$.
+The class $\xi\rv_n(c)^{-1}$ has a representative $\rv(a)$ with
+$v(a)=n\beta$. Dividing $a$ by the $n$th power of an element of
+value $\beta$ gives a unit $u$ with
+$\rho_n(cu)=(\gamma,\xi)$. This is the surjectivity calculation of
+\cite[Lemma~3.4]{CKVY26}.
+
+Two units whose residues differ by an $n$th power differ by an
+$n$th power of a unit times a principal unit. They have the same
+image under $\rho_n$. Conversely, equality of their images makes the
+quotient of their leading terms an $n$th power in $\RV_K^\times$.
+Any representative of its root has value zero, so the quotient of
+the residues is an $n$th power in $k$. This proves well-definedness
+and injectivity. Products of lifts give multiplicativity, and
+surjectivity of $\rho_n$ gives the asserted image. Reduction of a
+unit lift gives the compatibility with transitions.
+\end{proof}
+
+We record explicitly the addition rules used below. Multiplication
+by $c\in H_n(K)^\times$ carries $x\hadd_n y$ onto
+$cx\hadd_n cy$, by multiplying or dividing representatives by a
+representative of $c$. If $\vbar(x)<\vbar(y)$, the sum is $\{x\}$,
+since $a+b=a(1+b/a)$ for representatives with $v(b/a)>0$.
+For $x\ne0$ we have
+\begin{equation}\label{eq:cancellation}
+ \{0\}\cup\{z\mid\vbar(z)>\vbar(x)\}
+ \ \subseteq\ x\hadd_n \rho_n(-1)x.
+\end{equation}
+In fact, choose representatives $a,b$ of $x,z$. Then $-a+b$
+represents $\rho_n(-1)x$ and $a+(-a+b)=b$, including the choice
+$b=0$. Finally, for nonzero $g,h,g'$ in $G_n(k)$,
+\begin{equation}\label{eq:unit-addition}
+ j_n(g')\in j_n(g)\hadd_n j_n(h)
+ \quad\Longleftrightarrow\quad g'\in g\gadd_n h.
+\end{equation}
+For the reverse implication lift two residue representatives whose
+sum is nonzero. For the forward implication reduce two unit
+representatives whose sum is a unit, and use injectivity of $j_n$.
+
+\begin{prop}[Normalization by ground-field elements]\label{prop:normalization}
+Let $(E,w)/(K,v)$ have $wE=\Gamma$. Label maps on $Ew$ are in
+bijection with morphisms $\psi\colon E\to H(K)$ over $\rho$ satisfying
+$\vbar(\psi(e)_n)=w(e)$ for all $e,n$. The morphism corresponding to
+$\chi$ sends zero to zero and satisfies
+\begin{equation}\label{eq:normalization}
+ \psi^\chi(e)_n=
+ \rho_n(c)\,j_n\bigl(\chi(\res_E(e/c))_n\bigr),
+ \qquad e\ne0,\quad c\in K^\times,\quad v(c)=w(e).
+\end{equation}
+This assertion about morphisms holds for arbitrary valued ground
+fields.
+\end{prop}
+
+\begin{proof}
+Replacing $c$ by $cu$ for a unit $u$ of $K$ multiplies the first
+factor in \eqref{eq:normalization} by $j_n([\bar u]_n)$ and the
+second by its inverse. The product is independent of the choice.
+Lemma~\ref{lem:unit-part} gives a compatible thread of value $w(e)$.
+Taking $c=e$ for $e\in K^\times$ proves the assertion over $\rho$.
+Using $cc'$ to normalize $ee'$ proves multiplicativity. A nonzero
+residue has nonzero image at every level since its inverse maps to
+a multiplicative inverse.
+
+For addition, unequal values give the label of the summand of smaller
+value, both in $E$ after normalization and in $H_n(K)$. At equal
+finite values use the same $c$ for $e,e'$ and write
+$r=\res_E(e/c)$ and $r'=\res_E(e'/c)$. If $r+r'\ne0$, the label of
+the normalized sum belongs to the required hypersum by
+\eqref{eq:unit-addition} and the addition condition on $\chi$.
+Multiplication by $\rho_n(c)$ restores the original values.
+If $r+r'=0$, then
+$\psi^\chi(e')_n=\rho_n(-1)\psi^\chi(e)_n$ and the sum has larger
+value or is zero. Now \eqref{eq:cancellation} applies. A zero summand
+gives the singleton hypersum with zero. This proves the addition
+condition at every level.
+
+Conversely, let $r\in(Ew)^\times$ and lift it to a unit $e$.
+Define $\chi(r)_n$ by $j_n(\chi(r)_n)=\psi(e)_n$ and set
+$\chi(0)=0$. Two lifts differ by an element of positive value or
+zero, so the unequal-value addition rule gives the same answer.
+Compatibility, multiplicativity and the restriction to $k$ follow
+from Lemma~\ref{lem:unit-part}. When $r,r',r+r'$ are nonzero, sums
+of lifts are units and \eqref{eq:unit-addition} gives the addition
+condition. For opposite residues use
+$\chi(-r)_n=[-1]_n\chi(r)_n$ and the representatives $a,-a$.
+Zero summands give the remaining case.
+
+Writing $e=c(e/c)$ recovers \eqref{eq:normalization}. Taking $c=1$
+on units proves uniqueness.
+\end{proof}
+
+\subsection{The valued function field of a point}
+
+\begin{prop}[Description of points]\label{prop:point-data}
+A point $\phi\in X(H(K))$ determines an integral closed subvariety
+$V\subseteq X$, an extension $w_\phi$ of $v$ to $F_\phi=K(V)$ with
+value group $\Gamma$, and a label map $\chi_\phi$ on
+$k_\phi=F_\phi w_\phi$. Conversely every such triple gives a unique
+point. More precisely,
+\[
+ \fp_\phi=\ker\phi,\qquad
+ F_\phi=\Frac(K[X]/\fp_\phi),\qquad
+ \phihat(f/g)=\phi(f)\phi(g)^{-1},
+\]
+where $V=V(\fp_\phi)$, $w_\phi=\vbar\circ\phihat$ and
+$\phihat=\psi^{\chi_\phi}$.
+\end{prop}
+
+\begin{proof}
+The zero fiber is an ideal because $0\hadd0=\{0\}$ and zero is
+absorbing. Every nonzero thread is invertible, so the ideal is prime.
+Here compatibility implies that a thread with one zero coordinate
+is zero, by passing to common multiples of the indices. If
+$f-f'\in\fp_\phi$, then $\phi(f)\in\phi(f')\hadd0=\{\phi(f')\}$.
+Thus $\phi$ descends to the quotient. Cross multiplication gives a
+well-defined map on fractions, and a common denominator together
+with distributivity of multiplication over hypersums gives the
+addition condition there.
+
+The value of a nonzero thread is independent of the level.
+Every element of a hypersum has value at least the minimum of the
+values of the summands, by the definition using representatives.
+Consequently $w_\phi$ is a valuation extending $v$. Its values belong
+to $\Gamma$ and include $vK$, so $w_\phi F_\phi=\Gamma$.
+Proposition~\ref{prop:normalization} gives $\chi_\phi$.
+
+Conversely, compose $K[X]\to K[V]\to K(V)$ with the map
+\eqref{eq:normalization}. Its kernel is the ideal of $V$ since a
+nonzero field element has nonzero image. The recovered valuation
+and label map are the given ones by uniqueness in
+Proposition~\ref{prop:normalization}.
+\end{proof}
+
+We identify $I_Z$ with its image in $K[X]$ when discussing kernels.
+A point is \emph{off $Z$} if $I_Z\not\subseteq\fp_\phi$.
+
+\subsection{The ordinary comparison}
+
+Let $K^*\succeq K$ have residue field $k^*$ and value group
+$\Gamma^*$. Henselianity and residue characteristic zero give the
+isomorphism
+\[
+ K^\times/(K^\times)^n
+ \longrightarrow \RV_K^\times/(\RV_K^\times)^n
+\]
+and its counterpart over $K^*$ by
+\cite[Lemma~2.1(1)]{CKVY26}. Representatives of the finitely many
+power classes of $K$ still represent exactly the distinct classes
+of $K^*$, by elementarity. Moreover $\Gamma\preceq\Gamma^*$, so
+$\Gamma\cap n\Gamma^*=n\Gamma$. It follows that the inclusion-induced
+map $e_n\colon H_n(K)\to H_n(K^*)$ is injective with image zero and
+all elements of finite value in $\Gamma$. For the image assertion,
+lift the power class of such an element to $K$ and use injectivity
+of $\Gamma/n\Gamma\to\Gamma^*/n\Gamma^*$ to check the fiber-product
+condition.
+
+By Lemma~\ref{lem:unit-part} each $G_n(k)$ is finite. Since
+$k\preceq k^*$, the inclusion $G_n(k)\to G_n(k^*)$ is a bijection
+by the same finite-representative argument. It commutes with $j_n$
+and $e_n$. It preserves and reflects hyperaddition since the
+existence of representatives of three given classes realizing an
+addition is an existential ring formula over $k$.
+
+\begin{defn}\label{defn:xi}
+For $q=\tp(b/K)\in\sX$ and $f\in K[X]$, define $\Xi_K(q)(f)$ by
+\begin{equation}\label{eq:xi}
+ e_n\bigl(\Xi_K(q)(f)_n\bigr)=\rho_n^{K^*}(f(b))
+ \qquad(n\geq2).
+\end{equation}
+\end{defn}
+
+The preceding image calculation gives existence and uniqueness at
+each level. Compatibility with the transitions gives a thread.
+For $a\in K^\times$, the condition that $y$ have label
+$e_n(\rho_n(a))$ says that $v(y)=v(a)$ and $y/a$ is an $n$th power.
+Together with $y=0$, these are formulas over $K$, so
+\eqref{eq:xi} depends only on $q$.
+
+Products and constants are respected. For addition, choose
+representatives in $K$ of the three labels of $f(b),g(b)$ and
+$(f+g)(b)$ at a given level. The assertion that the first two labels
+have representatives whose sum has the third label holds in $K^*$.
+It holds in $K$ by elementarity. This proves that
+$\Xi_K(q)\in X(H(K))$.
+
+\begin{prop}[Lifting an individual point]\label{prop:ordinary-lift}
+Under Setup~\ref{setup:ground},
+\[
+ \phi\in\Img\Xi_K
+ \quad\Longleftrightarrow\quad
+ (k_\phi,\chi_\phi)\ \text{is realizable}.
+\]
+For any $b$ witnessing the left side, evaluation identifies
+$(F_\phi,w_\phi)$ with $K(b)$ as a valued extension of $K$, and the
+inclusion of its residue field into $k^*$ realizes the pair.
+\end{prop}
+
+\begin{proof}
+Suppose that $\phi=\Xi_K(\tp(b/K))$. Equation~\eqref{eq:xi} gives
+$f(b)=0$ exactly on $\fp_\phi$ and gives
+$v(f(b))=\vbar(\phi(f)_n)$ elsewhere. Evaluation therefore identifies
+the valued function fields. Let $\epsilon\colon k_\phi\to k^*$ be
+the induced inclusion. For $r\ne0$ in $k_\phi$, choose a unit
+$x=f(b)/g(b)$ with residue $r$. Taking the quotient of the two
+identities in \eqref{eq:xi} gives
+\[
+ j_n^{K^*}([\epsilon(r)]_n)
+ =\rho_n^{K^*}(x)
+ =e_n\bigl(j_n(\chi_\phi(r)_n)\bigr).
+\]
+Injectivity of $j_n^{K^*}$ proves \eqref{eq:realization}.
+
+Conversely let $\epsilon\colon k_\phi\to k'$ realize the pair.
+Lemma~\ref{lem:extension} applied to $F_\phi$ gives a henselian
+extension $E$ with $wE=\Gamma$, $Ew=k'$ and $K\preceq E$, inducing
+$\epsilon$. The coordinate functions give a point $b\in X(E)$ with
+$K(b)=F_\phi$ inside $E$. For $f\notin\fp_\phi$, choose $c\in K^\times$
+of value $w_\phi(f)$ and put $r=\res_{F_\phi}(f/c)$.
+The residue of $f(b)/c$ is $\epsilon(r)$. Thus
+\eqref{eq:realization} identifies the two normalized unit classes in
+\eqref{eq:normalization} and \eqref{eq:xi}. For $f\in\fp_\phi$
+both sides of \eqref{eq:xi} are zero. Hence
+$\Xi_K(\tp(b/K))=\phi$.
+\end{proof}
+
+This extends the lifting argument of \cite[Lemma~5.14]{CKVY26}
+to the full setting of Setup~\ref{setup:ground}. The choice of $c$
+in \eqref{eq:normalization} retains its power class even if $\Gamma$
+is not divisible.
+
+\subsection{Local character and the comparison on all varieties}
+
+\begin{lem}[Local character of realization]\label{lem:local}
+A pair $(L,\chi)$ is realizable if and only if
+$(L_0,\chi|_{L_0})$ is realizable for every finitely generated
+subextension $L_0/k$ of $L$.
+\end{lem}
+
+\begin{proof}
+Restriction proves necessity. For sufficiency, add constants $c_x$
+for $x\in L$, using the named elements of $k$ for $x\in k$.
+Take the elementary diagram of $k$, the field diagram
+$c_x+c_y=c_{x+y}$, $c_xc_y=c_{xy}$ and $c_x\ne c_y$ for $x\ne y$,
+and the sentences
+\[
+ \exists u\,(u\ne0\ \wedge\ c_r=c_a u^n)
+ \qquad\text{whenever }\chi(r)_n=[a]_n,\quad r,a\ne0.
+\]
+A finite part involves elements in a finitely generated subextension
+and has a model by hypothesis. Compactness
+\cite[Theorem~2.1.4]{Mar02} gives a model of the whole diagram.
+In that model $x\mapsto c_x$ is the required embedding into an
+elementary extension of $k$.
+\end{proof}
+
+\begin{prop}[The ordinary comparison on all affine varieties]
+\label{prop:all-ordinary}
+The following are equivalent.
+\begin{enumerate}
+\item $\Xi_K$ is surjective for every affine $K$-variety.
+\item $\Rk(L)$ holds for every finitely generated extension $L/k$.
+\item $\Rk(L)$ holds for every extension $L/k$.
+\end{enumerate}
+These conditions hold if $k$ is algebraically closed, real closed or
+$p$-adically closed of $p$-rank one.
+\end{prop}
+
+\begin{proof}
+Lemma~\ref{lem:local} gives the equivalence of the last two conditions.
+Proposition~\ref{prop:ordinary-lift} gives the implication from the
+third to the first.
+
+Let $L/k$ be finitely generated, with transcendence basis
+$s_1,\ldots,s_e$. Choose a primitive element $\beta$ of the finite
+separable extension $L/k(s)$ \cite[Tag~030N]{Stacks}. Multiplying
+it by a common denominator allows its monic minimal polynomial
+$\bar g$ to have coefficients in $k[s]$. In fact, replacing $\beta$
+by $D\beta$ multiplies the
+coefficient of degree $i$ in a monic polynomial of degree $m$ by
+$D^{m-i}$. Lift $\bar g$ coefficientwise to
+$g\in\cO_K[T_1,\ldots,T_e][Y]$, monic in $Y$.
+
+Give $K(T)$ the Gauss valuation, identifying $\bar T$ with $s$.
+The reduction of $g$ is irreducible, both over this valued field and
+over its henselization. The monic factorization property and
+\eqref{eq:ostrowski} show that adjoining a root to the henselization
+gives value group $\Gamma$ and residue field $L$. Its subfield
+$F=K(T)[Y]/(g)$ has the same invariants, since the residues of $T$
+and the root already generate $L$. The ring
+$K[T,Y]/(g)$ is a domain with fraction field $F$, by monicity and
+irreducibility over $K(T)$.
+
+Let $X$ have this coordinate ring. Every label map $\chi$ on $L$
+gives a point on $X$ by Proposition~\ref{prop:normalization}, with
+zero kernel and residue data $(L,\chi)$. Surjectivity for $X$ and
+Proposition~\ref{prop:ordinary-lift} imply realization. This proves
+the first implication.
+
+For the last assertion, consider a label map on any $L/k$.
+If $k$ is algebraically closed, every nonzero power class is the
+identity. An algebraic closure of $L$ is an elementary extension of
+$k$ by model completeness of algebraically closed fields, and
+realizes the map.
+
+If $k$ is real closed, the odd power quotients are trivial and the
+even ones reduce bijectively to the square quotient. The set
+$\{0\}\cup\{r\mid\chi(r)_2=[1]_2\}$ is closed under multiplication.
+The sum of two positive representatives in $k$ is positive, so it
+is closed under addition and two nonzero members cannot sum to zero.
+Since $\chi(-r)_2=[-1]_2\chi(r)_2$, it defines an ordering of $L$
+extending the given ordering of $k$. Its real closure is an elementary
+extension of $k$ by model completeness of real closed fields.
+The signs give exactly the prescribed even power classes there.
+These are the residue-field constructions underlying
+\cite[Proposition~5.15]{CKVY26}.
+
+For a $p$-adically closed field of $p$-rank one, the embedding with
+the prescribed classes is the conclusion following
+\cite[Theorem~A.3]{CKVY26}, with $G(k)$ as in
+\cite[Definition~A.1]{CKVY26}. This proves the third condition in
+all three cases.
+\end{proof}
+
+\section{The finite test off the rational closure}\label{sec:outside}
+
+We first reduce existential conditions to the residue field. We
+then show that existence of a label map at a point of a smooth
+stratum implies existence on its function field.
+
+\subsection{Existential residue conditions}
+
+\begin{notation}\label{notation:two-sorted}
+Let $\cL_2(K)$ have two ring sorts $\VF,\RF$, a predicate $\cO$ on
+$\VF$, a function $\res\colon\VF\to\RF$, and constants for $K$ in
+$\VF$. We use the total residue map of
+Notation~\ref{notation:valuations}. Let $\cH_\Gamma(K)$ be the class
+of henselian valued extensions $F/K$ with
+$\Gamma\preceq wF$ in the ordered group language.
+
+A constructible $k$-set is a finite union of pieces
+$V(p_1,\ldots,p_s)\cap D(h)$ in an affine space over $k$.
+Its points over any extension of $k$ are defined by the indicated
+equations and inequations.
+\end{notation}
+
+\begin{prop}[Existential residue reduction]\label{prop:existential}
+Let $\sigma(y)$ be an existential $\cL_2(K)$-formula with free
+variables of residue sort. There is an existential
+$\LR(k)$-formula $\theta(y)$ such that for every
+$F\in\cH_\Gamma(K)$ and $r\in(Fw)^{|y|}$,
+\[
+ F\models\sigma(r)\quad\Longleftrightarrow\quad
+ Fw\models\theta(r).
+\]
+Equivalently, the right side says that $(r,z)\in W(Fw)$ for some
+tuple $z$, with $W$ a constructible $k$-set.
+
+In particular, for $U=V(f_1,\ldots,f_s)\cap D(g)$ over $K$ there is
+a constructible $k$-set $W_U$ with
+$U(E)\ne\varnothing$ if and only if $W_U(Ew)\ne\varnothing$ for all
+$E\in\cH_\Gamma(K)$, including $E=K$.
+The assertion requires only henselianity of $K$ and residue
+characteristic zero.
+\end{prop}
+
+\begin{proof}
+We first transfer existential formulas along residue embeddings
+between fields with the prescribed values. We will use the elementary
+subfield of Lemma~\ref{lem:subfield} to make this transfer applicable
+in a class described by a first-order theory.
+
+\medskip
+\noindent\textbf{Step 1.} We describe the theory of the class.
+Require that both sorts be fields, that $\cO$ be a valuation ring,
+and that $\res|_{\cO}$ be a surjective ring homomorphism with kernel
+the nonunits of $\cO$. Require $\res$ to vanish outside $\cO$ and
+$\res(n\cdot1)\ne0$ for every positive integer $n$. Add the
+simple-root scheme for monic polynomials over $\cO$ and the valued
+field diagram of $K$, including the inequalities between distinct
+constants and the correct membership or nonmembership in $\cO$.
+By \cite[Theorem~4.1.3(4)]{EP05} these axioms describe the henselian
+extensions with the intended residue sort.
+
+Interpret the value group by nonzero field elements modulo units.
+For example, equality $v(x)+v(y)=v(z)$ says that both $xy/z$ and
+$z/(xy)$ belong to $\cO$. The inequality $v(x)<v(y)$ says that
+$y/x\in\cO$ and $x/y\notin\cO$. Translate quantifiers to nonzero
+field elements and the group zero to $1$. Add the translations of
+the elementary diagram of $\Gamma$, using representatives in
+$K^\times$. The resulting theory $T_K$ has precisely the members of
+$\cH_\Gamma(K)$ as models up to isomorphism over $K$.
+
+For each $a\in k$ fix a lift $\widetilde a\in\cO_K$.
+Write $\theta^{\res}$ for the translation of a residue ring formula
+obtained by using the residue sort and replacing $a$ by
+$\res(\widetilde a)$. Its truth in $F$ is exactly the truth of
+$\theta$ in $Fw$.
+
+\medskip
+\noindent\textbf{Step 2.} We prove the required transfer along
+embeddings. Let $E/K$ be henselian with $wE=\Gamma$, let $F/K$
+be any henselian extension, and let $\tau\colon Ew\to Fw$ be a
+$k$-embedding. Before naming the elements of $K$, apply
+\cite[Theorem~4.3.12]{Mar02} with $\kappa=|E|$ to $F$ in the
+countable two-sorted language to obtain a $|E|^+$-saturated
+elementary extension $F^*$. Restoring the constants for $K$
+preserves elementarity and this degree of saturation, since
+$|K|\leq|E|$. The valued-field reduct has the required saturation.
+The fields $E,F^*$ are tame and the common
+subfield $K$ is defectless. The quotient $wE/vK$ is zero and
+$Ew/k$ is separable. The inclusion of $\Gamma$ into $wF^*$ and the
+composite $Ew\to Fw\to F^*w$ therefore satisfy all the hypotheses
+of \cite[Section~6 and Theorem~7.1]{Kuh14}.
+
+The resulting valued embedding $E\to F^*$ over $K$ induces the
+specified maps on residues and values. It is an embedding in
+$\cL_2(K)$ since it reflects membership in the valuation ring and
+both total residue maps vanish outside it. Existential formulas are
+preserved by this embedding. Elementarity of $F\subseteq F^*$ gives
+\begin{equation}\label{eq:exist-transfer}
+ E\models\sigma(r)\quad\Longrightarrow\quad F\models\sigma(\tau r).
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 3.} We obtain a predicate on residue extensions.
+For $\ell/k$ and $s\in\ell^{|y|}$, let $P(\ell,s)$ mean that
+$E\models\sigma(\epsilon s)$ for some henselian $E/K$ with
+$wE=\Gamma$ and some $k$-isomorphism $\epsilon\colon\ell\to Ew$.
+Such presentations exist by Lemma~\ref{lem:extension}.
+Applying \eqref{eq:exist-transfer} to the isomorphism between two
+presentations shows that the choice is immaterial. Applying it
+to a $k$-embedding $\ell\to\ell'$ shows that $P$ is preserved by
+such embeddings.
+
+For $F\in\cH_\Gamma(K)$, Lemma~\ref{lem:subfield} gives
+$E\preceq F$ with $wE=\Gamma$ and $Ew=Fw$. This is also an elementary
+inclusion of the two-sorted structures. Indeed the residue sort is
+the quotient of the valuation ring by its maximal ideal, and
+parameters in $Ew$ can be represented by lifts in $E$. Hence
+\begin{equation}\label{eq:residue-P}
+ F\models\sigma(r)\quad\Longleftrightarrow\quad P(Fw,r).
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 4.} We use compactness to obtain one
+existential residue formula. Let $\mathcal D$ be the set of
+existential $\LR(k)$-formulas $\eta(y)$ implying $P(\ell,s)$
+whenever $\ell\models\eta(s)$, for every $\ell/k$.
+
+Fix $F\models T_K$ and $r$ with $F\models\sigma(r)$. Introduce
+residue constants $c_a$ for $a\in Fw\setminus k$ and $d_i$ for the
+coordinates of $r$, using $\res(\widetilde a)$ for $c_a$ when
+$a\in k$. Let $D$ consist of the full atomic and negated atomic ring
+diagram of $Fw$ in the $c_a$, together with $d_i=c_{r_i}$.
+A model of $T_K\cup D\cup\{\neg\sigma(d)\}$ would give a
+$k$-embedding of $Fw$ into its residue field sending $r$ to $d$.
+Preservation of $P$ and \eqref{eq:residue-P} exclude such a model.
+
+By compactness \cite[Theorem~2.1.4]{Mar02}, some finite
+$D_0\subseteq D$ already suffices for the contradiction. Replace
+$d$ in its conjunction by $y$ and the remaining new constants by
+existentially quantified variables.
+The resulting ring formula $\eta(y)$ holds of $r$ in $Fw$.
+If it held of $s$ in some $\ell/k$ with $P(\ell,s)$ false,
+a presentation of $\ell$ from Step~3, with the witnesses interpreting
+the constants of $D_0$, would satisfy
+$T_K\cup D_0\cup\{\neg\sigma(d)\}$. Thus $\eta\in\mathcal D$.
+
+We have proved that
+$T_K\cup\{\sigma(d)\}\cup
+\{\neg\eta^{\res}(d)\mid\eta\in\mathcal D\}$ is inconsistent.
+By compactness \cite[Theorem~2.1.4]{Mar02}, a finite disjunction
+of members of $\mathcal D$ suffices, using $0=1$ for an empty
+disjunction. This disjunction is equivalent to an existential
+formula $\theta$, and the defining property of
+$\mathcal D$ gives the reverse implication by
+\eqref{eq:residue-P}.
+
+Write $\theta(y)=\exists z\,\psi(y,z)$ with $\psi$ quantifier-free.
+Disjunctive normal form gives a finite union of sets of polynomial
+equations and inequations over $k$. Multiplying the inequations in
+each disjunct gives a single principal open condition. This proves
+the constructible form. Applying it with no free variables to
+$\exists x\,(\bigwedge_j f_j(x)=0\wedge g(x)\ne0)$ gives $W_U$.
+\end{proof}
+
+\subsection{Specialization through a regular local ring}
+
+The addition on $G_n(k)$ permits the leading coefficient of an
+element of a regular local ring to determine a label even when the
+first terms of a sum cancel.
+
+\begin{lem}[Addition of residue power classes]\label{lem:residue-sums}
+For nonzero $\alpha,\beta\in G_n(k)$,
+\[
+ \alpha\in\alpha\gadd_n\beta,\qquad
+ \alpha\gadd_n([-1]_n\alpha)=G_n(k).
+\]
+\end{lem}
+
+\begin{proof}
+Put $H=(k^\times)^n$. This group has finite index by
+Lemma~\ref{lem:unit-part} and \eqref{eq:finite-index}. We show that
+$H-H=k$. For $c\in k^\times$, color $k$ by $\{0\}$ and the cosets
+of $H$. The matrix $(1,-1,-c)$ satisfies the columns condition.
+The first two columns sum to zero and the last lies in the span
+of the first. Since $k$ is an infinite integral domain,
+\cite[Theorem~A and Definitions~0.1 and~1.1]{BK18} gives a nonzero
+monochromatic solution of $x-y-cz=0$. Its three coordinates are
+nonzero and belong to the same coset. Therefore
+$c=x/z-y/z\in H-H$. Also $0=1-1$.
+
+Write $\alpha=[a]_n$, $\beta=[b]_n$, and choose $u,u'\in H$ with
+$b/a=u'-u$. The equality $au+b=au'$ gives the first inclusion.
+For the second, the classes of all $au-au'$ with $u,u'\in H$
+exhaust $G_n(k)$.
+\end{proof}
+
+\begin{prop}[Specialization of label maps]\label{prop:specialization}
+Let $R$ be a regular local ring containing $k$, with residue field
+$\kappa$ and fraction field $F$. Then
+$\Ak(\kappa)$ implies $\Ak(F)$.
+\end{prop}
+
+\begin{proof}
+Let $\fm$ be the maximal ideal and choose regular parameters
+$t_1,\ldots,t_e$. The associated graded ring is
+$\gr_{\fm}(R)=\kappa[T_1,\ldots,T_e]$, with $T_i$ the initial class
+of $t_i$, by \cite[Theorem~11.22]{AM69}. For $f\ne0$ the order
+$\ord(f)=\max\{j\mid f\in\fm^j\}$ is finite by
+\cite[Corollary~10.19]{AM69}. Let $\ini(f)$ be its nonzero
+homogeneous initial form. The graded ring is a domain, so
+$\ini(fg)=\ini(f)\ini(g)$ and orders add.
+
+Order $\bbZ^e$ first by the sum of the coordinates and then
+lexicographically. This is a translation-invariant total order.
+For a nonzero polynomial let $\mu$ be its least exponent and
+$\lc$ the corresponding coefficient. In a product the least
+exponent is the sum of the two least exponents. Only their pair
+can contribute to that exponent, since increasing either exponent
+would force the other below its minimum. Thus the corresponding
+coefficient is the product of the two coefficients.
+
+Put $\nu(f)=\mu(\ini(f))$ and $c(f)=\lc(\ini(f))$. The first map is
+additive on products, the second multiplicative. On $k^\times$ they
+have values $0$ and $f$, respectively. Both extend to $F^\times$
+by taking differences of exponents and quotients of coefficients.
+Cross multiplication proves independence of the fraction used.
+
+For $f,g,f+g\ne0$, if $\nu(f)<\nu(g)$ then the first exponent and
+coefficient of $f+g$ are those of $f$. If the exponents agree and
+$c(f)+c(g)\ne0$, the first exponent is unchanged and the coefficient
+is $c(f)+c(g)$. If the exponents agree and the coefficients cancel,
+the first exponent increases. To see all three assertions in $R$,
+different orders leave the term of smaller order unchanged modulo
+the next power of $\fm$. At equal order the class of the sum is
+$\ini(f)+\ini(g)$. Either a later monomial is the first surviving
+term or this entire class vanishes and the order increases.
+A common denominator gives the assertions in $F$.
+
+Let $\chi\colon\kappa\to G(k)$ be a label map. Set
+$\chi'(f)=\chi(c(f))$ for $f\ne0$ and $\chi'(0)=0$.
+This is multiplicative and restricts to $\iota_k$. At unequal first
+exponents the first assertion of Lemma~\ref{lem:residue-sums}
+permits the surviving label. At equal exponents without cancellation,
+use the addition condition for $\chi$. With cancellation the two
+labels are opposite, and the second assertion of
+Lemma~\ref{lem:residue-sums} permits every resulting label. This
+also allows a zero sum, witnessed by opposite representatives.
+A zero summand preserves the other label. Thus $\chi'$ is a label
+map at every level.
+\end{proof}
+
+\subsection{The finite list}
+
+\begin{prop}[Strata and locally closed sets]\label{prop:strata}
+Every constructible $k$-set $W$ admits a finite cover by smooth
+integral locally closed subschemes $S_i$, each contained in one of
+its defining locally closed pieces. The cover includes all scheme
+points of $W$.
+
+For $U=V(f_1,\ldots,f_s)\cap D(g)$ over $K$, let $S_i$ be such a
+cover of $W_U$ from Proposition~\ref{prop:existential}. Then
+\begin{enumerate}
+\item $U(H(K))\ne\varnothing$ if and only if $\Ak(k(S_i))$ holds
+for some $i$.
+\item $U(K)\ne\varnothing$ if and only if $S_i(k)\ne\varnothing$
+for some $i$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Give each defining piece of $W$ its reduced structure. Each such
+piece is affine of finite type over $k$, hence has finitely many
+irreducible components by \cite[Tags~00FN and~00FR]{Stacks}.
+On each irreducible component remove the other components.
+The resulting open subscheme is integral. Since $k$ is perfect,
+it contains a
+dense smooth open by \cite[Tags~020I and~056V]{Stacks}. The complement
+of the union of these opens is closed in the piece and meets every
+component in a proper closed subset. Its dimension decreases.
+Induction on dimension gives the required finite cover.
+
+Let $\phi\in U(H(K))$. Apply Proposition~\ref{prop:point-data} on
+the ambient affine space and take the henselization $E$ of
+$F_\phi$. It has value group $\Gamma$ and residue field $k_\phi$.
+The coordinate classes give a point of $U(E)$ by the kernel
+conditions. Hence $W_U(k_\phi)\ne\varnothing$.
+A tuple $\zeta$ in this set defines a scheme point $\xi$ by the
+kernel of evaluation $k[z]\to k_\phi$ at $\zeta$. Its residue
+field $\kappa(\xi)=\Frac(k[z]/\ker\ev_\zeta)$ embeds in $k_\phi$.
+The equations and inequation of a piece containing $\zeta$ put
+$\xi$ in $W_U$, hence in some $S_i$.
+
+The local ring $\cO_{S_i,\xi}$ is regular by
+\cite[Tag~056S]{Stacks}. It has residue field $\kappa(\xi)$ and
+fraction field $k(S_i)$. Restrict $\chi_\phi$ to $\kappa(\xi)$
+and apply Proposition~\ref{prop:specialization} to obtain
+$\Ak(k(S_i))$.
+
+Conversely let $\chi$ be a label map on $k(S_i)$. The coordinates
+of the generic point of $S_i$ give a point of $W_U(k(S_i))$.
+Choose a henselian extension $E/K$ with value group $\Gamma$ and
+residue field identified with $k(S_i)$ by
+Lemma~\ref{lem:extension}. Proposition~\ref{prop:existential}
+gives $b\in U(E)$. The composite $\psi^\chi\circ\ev_b$ belongs to
+$U(H(K))$ by Proposition~\ref{prop:normalization}, since $\psi^\chi$
+vanishes only at zero.
+
+For rational points use Proposition~\ref{prop:existential} with
+$E=K$. A $k$-point of the constructible set belongs to some
+stratum and conversely.
+\end{proof}
+
+\begin{cor}[Points off the rational closure]\label{cor:outside}
+There is a point of $X(H(K))$ off $Z$ if and only if
+$\Ak(k(S_{j,i}))$ holds for some $j,i$ of
+Construction~\ref{con:lists}. None of these strata has a $k$-point,
+and no point off $Z$ belongs to $\Img\Xi_K$.
+
+If $X(K)$ is finite, every hyperfield point is an evaluation
+$\rho\circ\ev_a$ at $a\in X(K)$ if and only if \textup{(C1)} holds.
+\end{cor}
+
+\begin{proof}
+A morphism on the polynomial ring killing $I_X$ descends uniquely
+to $K[X]$, since two representatives of the same class differ by
+an element of its kernel. The ideal property of the kernel shows
+that a point is off $Z$ precisely when it belongs to $U_j(H(K))$
+for some $j$. Proposition~\ref{prop:strata} gives the first
+assertion. Since $U_j(K)=\varnothing$, it also shows that no
+$S_{j,i}$ has a rational point.
+
+For $b\in X(K^*)$ with $K\preceq K^*$, the implication from the
+equations of $X$ to $g_j=0$ transfers from $K$. Thus
+\eqref{eq:xi} forces every image point to vanish on $I_Z$.
+
+If $X(K)=\{a_1,\ldots,a_s\}$, the ideal $I_Z$ is the intersection
+of the corresponding maximal ideals. A proper prime containing this
+intersection contains their product, hence equals one of the
+maximal ideals. The point with this kernel is
+$f\mapsto\rho(f(a_i))$, since $f-f(a_i)$ belongs to the kernel.
+If $s=0$, the ideal is the unit ideal and no proper prime contains
+it. This proves the last assertion in both cases.
+\end{proof}
+
+\section{Ruled residue fields and smooth coordinates}\label{sec:ruled}
+
+We prove that the condition $\Rd{d}(k)$ controls all smaller residue
+transcendence degrees and that each ruled field occurring in this
+condition can be realized on $X$ when the valuation is nontrivial.
+
+\subsection{Adjoining independent variables}
+
+\begin{lem}[Extension of a label map]\label{lem:rational}
+Let $\chi_0$ be a label map on $L_0/k$ and let $U_1,\ldots,U_q$
+be algebraically independent over $L_0$, with $q\geq1$. Then
+$\chi_0$ extends to a label map on $L_0(U_1,\ldots,U_q)$.
+Every such extension of a non-realizable pair is non-realizable.
+\end{lem}
+
+\begin{proof}
+Since $L_0$ is infinite, induction on $q$ shows that each nonzero
+polynomial is nonzero somewhere on $L_0^q$. Applying this to finite
+products shows that the nonvanishing sets generate a proper filter.
+Unions of chains of proper filters are proper, so Zorn's lemma
+extends this filter to a maximal proper filter, an ultrafilter $\cU$.
+
+A rational function $f=p/h$ can be evaluated on a $\cU$-large
+set, independently of the presentation, by cross multiplication.
+For each $n$ the finiteness of $G_n(k)$ gives a unique class
+$\chi(f)_n$ with
+\[
+ \{a\mid f(a)\text{ is defined and }
+            \chi_0(f(a))_n=\chi(f)_n\}\in\cU.
+\]
+These classes commute with reduction since their defining sets
+intersect the corresponding sets at any lower level. Constants
+retain their original labels. For $f,g$ intersect the large sets
+where their evaluations, their sum and their product are defined
+and have their specified labels at level $n$. Multiplicativity and
+the addition condition on this intersection give both conditions
+for $\chi$ at that level. Thus $\chi$ is a label map extending
+$\chi_0$. A realizing embedding for the extension would restrict
+to one for $\chi_0$.
+\end{proof}
+
+\begin{prop}[The dimension threshold]\label{prop:threshold}
+If $\Rd{d}(k)$ holds for $d\geq1$, then every label map on every
+extension $L/k$ of transcendence degree less than $d$ is realizable.
+In particular $\Rd{d'}(k)$ holds for $1\leq d'\leq d$.
+
+If every label map on every finitely generated extension is
+realizable, put $d_0=+\infty$. Otherwise let $e$ be the least
+transcendence degree of a finitely generated extension carrying
+a non-realizable label map. Put $d_0=e$ if $e\geq1$ and some finitely
+generated ruled field of transcendence degree $e$ carries such a
+map. In all other cases put $d_0=e+1$. Then
+\[
+ \Rd{d}(k)\quad\Longleftrightarrow\quad d<d_0
+ \qquad(d\geq1).
+\]
+\end{prop}
+
+\begin{proof}
+Suppose that $\trdeg_k L<d$ and $(L,\chi)$ is not realizable.
+Lemma~\ref{lem:local} gives a finitely generated subextension $L_0$
+with non-realizable restriction. Adjoin
+$q=d-\trdeg_k L_0\geq1$ independent variables.
+Lemma~\ref{lem:rational} gives a non-realizable label map on the
+resulting field. Taking the last variable as the rational variable
+exhibits a field tested by $\Rd{d}(k)$, a contradiction.
+This also gives the implication for $d'<d$.
+
+If $d_0$ is finite, minimality of $e$ gives $\Rd{d}(k)$ for
+$1\leq d<e$. For $e\geq1$, failure at $e$ is precisely the ruled
+case in the definition of $d_0$. Failure at $e+1$ follows by
+adjoining one variable to a witness of degree $e$.
+The implication just proved propagates failure to all larger
+dimensions. If $e=0$ this starts at $1$. The case $d_0=+\infty$
+follows from the definition.
+\end{proof}
+
+\subsection{A chart on the rational closure}
+
+\begin{lem}[Smooth coordinates]\label{lem:chart}
+Assume that $d\geq1$. There are a component $Y$ of $Z$ of dimension
+$d$, a smooth point $P\in Y(K)$ off the other components, and a
+permutation of the ambient coordinates with the following
+properties.
+\begin{enumerate}
+\item There are polynomials $g_1',\ldots,g_{N-d}'$ and $h$ over
+$K$ vanishing as $g_i'(P)=0$, with $h(P)\ne0$, such that their
+common conditions $g_i'=0$, $h\ne0$ imply membership in $Y$ over
+every extension of $K$. The Jacobian of the $g_i'$ in the last
+$N-d$ coordinates is invertible at $P$.
+\item If $E/K$ is henselian with $wE=\Gamma\ne\{0\}$, there is
+$\alpha\in\Gamma$ such that each $c\in E^d$ with
+$w(c_i-P_i)>2\alpha$ for $1\leq i\leq d$ extends to a point of
+$Y(E)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Write $Z=\bigcup_j Z_j$ as its irreducible decomposition.
+Each $Z_i$ is contained in the union of the closures of the
+$Z_j(K)$, so irreducibility puts it in one of those closures.
+Maximality of the components forces this to be the closure of
+$Z_i(K)$. Choose $Y$ of dimension $d$. Its smooth locus contains
+a dense open by \cite[Tags~020I and~056V]{Stacks}. Removing the
+other components leaves a nonempty open meeting $Y(K)$. Choose $P$
+in this intersection.
+
+Let $f_1,\ldots,f_s$ generate the ideal of $Y$. The regular local
+ring $\cO_{Y,P}$ has dimension $d$ by \cite[Tag~00P0]{Stacks}.
+The cotangent space calculation at the rational point gives
+$\rank(\partial f_i/\partial x_j)(P)=N-d$. Choose $N-d$ of the
+equations with independent differentials and permute the coordinates
+so that the indicated minor is invertible. Denote the equations
+by $g_i'$.
+
+In $R=K[x]_{\fm_P}$ the $g_i'$ form part of a regular system of
+parameters. Hence $R/(g')$ is a regular local domain of dimension
+$d$ by \cite[Theorem~14.2]{Mat86}, \cite[Tags~00NP and~00NQ]{Stacks}.
+Its quotient $\cO_{Y,P}$ also has dimension $d$. A nonzero ideal
+in a Noetherian local domain lowers the dimension, since every
+prime over it has height at least one. Thus $I_YR=(g')R$.
+For each $f_i$ clear a denominator nonvanishing at $P$ in this local
+equality, and let $h$ be the product of the denominators. Then
+$h(P)\ne0$ and $hf_i\in(g')$ for every $i$, as required over any
+extension field.
+
+Append the equation $sh(x)-1=0$ to the $g_i'=0$. At
+$(P,1/h(P))$ the Jacobian in $(x_{d+1},\ldots,x_N,s)$ is block
+lower triangular, with diagonal blocks the chosen minor and $h(P)$.
+Apply the implicit function theorem for a nontrivially valued
+henselian field \cite[Theorem~2.4]{Ng23} in $E$. It gives the
+claimed $\alpha$ and a solution in the remaining coordinates
+and $s$ for each permitted $c$. The last equation ensures $h\ne0$,
+so the resulting point lies in $Y(E)$.
+\end{proof}
+
+\subsection{Transport of the residue data}
+
+\begin{prop}[Transport of ruled fields]\label{prop:transport}
+Assume that $\Gamma\ne\{0\}$ and $d\geq1$. Let $L=M(T_0)$ be a
+finitely generated ruled field of transcendence degree $d$ over
+$k$, with $M/k$ finitely generated of transcendence degree $d-1$.
+For every label map $\chi$ on $L$ there are $\phi\in X(H(K))$ and
+a $k$-isomorphism $\epsilon\colon k_\phi\to L$ with
+$\chi_\phi=\chi\circ\epsilon$.
+
+Consequently surjectivity of $\Xi_K$ implies $d<d_0$ and realization
+of every label map on every extension of transcendence degree less
+than $d$, as well as on every finitely generated ruled field of
+transcendence degree $d$.
+\end{prop}
+
+\begin{proof}
+Use Lemma~\ref{lem:extension} to choose a henselian $E/K$ with
+$wE=\Gamma$ and $Ew=L$. We first find $d$ integral elements of $E$
+which generate a subfield with residue field $L$.
+
+Choose a transcendence basis $t_1,\ldots,t_{d-1}$ of $M/k$ and a
+primitive element $\beta$ of $M/k(t)$ \cite[Tag~030N]{Stacks}.
+Let $g_0$ be its monic minimal polynomial. If $M=k(t)$ take
+$\beta=0$ and $g_0=Y$.
+Write the coefficients below the leading coefficient as
+$P_i(t)/Q(t)$ with $P_i,Q\in k[t]$ and $Q\ne0$.
+Lift $t_j,T_0$ to units $u_j,\tau$ of $E$ and lift the coefficients
+of $P_i,Q$ to $\cO_K$. The lifted denominator evaluated at $u$ has
+nonzero residue $Q(t)$. Thus the resulting monic polynomial
+$g\in K(u)[Y]$ has integral coefficients and reduction $g_0$.
+The root $\beta$ is simple, so there is $b\in\cO_E$ with $g(b)=0$
+and $\bar b=\beta$.
+
+Choose $c\in K^\times$ with $v(c)>0$ and set
+$y_j=u_j$ for $j<d$ and $y_d=b+c\tau$. The field
+$K_1=K(y_1,\ldots,y_d)$ has value group $\Gamma$, and its residue
+field contains $k(t,\beta)=M$. To recover the remaining variable,
+expand $g$ in powers of the increment $c\tau$. With $g^{[i]}$ the
+coefficients of the polynomial Taylor expansion, integrality gives
+\begin{equation}\label{eq:ruled-recovery}
+ \frac{g(y_d)}{c}
+ =\tau g'(b)+c\tau^2
+       \sum_{i\geq2}g^{[i]}(b)(c\tau)^{i-2},
+ \qquad
+ \res_E\left(\frac{g(y_d)}{c}\right)=T_0g_0'(\beta).
+\end{equation}
+The left side belongs to $K_1$ since $g$ has coefficients in $K(u)$.
+The factor $g_0'(\beta)$ belongs to $M^\times$, so $T_0\in K_1w$.
+It follows that $K_1w=L$. For $d=1$ the tuple $t$ is empty and the
+calculation uses $g\in\cO_K[Y]$.
+
+Apply Lemma~\ref{lem:chart} in $E$. Choose $\delta\in K^\times$
+with $v(\delta)>2\alpha$, possible since $\Gamma$ is nonzero.
+All the $y_i$ are integral, so the first $d$ coordinates
+$P_i+\delta y_i$ extend to a point $a\in Y(E)\subseteq X(E)$.
+Now $K_1\subseteq K(a)\subseteq E$, since
+$y_i=(a_i-P_i)/\delta$. Hence $wK(a)=\Gamma$ and $K(a)w=L$.
+
+Compose evaluation at $a$ with $\psi^\chi$ on $K(a)$.
+Proposition~\ref{prop:point-data} identifies the resulting valued
+function field with $K(a)$ and its label map with $\chi$ under
+the chosen identification of residue fields.
+A non-realizable pair therefore gives a point outside $\Img\Xi_K$
+by Proposition~\ref{prop:ordinary-lift}. The remaining assertions
+follow from Proposition~\ref{prop:threshold}.
+\end{proof}
+
+\begin{cor}[An obstruction on the rational function field]
+\label{cor:line-obstruction}
+Assume that $\Gamma\ne\{0\}$ and some label map on $k(T_0)$ is
+not realizable. Then $\Xi_K$ is surjective for $X$ if and only if
+$X(K)$ is finite and \textup{(C1)} holds. The same equivalence holds
+for $\Theta_K$ when $K$ is a bounded Macintyre field.
+\end{cor}
+
+\begin{proof}
+The hypothesis implies failure of $\Rd{1}(k)$, hence failure of
+$\Rd{d}(k)$ for every $d\geq1$ by Proposition~\ref{prop:threshold}.
+Proposition~\ref{prop:transport} excludes surjectivity when
+$X(K)$ is infinite. For finite $X(K)$, Corollary~\ref{cor:outside}
+gives precisely the evaluations when \textup{(C1)} holds.
+Their realized types are definable and all their definable
+pushforwards are realized. If \textup{(C1)} fails, a point off $Z$
+is missed by both maps.
+\end{proof}
+
+\section{Finiteness of the nonruled residue fields}\label{sec:finiteness}
+
+The goal of this section is to prove finiteness of the valuation
+rings entering the second list of Construction~\ref{con:lists}.
+We allow an arbitrary valued ground field of residue characteristic
+zero in this section.
+
+\begin{thm}[Finiteness at full residue transcendence degree]
+\label{thm:finiteness}
+Let $F/K$ be a finitely generated extension of transcendence degree
+$d\geq1$, where $(K,v)$ has residue characteristic zero and value
+group $\Gamma$. There are only finitely many valuation rings of $F$
+extending $\cO_K$ whose associated valuation $w$ satisfies
+\begin{enumerate}
+\item $wF=\Gamma$,
+\item $\trdeg_k Fw=d$,
+\item $Fw$ is not ruled over $k$.
+\end{enumerate}
+Neither henselianity of $K$ nor finiteness of its power indices is
+required.
+\end{thm}
+
+\begin{proof}
+Suppose there are pairwise distinct such valuation rings
+$\cO_i$, $i\geq1$, and normalize their valuations $w_i$ to take
+values in $\Gamma$ on $F^\times$. We will find a simple
+transcendental extension presenting the residue field for some
+$i$. We use the ruled residue theorem \cite{Ohm83} in the following
+form, recalled in \cite[Theorem~3.4 and its proof]{BGM23}.
+If $z$ is transcendental over a valued field $B$ and
+$B(z)w/Bw$ is transcendental, then $B(z)w=C(T_0)$ for the relative
+algebraic closure $C$ of $Bw$ in $B(z)w$ and some $T_0$
+transcendental over $C$.
+
+\medskip
+\noindent\textbf{Step 1.} We pass to a single valuation on $F$
+and record how to return to the individual fields.
+Let $H_i$ be the henselization of $(F,w_i)$. It is immediate, so
+$w_iH_i=\Gamma$ and $H_iw_i=Fw_i$. Every intermediate field between
+$K$ and $H_i$ also has value group $\Gamma$.
+
+By Zorn's lemma, extend the cofinite filter on the positive integers
+to an ultrafilter $\cU$, necessarily nonprincipal. Put
+$H=\prod_{\cU}H_i$ with valuation ring $\prod_{\cU}\cO_{H_i}$.
+Here ``almost all'' means on a set in $\cU$.
+
+To prove henselianity of both $H$ and the ultraproduct $Q$ below,
+let $L=\prod_{\cU}L_i$ be any ultraproduct of henselian valued
+fields, with $\cO_L=\prod_{\cU}\cO_{L_i}$. Let $f\in\cO_L[Y]$ be
+monic and let $a\in\cO_L$ lift a simple root of its reduction.
+Choose representatives $a=[a_i]$ and represent the coefficients
+of $f$ by sequences, taking the leading coefficient to be $1$ in
+every coordinate. Write $f_i$ for the resulting monic polynomials.
+By definition of $\cO_L$, a class is integral exactly when its
+coordinates are integral for almost all $i$. Applying this test
+also to the inverse of a nonzero class gives the corresponding
+criterion for units. Since polynomial evaluation and differentiation
+are coordinatewise, there is a set $I\in\cU$ on which
+\[
+ f_i\in\cO_{L_i}[Y],\qquad a_i\in\cO_{L_i},\qquad
+ f_i(a_i)\in\fm_{L_i},\qquad f_i'(a_i)\in\cO_{L_i}^{\times}.
+\]
+For each $i\in I$, henselianity gives $b_i\in\cO_{L_i}$ with
+$f_i(b_i)=0$ and $b_i-a_i\in\fm_{L_i}$. Choose $b_i$ arbitrarily
+outside $I$. Then $b=[b_i]\in\cO_L$ satisfies $f(b)=0$ and
+$b-a\in\fm_L$. Hence $L$ is henselian by the simple-root
+criterion in Section~\ref{sec:preliminaries}.
+
+The valuation of $H$ takes $[a_i]$ to $[w_i(a_i)]$ in $\Gamma^{\cU}$
+on nonzero elements. Embed $F$ diagonally as a field and let $w$ be
+the restriction to $F$. On $K$ it is the diagonal copy of $v$.
+
+The quotient $wF/\Gamma$ is torsion-free. If
+$n[\gamma_i]=\delta\in\Gamma$ with $n\geq1$, then
+$n\gamma_i=\delta$ for almost all $i$. The equation has at most
+one solution in $\Gamma$, so $[\gamma_i]$ belongs to the diagonal
+copy of $\Gamma$. Let $D$ be the henselization of $(F,w)$ inside
+$H$. We have $wD=wF$ and $Dw=Fw$.
+
+For subfields $K\subseteq N_i\subseteq H_i$, let $Q_i$ be their
+henselizations inside $H_i$ and put $Q=\prod_{\cU}Q_i$. This is a
+henselian subfield of $H$. We will repeatedly use the implication
+\begin{equation}\label{eq:return}
+ \begin{gathered}
+ E\subseteq D,\quad E\subseteq Q,\quad
+ D\text{ is the henselization of }E\text{ inside }H\\
+ \Longrightarrow\quad
+ F\subseteq Q_i\ \text{ and }\ Fw_i=N_iw_i
+ \quad\text{for almost all }i.
+ \end{gathered}
+\end{equation}
+In fact uniqueness of henselization gives $D\subseteq Q$.
+Choose field generators $f_1,\ldots,f_m$ of $F/K$.
+Each diagonal $f_j$ belongs to $Q$, so $f_j\in Q_i$ for almost all
+$i$. Intersecting these finitely many large sets gives $F\subseteq Q_i$.
+Then $F\subseteq Q_i\subseteq H_i$ gives $Q_iw_i=Fw_i$, and
+immediacy of $Q_i/N_i$ gives \eqref{eq:return}.
+
+\medskip
+\noindent\textbf{Step 2.} We treat the case of transcendence defect
+for $w$. Put $s=\trdeg_k Fw$ and $r=\rr(wF/\Gamma)$.
+Choose units $t_1,\ldots,t_s$ of $F$ lifting a transcendence basis
+of $Fw/k$ and elements $x_1,\ldots,x_r$ with values independent
+modulo $\Gamma$. By Lemma~\ref{lem:independence}, $s+r\leq d$.
+
+Suppose that $s+r<d$. Extend $t,x$ to a transcendence basis
+$t,x,y_1,\ldots,y_q$ of $F/K$, put $z=y_q$ and let
+$M=K(t,x,y_1,\ldots,y_{q-1})$. Then $F/M(z)$ is algebraic.
+The residue extension $Dw/Mw$ is algebraic since $Mw$ contains
+$k(\bar t)$. The quotient $wD/wM$ is torsion since the values of
+$x$ account for the full rational rank. Let $B$ be the relative
+algebraic closure of $M$ in $D$.
+
+We first show $Bw=Dw$. For $\theta\in Dw$ lift its monic minimal
+polynomial over $Mw$ to $\cO_M[Y]$. The root $\theta$ is simple
+since the residue characteristic is zero. Its lift in $D$ is
+algebraic over $M$, hence belongs to $B$.
+
+We next show $wB=wD$. Given $y\in D^\times$, choose $n\geq1$ and
+$u\in M^\times$ with $w(u)=nw(y)$. By $Bw=Dw$ there is a unit
+$b\in B$ with residue $\res_D(y^n/u)$. The element
+$y^n/(ub)$ is a principal unit, so $Y^n-y^n/(ub)$ has a root
+$h\in D$ with residue $1$. Now $(y/h)^n=ub$ belongs to $B$.
+It follows that $y/h$ is algebraic over $M$, belongs to $B$, and
+has value $w(y)$.
+
+Thus $D/B(z)$ is immediate and algebraic. By
+\eqref{eq:ostrowski} and the henselization observation in
+Section~\ref{sec:preliminaries}, $D$ is the henselization of $B(z)$
+inside $H$. Let $B_i$ be the relative algebraic closure of $M$ in
+$H_i$ and set $N_i=B_i(z)$. For $b=[b_i]\in B$, a nonzero
+polynomial over the diagonal field $M$ vanishing at $b$ vanishes at
+$b_i$ for almost all $i$. Hence $B\subseteq\prod_{\cU}B_i$ and
+$B(z)\subseteq\prod_{\cU}N_i$. By \eqref{eq:return},
+$Fw_i=B_i(z)w_i$ for almost all $i$.
+
+Fix such an $i$. The element $z$ is transcendental over $B_i$,
+since $B_i/M$ is algebraic. Also $B_iw_i/Mw_i$ is algebraic and
+$\trdeg_k Mw_i\leq\trdeg_K M=d-1$ by
+Lemma~\ref{lem:independence}. The field $B_i(z)w_i=Fw_i$ has
+transcendence degree $d$, so it is transcendental over $B_iw_i$.
+The ruled residue theorem makes $Fw_i$ ruled over $k$, a
+contradiction.
+
+\medskip
+\noindent\textbf{Step 3.} In the equality case we choose a finite
+presentation of the residue extension that persists under passage
+to the factors. Assume $s+r=d$. Then $F/K(t,x)$ is finite.
+Lemma~\ref{lem:independence} and the fundamental inequality show
+that $wF/(\Gamma+\sum_j\bbZ w(x_j))$ is finite. Thus
+$wF/\Gamma$ is finitely generated. It is torsion-free by Step~1,
+so we can replace the $x_j$ by elements whose values form a
+$\bbZ$-basis modulo $\Gamma$.
+
+Put $N=K(t,x)$. The independence calculation gives
+$wN=wF$ and $Nw=k(\bar t)$, and $F/N$ is finite. Hence
+$Fw/k(\bar t)$ is finite separable. Choose a primitive element
+$\beta$ with monic minimal polynomial $\bar g$
+\cite[Tag~030N]{Stacks}.
+Lift each coefficient of $\bar g$ as a quotient $p(t)/q(t)$
+with $p,q\in\cO_K[t]$ and $\bar q(\bar t)\ne0$. The resulting
+monic $g\in K(t)[Y]$ has integral coefficients in $N$.
+Henselianity gives a root $b\in D$ with residue $\beta$.
+The field $E=N(b)$ has the value group and residue field of $D$,
+so $D/E$ is immediate algebraic. Consequently $D$ is the
+henselization of $E$ inside $H$.
+
+Write $b=[b_i]$. Since $\bar g'(\beta)\ne0$, $g'(b)$ is a unit.
+By \L o\'s's theorem \cite[Exercises~2.5.18(f) and~2.5.19(d)]{Mar02},
+or directly by the coordinatewise tests in Step~1, for almost all
+$i$ the $t_j$ and the chosen denominators $q(t)$ are units, $b_i$
+is integral, $g(b_i)=0$ and $w_i(g'(b_i))=0$. Put $N_i=N(b_i)$.
+Since $E\subseteq\prod_{\cU}N_i$, we can intersect this set with
+the one in \eqref{eq:return} to obtain $I_1\in\cU$ on which also
+$F\subseteq Q_i$ and $Fw_i=N_iw_i$.
+
+\medskip
+\noindent\textbf{Step 4.} A positive rational rank supplies a
+rational variable directly. If $r\geq1$, take $i\in I_1$ and put
+$M_i=K(t,x_1,\ldots,x_{r-1},b_i)$. Since $g$ has coefficients
+in $K(t)$, this field is algebraic over
+$K(t,x_1,\ldots,x_{r-1})$. Thus $\trdeg_K M_i=d-1$ and $x_r$
+is transcendental over $M_i$. We have $N_i=M_i(x_r)$, while
+$\trdeg_k M_iw_i\leq d-1$ and $\trdeg_k N_iw_i=d$.
+The ruled residue theorem again contradicts the choice of $\cO_i$.
+
+\medskip
+\noindent\textbf{Step 5.} When $r=0$, we obtain a rational variable
+by using dependence of the residues in an individual factor.
+Here $s=d$, $wF=\Gamma$ and $N=K(t)$.
+Let $I_0$ consist of the $i$ for which all $t_j$ have value zero
+and their $w_i$-residues are algebraically independent over $k$.
+For each such $i$, the restriction to $N$ is the same Gauss
+valuation by Lemma~\ref{lem:independence}. It has at most $[F:N]$
+extensions to $F$ by \cite[Theorem~3.3.4]{EP05}.
+Distinctness of the $\cO_i$ therefore makes $I_0$ finite.
+
+Choose $i\in I_1\setminus I_0$. The residues
+$\bar t_{1,i},\ldots,\bar t_{d,i}$ are algebraically dependent.
+Choose $j$ such that $\bar t_{j,i}$ is algebraic over the field
+generated by the other residues, and set
+$z=t_j$, $M=K(t_l\mid l\ne j)$. Then $N=M(z)$ and $z$ is
+transcendental over $M$. The field $Mw_i$ contains the other
+residues. Every coefficient of the $w_i$-reduction of $g$ belongs
+to $k(\bar t_{1,i},\ldots,\bar t_{d,i})$, because all the chosen
+denominators remain units. It is therefore algebraic over $Mw_i$.
+The simple root $\beta_i=\res_{H_i}(b_i)$ of this reduction is
+algebraic and separable over $Mw_i$.
+
+Lift the minimal polynomial of $\beta_i$ over $Mw_i$ to a monic
+integral polynomial over $M$. Henselianity of $H_i$ gives a root
+$b_i'$ algebraic over $M$ with residue $\beta_i$. Let $R$ be the
+henselization of $M(b_i')(z)$ inside $H_i$. It contains $N$ and the
+coefficients of $g$. Its residue field contains $\beta_i$, which
+is a simple root of the reduction of $g$. Thus $g$ has a root in
+$R$ with residue $\beta_i$. Uniqueness of the lift in $H_i$ makes
+this root $b_i$. Hence $N_i\subseteq R$ and $Q_i\subseteq R$.
+We obtain
+\[
+ F\subseteq Q_i\subseteq R\subseteq H_i,\qquad
+ Fw_i=Rw_i=M(b_i')(z)w_i.
+\]
+The residue equalities use immediacy at the two ends.
+The field $M(b_i')$ has transcendence degree $d-1$ over $K$, and
+$z$ is transcendental over it. Its residue field has transcendence
+degree at most $d-1$, whereas the displayed residue field has
+transcendence degree $d$. The ruled residue theorem gives the final
+contradiction.
+\end{proof}
+
+\section{The ordinary classification}\label{sec:ordinary}
+
+We combine the test off $Z$, transport on $Z$ and
+Theorem~\ref{thm:finiteness} to prove the ordinary comparison
+assertions of Theorems~\ref{thm:nontrivial} and~\ref{thm:trivial}.
+
+\subsection{Nontrivial valuations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nontrivial} for $\Xi_K$]
+By Corollary~\ref{cor:outside}, failure of \textup{(C1)} gives a
+point off $Z$ missed by $\Xi_K$. Conversely, \textup{(C1)} is
+equivalent to containment of every support in $Z$.
+
+Assume $d\geq1$. A failure of \textup{(C2)} gives a non-realizable
+label map on a finitely generated ruled field of transcendence
+degree $d$. Proposition~\ref{prop:transport} constructs a point
+with precisely these residue data. It is missed by
+Proposition~\ref{prop:ordinary-lift}.
+
+For \textup{(C3)}, take a valuation ring in $\cS(Y_c)$ with
+valuation $w$ and residue field $L$, and let $\chi$ be a label map
+on $L$. The composite
+\[
+ K[X]\longrightarrow K[Y_c]\longrightarrow K(Y_c)
+ \xrightarrow{\ \psi^\chi\ } H(K)
+\]
+is a point with kernel the ideal of $Y_c$, valuation $w$ and label
+map $\chi$ by Proposition~\ref{prop:point-data}. It lifts precisely
+when $(L,\chi)$ is realizable. This proves necessity, including the
+specified witnesses for all three failures.
+
+Conversely, assume \textup{(C1)}--\textup{(C3)} and let
+$\phi\in X(H(K))$ have support $V$. Then $V\subseteq Z$.
+If $Z$ is empty there can be no such point. If $d=0$ and $Z$ is
+nonempty, Corollary~\ref{cor:outside} makes $\phi$ an evaluation
+at a rational point. Equivalently, its residue pair is
+$(k,\iota_k)$, realized by the identity of $k$.
+
+Let $d\geq1$. By \eqref{eq:abhyankar} and the dimension formula
+\cite[Tag~00P0]{Stacks},
+\[
+ s=\trdeg_k k_\phi\leq\trdeg_K K(V)=\dim V\leq d.
+\]
+If $s<d$, Proposition~\ref{prop:threshold} and \textup{(C2)} give
+realizability, including when $k_\phi/k$ is not finitely generated.
+If $s=d$, then $V$ equals a component $Y_c$ of dimension $d$.
+Equality in \eqref{eq:abhyankar} makes $k_\phi/k$ finitely generated
+by \cite[Corollary~2.3]{Kuh14}. In the nonruled case the valuation
+ring belongs to $\cS(Y_c)$ and \textup{(C3)} applies.
+
+In the ruled case write $k_\phi=C(T_0)$. Choose finitely many
+generators of $k_\phi/k$ and write them as rational functions of
+$T_0$ over $C$. Let $C_0$ be the field generated over $k$ by their
+coefficients. Then $C_0(T_0)=C(T_0)$. For $a\in C$ write
+$a=p(T_0)/q(T_0)$ with $p,q\in C_0[T_0]$ and $q\ne0$.
+Comparing coefficients in $p=aq$ gives $a=p_j/q_j$ whenever
+$q_j\ne0$. Thus $C=C_0$ is finitely generated and
+$\trdeg_k C=d-1$. Condition \textup{(C2)} applies.
+Proposition~\ref{prop:ordinary-lift} now gives a lift in every case.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:affine} for $\Xi_K$]
+Let $K(Y_c)=M(z)$ as in the statement, and let $w$ have value
+group $\Gamma$ and residue transcendence degree $d$.
+Then $wM=\Gamma$ and $\trdeg_k Mw\leq\trdeg_K M=d-1$ by
+Lemma~\ref{lem:independence}. Thus $M(z)w/Mw$ is transcendental.
+By the ruled residue theorem \cite{Ohm83} in the form recalled in
+\cite[Theorem~3.4 and its proof]{BGM23}, it is a rational function
+field in one variable over a field containing $Mw$. It is ruled
+over $k$, so $\cS(Y_c)$ is empty.
+
+A birational product with $\bbA^1$ has a function field of this
+form. For $\bbA^d$ take $M=K(x_1,\ldots,x_{d-1})$ and $z=x_d$.
+Since $K$ is infinite, $K^d$ is Zariski dense in $\bbA^d$, so
+\textup{(C1)} is automatic. The ordinary part of
+Theorem~\ref{thm:nontrivial} leaves exactly $\Rd{d}(k)$.
+\end{proof}
+
+\subsection{Trivial valuations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trivial} for $\Xi_K$]
+For the trivial valuation $\cO_K=K$, $\fm_K=0$ and
+$\RV_K^\times=K^\times$. Forgetting the zero value coordinate
+identifies $H_n(K)$ with $G_n(k)$ and $\rho_n$ with $[\,\cdot\,]_n$.
+The definitions by representatives identify the hyperadditions
+and the transition maps. Hence $H(K)=G(k)$, $\rho=\iota_k$ and
+$j_n$ is the identity.
+
+The valuation of Proposition~\ref{prop:point-data} is trivial on
+$F_\phi$, so $k_\phi=F_\phi=k(V)$ and $\phihat=\chi_\phi$.
+The inverse to $\phi\mapsto(V(\ker\phi),\phihat)$ sends $(V,\chi)$
+to $f\mapsto\chi(f(\bar x))$, where $\bar x$ is the tuple of
+coordinate classes in $k(V)$. This map has the required kernel
+since $\chi$ is nonzero on $k(V)^\times$.
+Proposition~\ref{prop:ordinary-lift} identifies its lifting
+condition with realization of the pair.
+
+If $V\not\subseteq Z$, any such map gives a point off $Z$, which
+cannot lift by Corollary~\ref{cor:outside}. Thus surjectivity
+requires absence of label maps on all these fields. For $V\subseteq Z$
+the remaining condition is exactly $\Rk(k(V))$. Conversely these
+two conditions account for all points.
+
+An extension with trivial value group is its own residue field.
+Consequently $W_j=U_j$ satisfies \eqref{eq:Wj}, and
+Corollary~\ref{cor:outside} gives the finite form of the first
+condition.
+\end{proof}
+
+\section{Definable lifting and separated bases}\label{sec:definability}
+
+We assume from now on that $K$ is a bounded Macintyre field.
+In this section we determine which points in $\Img\Xi_K$ have
+a definable orthogonal lift.
+
+\subsection{Residue types}
+
+We use relative elimination of field quantifiers and full stable
+embeddedness of the residue field
+\cite[Proposition~5.2]{CKVY26}. After naming the permitted constants
+from $K$, a formula with field variables $x,y$ and group variables
+$\eta$ is a Boolean combination of conditions
+\begin{equation}\label{eq:relative-qe}
+ Q(x,y)=0,\qquad P_n(Q(x,y)),\qquad
+ \theta\bigl(v(Q_1(x,y)),\ldots,v(Q_l(x,y)),\eta\bigr),
+\end{equation}
+where the $Q_i,Q$ are polynomials over $K$ and $\theta$ is a
+formula in the ordered group language with infinity. Sets on the
+residue sort definable with parameters in the valued structure are
+definable in the residue field with residue-field parameters.
+
+\begin{defn}\label{defn:separated}
+A valued extension $(F,w)/(K,v)$ is \emph{separated} if every
+finite-dimensional $K$-subspace has a basis $e_1,\ldots,e_m$ with
+\begin{equation}\label{eq:separation}
+ w\left(\sum_i\lambda_i e_i\right)
+ =\min_i\bigl(v(\lambda_i)+w(e_i)\bigr)
+ \qquad(\lambda_i\in K).
+\end{equation}
+Such a basis is called separated.
+
+For a realizable pair $(k_\phi,\chi_\phi)$ choose a realization
+$\epsilon\colon k_\phi\to k'$. Say that the \emph{residue type of
+$\phi$ is definable} if $\tp(\epsilon(r)/k)$ is definable in the
+ring language for every finite tuple $r$ from $k_\phi$.
+\end{defn}
+
+\begin{lem}[Independence of the realization]\label{lem:residue-type}
+For a realizable pair $(k_\phi,\chi_\phi)$ the complete type
+$\tp(\epsilon(r)/k)$ of each finite tuple is independent of the
+realization. In particular definability of the residue type is
+well defined.
+\end{lem}
+
+\begin{proof}
+For $Q\in k[z]$, the equation $Q(\epsilon(r))=0$ is equivalent to
+$Q(r)=0$. The predicate $P_n(Q(\epsilon(r)))$ holds if and only if
+$Q(r)=0$ or $\chi_\phi(Q(r))_n=[1]_n$. The reverse implication in
+the nonzero case follows from \eqref{eq:realization} with $a=1$.
+For the forward implication take a representative $a$ of the
+prescribed class. If $\epsilon(Q(r))$ is an $n$th power, then
+\eqref{eq:realization} makes $a$ an $n$th power in $k'$, hence in
+$k$ by elementarity. Thus all quantifier-free $\LM(k)$-formulas
+are determined by the pair. Quantifier elimination over $k$ gives
+the assertion for complete types.
+\end{proof}
+
+\subsection{Best approximations}
+
+Write $B(c,\gamma)=\{x\in K\mid v(x-c)\geq\gamma\}$.
+A field is \emph{spherically complete} if every chain of these
+closed balls has nonempty intersection. A maximal immediate extension
+exists, as recalled in \cite[Section~5.1]{CKVY26}, and is spherically
+complete by \cite[Section~5]{Kuh14}.
+Such an extension of $K$ is henselian since its henselization is
+immediate. It is elementary over $K$ by
+\cite[Theorems~1.2 and 1.4]{Kuh14}.
+
+\begin{lem}[Immediate extensions]\label{lem:immediate}
+If $M/K$ is immediate and $z\in M\setminus K$, then
+$\{w(z-c)\mid c\in K\}$ has no maximum, and $K+Kz$ has no
+separated basis. In particular a proper immediate extension is
+not separated. Spherical completeness and maximal completeness of
+$K$ are equivalent.
+\end{lem}
+
+\begin{proof}
+For $c\in K$ choose $d\in K^\times$ with $v(d)=w(z-c)$.
+Lift the residue of $(z-c)/d$ to a unit $a$ of $K$. Then
+$w(z-(c+da))>w(z-c)$. This proves the assertion about approximation.
+
+If $e_1,e_2$ were a separated basis of $K+Kz$, divide each by an
+element of $K$ of the same value. The resulting unit basis would
+have residues in $k$. Lifting $\bar e_2/\bar e_1$ to a unit $u$
+of $K$ gives $w(e_2-ue_1)>0$, contrary to \eqref{eq:separation}.
+
+The connection with best approximation can also be seen directly.
+For a separated basis of $K+Kz$ in any extension, write
+$1=\alpha e_1+\beta e_2$, interchanging the indices so that
+$v(\alpha)+w(e_1)=0\leq v(\beta)+w(e_2)$.
+Then $1,e_2$ is separated. In fact
+$w(\lambda+\mu e_2)=
+\min(v(\lambda),v(\lambda\beta+\mu)+w(e_2))$.
+If $v(\mu)<v(\lambda\beta)$ the second value is
+$v(\mu)+w(e_2)$. Otherwise both $v(\mu)+w(e_2)$ and
+$v(\lambda\beta+\mu)+w(e_2)$ are at least $v(\lambda)$.
+Writing $z=c_0+\nu e_2$ now gives
+$w(z-c)=\min(v(c_0-c),v(\nu)+w(e_2))\leq w(z-c_0)$.
+
+To prove the completeness assertion, assume there is a proper
+immediate extension and choose $z$ as above. The balls
+$B(c,w(z-c))$ form a chain, since $w(z-c)\leq w(z-c')$ implies
+$v(c-c')\geq w(z-c)$. A point $y$ in their intersection would
+satisfy $v(y-c)\geq w(z-c)$ even for $c$ with
+$w(z-c)>w(z-y)$. The triangle inequality would give
+$w(z-y)>w(z-y)$, a contradiction. Thus spherical completeness
+implies maximal completeness. A maximally complete field is its
+own maximal immediate extension and hence is spherically complete.
+\end{proof}
+
+\begin{prop}[Separated bases from approximation]\label{prop:bases}
+Every extension $(F,w)/(K,v)$ with $wF=\Gamma$ is separated if
+$K$ is spherically complete. The same conclusion holds for
+$F=K(b)$ with $vK(b)=\Gamma$ if $\tp(b/K)$ is definable over $K$.
+\end{prop}
+
+\begin{proof}
+We use induction on the dimension of a subspace $V$. A nonzero
+element is a separated basis of a line. Let $V=W+Kf$ with
+$f\notin W$ and $e_1,\ldots,e_m$ a separated basis of $W$.
+For $\gamma\in\Gamma$ put
+\[
+ B_\gamma=\left\{c\in K^m\ \middle|\
+ w\left(f+\sum_i c_i e_i\right)\geq\gamma\right\},
+ \qquad S=\{\gamma\mid B_\gamma\ne\varnothing\}.
+\]
+The set $S$ is nonempty since the indicated nonzero elements have
+values in $\Gamma$. For any $c\in B_\gamma$,
+\begin{equation}\label{eq:ball-product}
+ B_\gamma=\prod_{i=1}^m B(c_i,\gamma-w(e_i)).
+\end{equation}
+In fact the difference of two approximations in $B_\gamma$ has
+value at least $\gamma$. Separatedness of the $e_i$ gives each
+coordinate inequality in \eqref{eq:ball-product}. Conversely these
+inequalities give a difference of value at least $\gamma$, which
+preserves membership. The products are nested as $\gamma$ increases.
+
+If $K$ is spherically complete, the projections of these products
+form a chain of balls in each coordinate. Choose a common point in
+each chain. Equation~\eqref{eq:ball-product} puts the resulting tuple
+$c^*$ in every nonempty $B_\gamma$.
+
+Now assume $F=K(b)$ and $\tp(b/K)$ is definable. Write
+$f=g_0(b)/h(b)$ and $e_i=g_i(b)/h(b)$ over a common denominator
+with $h(b)\ne0$. Apply definability to the formula
+\[
+ v\left(g_0(x)+\sum_i y_i g_i(x)\right)
+       \geq\eta+v(h(x)),\qquad h(x)\ne0.
+\]
+We obtain a formula $D(y,\eta)$ over $K$ defining $B_\gamma$ for
+$\eta=\gamma$. The nesting and product description
+\eqref{eq:ball-product} of its nonempty fibers are first-order
+properties over $K$, using the parameters $w(e_i)\in\Gamma$.
+They transfer to a maximal immediate elementary extension
+$\widehat K$ of $K$. Spherical completeness there gives a tuple in
+all the nonempty fibers. Hence
+\[
+ \widehat K\models
+ \exists y\,\forall\eta\,
+ \bigl((\exists y'\,D(y',\eta))\ \longrightarrow\ D(y,\eta)\bigr),
+\]
+where $\eta$ ranges over finite values. Elementarity gives $c^*$ in
+$K^m$ with the required property.
+
+In either case set $e_{m+1}=f+\sum_i c_i^*e_i$ and
+$\gamma_0=w(e_{m+1})$. Its value is in $S$ and bounds $S$ above,
+so it is the maximum. For $\lambda\ne0$ and $\mu_i\in K$, put
+$u=\sum_i(\mu_i/\lambda)e_i$. Maximality gives
+$w(e_{m+1}+u)\leq\gamma_0$. If $w(u)\ne\gamma_0$, the ultrametric
+equality gives the minimum of the two values. If $w(u)=\gamma_0$,
+the opposite inequality follows from the triangle inequality.
+Multiplying by $\lambda$ and using \eqref{eq:separation} on $W$
+gives \eqref{eq:separation} on $V$. For $\lambda=0$ this is the
+induction hypothesis.
+\end{proof}
+
+\subsection{The pointwise criterion}
+
+\begin{thm}[Definable lifting]\label{thm:definable-lift}
+A point $\phi\in X(H(K))$ belongs to $\Img\Theta_K$ if and only if
+\begin{enumerate}
+\item $(k_\phi,\chi_\phi)$ is realizable,
+\item $(F_\phi,w_\phi)$ is separated over $K$,
+\item the residue type of $\phi$ is definable.
+\end{enumerate}
+In particular $\Theta_K$ is surjective for $X$ precisely when these
+three conditions hold for every point of $X(H(K))$.
+\end{thm}
+
+\begin{proof}
+By \cite[Lemma~5.5 and Remark~5.11]{CKVY26}, restriction sends
+$\hX$ to $\sX$, and the global definable extension of any
+$K$-definable type in $\sX$ belongs to $\hX$. We prove that the
+three conditions characterize the images of the definable types in
+$\sX$.
+
+\medskip
+\noindent\textbf{Step 1.} We prove necessity. Let
+$\phi=\Theta_K(p)$ and write $q=p|_K=\tp(b/K)$ with $b\in X(K^*)$.
+Then $q$ is definable and $\phi=\Xi_K(q)$.
+Proposition~\ref{prop:ordinary-lift} gives the first condition and
+identifies $F_\phi$ with $K(b)$. Proposition~\ref{prop:bases} gives
+the second.
+
+For a tuple $r$ from $K(b)v$ choose integral representatives
+$x_j=g_j(b)/h_j(b)$, using $x_j=0$ for a zero residue.
+For a ring formula $\psi(z,y)$, consider the set of lifts
+$\widetilde c\in\cO_K^{|y|}$ for which
+\[
+ k^*\models\psi\bigl(\res_{K^*}(x),\res_K(\widetilde c)\bigr).
+\]
+This condition is expressible in the valued-field language with
+variables $b,\widetilde c$. On integral representatives, equality
+of residues means that the difference has positive value, and
+residue quantifiers can be interpreted using the valuation ring.
+Definability of $q$ therefore defines the set of lifts over $K$.
+Its residue image is definable in the interpreted structure over
+$K$. Full stable embeddedness from \cite[Proposition~5.2]{CKVY26}
+makes this image definable over $k$ in the ring language. These
+images are precisely the traces defining $\tp(r/k)$. This proves
+the third condition for the inclusion into $k^*$, hence for every
+realization by Lemma~\ref{lem:residue-type}.
+
+\medskip
+\noindent\textbf{Step 2.} We show that separatedness defines the
+value conditions and equations in \eqref{eq:relative-qe}.
+Assume the three conditions. By
+Proposition~\ref{prop:ordinary-lift} take a realization $b$ of a
+type $q\in\sX$ with image $\phi$, identifying $F_\phi$ with $K(b)$.
+The inclusion of its residue field into $k^*$ realizes the label map.
+
+Write $Q(x,y)=\sum_\mu Q_\mu(x)y^\mu$ and let $V$ be the $K$-span
+of the $Q_\mu(b)$. If $V=0$, then $Q(b,c)=0$ for all $c$, the
+value is $\infty$ and every $P_n$ holds. Otherwise take a separated
+basis $e_1,\ldots,e_m$ of $V$ and divide each element by a
+ground-field element of the same value. The new basis consists of
+units. Writing each $Q_\mu(b)$ in this basis gives polynomials
+$Q_i\in K[y]$ with
+\begin{equation}\label{eq:separated-polynomial}
+ Q(b,c)=\sum_i e_i Q_i(c),\qquad
+ v(Q(b,c))=\min_i v(Q_i(c)).
+\end{equation}
+Its zero set $Z_Q$ is the common zero set of the $Q_i$. Thus both
+$Z_Q$ and the graph of the value function are $K$-definable.
+Substitution of these values in any group formula in
+\eqref{eq:relative-qe} gives a definable trace, including the free
+group parameters.
+
+\medskip
+\noindent\textbf{Step 3.} We express each power predicate by a
+residue formula on a finite partition. For $c\notin Z_Q$, let
+$j=j(c)$ be the least index attaining the minimum in
+\eqref{eq:separated-polynomial}. This is a definable choice among
+finitely many indices. Put $r_i(c)=\res_K(Q_i(c)/Q_j(c))$ when
+the values agree and $r_i(c)=0$ otherwise. Then
+$u=Q(b,c)/Q_j(c)$ is a unit with residue
+$\bar u=\sum_i\bar e_i r_i(c)$.
+
+Fix representatives $a_1,\ldots,a_N$ of
+$K^\times/(K^\times)^n$. For each $l$ with $v(a_l)\in n\Gamma$,
+choose $d_l\in K^\times$ and a unit $w_l\in K$ with
+$a_l^{-1}=d_l^n w_l$. There is a unique $l$ with
+$P_n(Q_j(c)/a_l)$, so $Q_j(c)=a_l z^n$ for some $z\in K^\times$.
+If $Q(b,c)$ is an $n$th power, then
+$v(a_l)\in n\Gamma^*\cap\Gamma=n\Gamma$. For these $l$ the equality
+\[
+ Q(b,c)=(z/d_l)^n(u/w_l)
+\]
+shows that the remaining condition is
+$\bar u/\bar w_l\in(k^{*\times})^n$. Here we use the unit case of
+\cite[Lemma~2.1(1)]{CKVY26}, or equivalently simple-root lifting in
+residue characteristic zero.
+
+The type of $(\bar e_1,\ldots,\bar e_m)$ over $k$ is definable by
+the third condition. Hence for each such $l$ the set
+\[
+ R_l=\left\{t\in k^m\ \middle|\
+ \frac{\sum_i\bar e_i t_i}{\bar w_l}\in(k^{*\times})^n\right\}
+\]
+is definable over $k$. Off $Z_Q$ the trace of $P_n(Q(b,c))$
+is the union, over the permitted $l$, of the conditions
+$P_n(Q_j(c)/a_l)$ and $r(c)\in R_l$ together. Adding $Z_Q$ accounts
+for zero. These conditions are definable in the interpreted
+structure over $K$, hence in $\LG$ over $K$ on the field sort.
+This proves definability of every trace in
+\eqref{eq:relative-qe} and therefore of $q$.
+
+\medskip
+\noindent\textbf{Step 4.} We pass to a global orthogonal type.
+The definitions of $q$ specify a global type by putting
+$\psi(x,c)$ in it exactly when $d_q\psi(c)$ holds. The identities
+for conjunction and negation between the defining formulas transfer
+from $K$. For consistency, the sentence
+$\forall y\,(d_q\psi(y)\to\exists x\,\psi(x,y))$ holds in $K$
+and transfers to the monster model. Applying it to conjunctions
+gives finite satisfiability in that model. The resulting global
+type is $K$-definable and extends $q$. Since $vK(b)=\Gamma$,
+\cite[Lemma~5.5]{CKVY26} makes this extension orthogonal to the value
+group. Its image under $\Theta_K$ is $\phi$.
+\end{proof}
+
+\begin{cor}[Coincidence under spherical completeness]
+\label{cor:spherical}
+If $K$ is spherically complete, every valued function field
+$(F_\phi,w_\phi)$ is separated over $K$. If in addition every
+complete type of a finite tuple over $k$ is definable, then
+$\Img\Theta_K=\Img\Xi_K$ for every affine $X$.
+In this case $\Theta_K$ is surjective for a given $X$ if and only if
+$\Xi_K$ is, and it is surjective for all affine varieties if and
+only if every residue pair is realizable.
+\end{cor}
+
+\begin{proof}
+The first assertion follows from
+Propositions~\ref{prop:point-data} and~\ref{prop:bases}.
+For a point in $\Img\Xi_K$ the residue pair is realizable and every
+tuple in a realization has definable type by hypothesis.
+Theorem~\ref{thm:definable-lift} gives the opposite inclusion to
+$\Img\Theta_K\subseteq\Img\Xi_K$. The last assertion follows from
+Proposition~\ref{prop:all-ordinary}.
+\end{proof}
+
+\section{The dimension of the definability condition}\label{sec:dimension}
+
+We determine exactly when the two images coincide on a fixed
+variety, and complete the proofs of
+Theorems~\ref{thm:nontrivial} and~\ref{thm:trivial}.
+
+\subsection{Algebraic tuples over a definable type}
+
+\begin{lem}[Finite fibers]\label{lem:finite-fiber}
+Let $M$ be a structure and let $\tp(s/M)$ be definable. If a
+formula $\xi(x,z)$ over $M$ has only finitely many solutions to
+$\xi(s,z)$ and $r$ is one of them, then $\tp(s,r/M)$ is definable.
+In particular this holds for $M=k$ when $r$ is field-algebraic
+over $k(s)$.
+\end{lem}
+
+\begin{proof}
+List the solutions as $r=r^1,\ldots,r^N$. For every $i$ with
+$\tp(s,r^i/M)\ne\tp(s,r/M)$ choose a formula over $M$ true of
+$(s,r)$ and false of $(s,r^i)$. Conjoin these formulas with $\xi$
+to obtain $\eta(x,z)$. Its solutions at $s$ are exactly the $r^i$
+giving the same joint type as $r$. Thus for $c$ from $M$,
+\[
+ \psi(s,r,c)\quad\Longleftrightarrow\quad
+ \exists z\,(\eta(s,z)\wedge\psi(s,z,c)).
+\]
+The right side has definable trace by the definition of
+$\tp(s/M)$. In the field case, clear denominators in a nonzero
+polynomial for each $r_j$ over $k(s)$. Require the polynomial in
+the corresponding variable to vanish and at least one of its
+coefficients to be nonzero. The conjunction has finite fiber at
+$s$.
+\end{proof}
+
+Definability of $d$-types implies definability of types of tuples
+of length at most $d$ by padding with zeros and taking projections.
+Lemma~\ref{lem:finite-fiber} then gives the same conclusion for
+any finite tuple generating an extension of transcendence degree
+at most $d$ inside an elementary extension of $k$. One takes a
+transcendence basis among its coordinates.
+
+\subsection{The nontrivial valuation}
+
+\begin{thm}[Equality of the two images]\label{thm:dimension}
+Assume that $\Gamma\ne\{0\}$. Then
+\[
+ \Img\Theta_K=\Img\Xi_K
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ d=0,\ \text{or}\\
+ K\text{ is maximally complete and }k
+       \text{ has definable }d\text{-types}.
+ \end{cases}
+\]
+When $d\geq1$, each failure of the second alternative gives a point
+in $\Img\Xi_K\setminus\Img\Theta_K$ obtained from a point over an
+elementary extension of $K$ with value group $\Gamma$.
+\end{thm}
+
+\begin{proof}
+If $X(K)$ is finite, the sentence listing its points transfers to
+every elementary extension, with the empty case expressed by
+nonexistence. All types on $X$ over $K$ are then realized by
+rational points. Their realized global types are definable and
+orthogonal, proving equality.
+
+Suppose next that $K$ is maximally complete and $k$ has definable
+$d$-types. Let $\phi=\Xi_K(\tp(b/K))$. By elementarity $b$ belongs
+to $Z$ over the extension field. Its locus over $K$ is an integral
+closed subvariety of $Z$, so $\trdeg_K K(b)\leq d$. By
+Lemma~\ref{lem:independence} the residue field of $K(b)$ has
+transcendence degree at most $d$. For any finite tuple $r$ in this
+residue field take a transcendence basis $s$ of $k(r)/k$ among the
+coordinates of $r$. Its length is at most $d$. Padding and
+Lemma~\ref{lem:finite-fiber} give definability of $\tp(s,r/k)$,
+hence of $\tp(r/k)$. The inclusion of this residue field into the
+residue field of the elementary extension realizes the pair by
+Proposition~\ref{prop:ordinary-lift}. Thus the residue type of
+$\phi$ is definable. Lemma~\ref{lem:immediate} and
+Proposition~\ref{prop:bases} give separatedness.
+Theorem~\ref{thm:definable-lift} proves the desired inclusion.
+
+For necessity let $d\geq1$ and use the chart of
+Lemma~\ref{lem:chart}. We construct a point for each possible
+failure.
+
+\medskip
+\noindent\textbf{Failure of maximal completeness.}
+Take a proper maximal immediate extension $\widehat K$ of $K$.
+It is henselian and elementary over $K$ by the results used in
+Section~\ref{sec:definability}. Choose $z\in\widehat K\setminus K$.
+For the chart in $\widehat K$ choose $t\in K^\times$ with
+$v(t)>2\alpha-w(z)$. The coordinates
+$(P_1+tz,P_2,\ldots,P_d)$ extend to $b\in X(\widehat K)$.
+The field $K(b)$ is immediate over $K$ and contains
+$z=(b_1-P_1)/t$. Hence it is a proper immediate extension.
+By Lemma~\ref{lem:immediate} it is not separated. The point
+$\Xi_K(\tp(b/K))$ has this valued function field by
+Proposition~\ref{prop:ordinary-lift}, so
+Theorem~\ref{thm:definable-lift} excludes it from $\Img\Theta_K$.
+
+\medskip
+\noindent\textbf{Failure of definability in dimension $d$.}
+Let $r$ realize a nondefinable $d$-type over $k$ in an elementary
+extension $k'$. Choose a transcendence basis $e=(e_1,\ldots,e_m)$
+of $k(r)/k$ among its coordinates. By
+Lemma~\ref{lem:finite-fiber}, $\tp(e/k)$ is not definable.
+The tuple is nonempty. An element algebraic over $k$ in $k'$ belongs
+to $k$, since a root of its irreducible polynomial in $k'$ gives
+a root in $k$ by elementarity. An algebraic tuple would therefore
+have realized, hence definable, type. We have $1\leq m\leq d$.
+
+Choose a henselian $L/K$ of value group $\Gamma$ with residue
+field $k'$ by Lemma~\ref{lem:extension}. Then $K\preceq L$.
+Lift the $e_i$ to units $u_i$ in $L$. By
+Lemma~\ref{lem:independence}, $F_0=K(u_1,\ldots,u_m)$ has value
+group $\Gamma$ and residue field $k(e)$. Its henselization $E$
+inside $L$ is immediate over $F_0$. Apply Lemma~\ref{lem:chart}
+in $E$, and choose $t\in K^\times$ with $v(t)>2\alpha$.
+The coordinates
+\[
+ (P_1+tu_1,\ldots,P_m+tu_m,P_{m+1},\ldots,P_d)
+\]
+extend to $b\in X(E)\subseteq X(L)$. The field $K(b)$ has value
+group $\Gamma$, and its residue field contains each
+$e_i=\res_L((b_i-P_i)/t)$. Thus the realizing inclusion supplied
+by Proposition~\ref{prop:ordinary-lift} contains a tuple of
+nondefinable type. Lemma~\ref{lem:residue-type} and
+Theorem~\ref{thm:definable-lift} show that
+$\Xi_K(\tp(b/K))\notin\Img\Theta_K$.
+
+Both constructions give points in $\Img\Xi_K$, proving necessity.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:nontrivial}
+and Corollary~\ref{cor:affine}]
+The inclusion $\Img\Theta_K\subseteq\Img\Xi_K$ shows that
+surjectivity of $\Theta_K$ is equivalent to surjectivity of
+$\Xi_K$ and equality of the two images. Combine
+Theorem~\ref{thm:dimension} with the ordinary classification of
+Section~\ref{sec:ordinary}. The characterization of
+\textup{(C2)} by $d_0$ is Proposition~\ref{prop:threshold}.
+For affine space the rational closure has dimension $d$ and the
+two finite-list conditions are automatic, as proved in
+Corollary~\ref{cor:affine} for $\Xi_K$.
+\end{proof}
+
+In particular, if $X(K)$ is infinite and $K$ is not spherically
+complete, the first construction in Theorem~\ref{thm:dimension}
+gives a missing definable lift. If a complete $1$-type over $k$
+is not definable, the second construction uses a single residue
+unit. Both conclusions concern points which lift to ordinary types.
+
+\subsection{Definability for the trivial valuation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:trivial}]
+Every elementary extension has trivial valuation, so every complete
+type on $X$ over $K$ is weakly orthogonal to the value group.
+The group sort with infinity consists of the two named elements
+$0,\infty$. We explain the reduction of definability to the field
+language.
+
+For a formula with free value variables, fix an assignment of
+$0,\infty$ to these variables. A value term built from valuations
+of field terms, group operations and the two constants is then
+determined by which field terms vanish. Consequently comparisons
+of such terms are Boolean combinations of polynomial equations.
+Field atoms are already in $\LM$. Boolean operations commute with
+the translation, and a quantified group variable is eliminated by
+a disjunction over its two values for an existential quantifier
+and a conjunction for a universal quantifier. Field quantifiers
+are retained. Induction on formulas proves the reduction, and the
+finitely many assignments to free group parameters give definable
+traces exactly when the corresponding field formulas do.
+
+By quantifier elimination after naming the residue constants, it
+therefore suffices to know the polynomial equations and predicates
+$P_n(f)$ over $k$. For $q=\tp(b/K)$ these are determined by
+$\phi=\Xi_K(q)$, since
+\[
+ f(b)=0\ \Longleftrightarrow\ \phi(f)=0,\qquad
+ P_n(f(b))\ \Longleftrightarrow\
+                  \phi(f)_n\in\{0,[1]_n\}.
+\]
+The second equivalence uses injectivity of $e_n$ and its preservation
+of the two indicated classes. Thus $\Xi_K$ is injective.
+
+Every definable pushforward of a global type to a finite power of
+the group sort is realized, since that power is a finite set of
+named elements. The global definable extension constructed in the
+proof of Theorem~\ref{thm:definable-lift} therefore belongs to
+$\hX$ for every definable type on $X$ over $K$. Conversely,
+restriction of a global $K$-definable type is definable by the
+same defining formulas. This proves the asserted description of
+$\Img\Theta_K$. Injectivity of $\Xi_K$ gives the criterion in
+terms of all complete types on $X$. The power predicates are
+ring-definable, so the ring and Macintyre formulations agree.
+
+It remains to express this criterion by \eqref{eq:coefficients}.
+For $\phi=\Xi_K(q)$ the set $D(\phi,n,h)$ is the trace in $q$ of
+the formula $P_n(\sum_i y_i h_i(x))$. Hence it is definable if
+$q$ is definable. Conversely suppose the sets
+\eqref{eq:coefficients} are definable. For a polynomial
+$f(x,y)=\sum_\mu a_\mu(y)x^\mu$, the trace of $P_n(f(x,y))$ is
+the inverse image of $D(\phi,n,(x^\mu)_\mu)$ under the polynomial
+map $c\mapsto(a_\mu(c))_\mu$. The trace of $f(x,y)=0$ is the
+inverse image under the same map of the $k$-linear subspace
+\[
+ \left\{a\in k^m\ \middle|\ \sum_\mu a_\mu b^\mu=0\right\}.
+\]
+Every such subspace of a finite-dimensional $k$-space is cut out
+by finitely many linear equations over $k$. Thus both sorts of
+atoms have definable traces. Relative to the two possible group
+values, Boolean combinations and quantifier elimination give
+definability of $q$. Under surjectivity of $\Xi_K$ this argument
+applies to every $\phi$. In the description by $(V,\chi)$, the
+condition \eqref{eq:coefficients} reads
+$\chi(\sum_i a_i h_i(\bar x))_n\in\{0,[1]_n\}$, as claimed.
+\end{proof}
+
+The use of a nonzero element of positive value in
+\eqref{eq:ruled-recovery} explains why the proof of the ruled-field
+condition does not apply to a trivially valued field. For two
+classes of residue fields, a separate local argument still detects
+nondefinable $1$-types on every variety with infinitely many rational
+points.
+
+\begin{prop}[A one-dimensional definability obstruction]
+\label{prop:one-type}
+Assume that $X(K)$ is infinite. If $K$ is not spherically complete,
+then $\Img\Theta_K$ is a proper subset of $\Img\Xi_K$.
+The same conclusion holds if some complete $1$-type over $k$ is
+not definable and either
+\begin{enumerate}
+\item $\Gamma\ne\{0\}$, or
+\item $\Gamma=\{0\}$ and $k$ is real closed or elementarily
+equivalent to $\bbQ_p$ in the ring language.
+\end{enumerate}
+In each case a witness is of the form $\Xi_K(\tp(b/K))$ with
+$b\in X(L)$, $K\preceq L$ and $vL=\Gamma$.
+\end{prop}
+
+\begin{proof}
+For the nontrivial valuation the assertions follow from the two
+constructions of Theorem~\ref{thm:dimension}. For the trivial
+valuation every closed ball is the whole field, so only the second
+definability case remains.
+
+Let $K=k$ and let $z$ realize a nondefinable $1$-type in a ring
+elementary extension $L$. Give $L$ the trivial valuation. Then
+$K\preceq L$ in $\LG$ by the reduction in the proof of
+Theorem~\ref{thm:trivial}. Use the equations, point $P$ and
+polynomial $h$ from Lemma~\ref{lem:chart}.
+
+For real closed $K$, the classical implicit function theorem over
+$\bbR$ \cite[Theorem~9.28]{Rud76}, together with continuity of $h$,
+gives a neighborhood of the first $d$ coordinates of $P$ on which
+the equations admit solutions with $h\ne0$. For fixed numbers of
+variables and bounds
+on the degrees, the assertion that such a neighborhood exists at
+every zero with the specified nonzero determinant and $h(P)\ne0$
+is a first-order ordered-field sentence in the polynomial
+coefficients and the point. Completeness of the theory of real
+closed fields \cite[Corollary~3.3.16]{Mar02} gives the assertion
+in $K$. Choose the resulting $\epsilon>0$ in $K$. The chart
+condition with this $\epsilon$
+transfers to $L$. The $K$-definable strictly increasing map
+$\sigma(x)=P_1+\epsilon x/(1+|x|)$ takes $L$ into the prescribed
+interval.
+
+The field $\bbQ_p$ is henselian because its valuation ring
+$\bbZ_p$ is complete local \cite[Tag~04GM]{Stacks}.
+For $K\equiv\bbQ_p$, an auxiliary $p$-adic valuation ring is
+definable by $\exists y\,(y^2=1+px^2)$ for odd $p$, and by
+$\exists y\,(y^3=1+2x^3)$ for $p=2$. In $\bbQ_p$ an integral $x$
+gives a simple residual root $1$ in the corresponding polynomial.
+For negative valuation the valuation of the right side is
+$1+2v_p(x)$ or $1+3v_2(x)$, respectively, and cannot be the
+valuation of the indicated power. Thus the formulas define the
+valuation ring, and elementary equivalence gives a nontrivial
+henselian valuation in $K$. Apply \cite[Theorem~2.4]{Ng23} to the
+system including $sh-1$ in this valuation. Choose $a_0\in K^\times$
+of the resulting value $\alpha_0$. The chart condition with
+$v_p(c_i-P_i)>2v_p(a_0)$ is first-order over $K$ and transfers to
+$L$. Put $t=pa_0^2$. If $v_p(z)\geq0$ use
+$\sigma(x)=P_1+tx$ on $L$. If $v_p(z)<0$ use
+$\sigma(x)=P_1+t/x$ on $L^\times$. Each map is injective on its
+chosen domain, and $v_p(\sigma(z)-P_1)\geq v_p(t)>2\alpha_0$.
+
+In both cases $(\sigma(z),P_2,\ldots,P_d)$ extends to some
+$b\in X(L)$. If $\tp(b_1/K)$ were definable, then for every ring
+formula $\psi(x,y)$ the trace at $b_1$ of
+$\exists x\,(\sigma(x)=u\wedge\psi(x,y))$, with the domain of
+$\sigma$ included, would define the trace of $\psi(z,y)$.
+Injectivity of $\sigma$ gives this equivalence for all parameters
+from $K$. This contradicts the choice of $z$.
+Thus $\tp(b/K)$ is not definable. Theorem~\ref{thm:trivial} shows
+that $\Xi_K(\tp(b/K))$ is the required witness.
+\end{proof}
+
+\subsection{The simultaneous criterion}
+
+The preceding arguments also characterize surjectivity on all
+affine varieties, including for the trivial valuation.
+
+\begin{cor}[The definable comparison on all affine varieties]
+\label{cor:all-definable}
+The map $\Theta_K$ is surjective for every affine $K$-variety if
+and only if all three conditions hold.
+\begin{enumerate}
+\item $K$ is maximally complete.
+\item Every pair $(L,\chi)$ over $k$ is realizable, equivalently
+$\Xi_K$ is surjective for every affine $K$-variety.
+\item Every complete type of a finite tuple over $k$ in the ring
+language is definable over $k$.
+\end{enumerate}
+If $K$ is not maximally complete, there is a point of
+$\bbA^1(H(K))$ in $\Img\Xi_K\setminus\Img\Theta_K$.
+
+In particular, for maximally complete $K$ whose residue field is
+algebraically closed, real closed or $p$-adically closed of $p$-rank
+one, the third condition suffices.
+\end{cor}
+
+\begin{proof}
+Sufficiency follows from Lemma~\ref{lem:immediate},
+Corollary~\ref{cor:spherical} and
+Proposition~\ref{prop:all-ordinary}.
+
+For necessity, suppose $K$ has a proper immediate extension $M$
+and take $x\in M\setminus K$. The element $x$ is transcendental,
+since a finite immediate extension of $K$ has degree one by
+\eqref{eq:ostrowski}. Give $K(x)$ the restricted valuation.
+The composite $K[T_0]\to K(x)\xrightarrow{\psi^{\iota_k}}H(K)$,
+where $T_0\mapsto x$, has zero kernel, value group $\Gamma$ and
+residue pair $(k,\iota_k)$. This pair is realized by the identity,
+whereas $K(x)/K$ is not separated by Lemma~\ref{lem:immediate}.
+Proposition~\ref{prop:ordinary-lift} and
+Theorem~\ref{thm:definable-lift} give the asserted point of the
+affine line. Universal surjectivity of $\Theta_K$ therefore
+implies maximal completeness. It implies universal surjectivity
+of $\Xi_K$ by inclusion of images, giving the second condition.
+
+Let $r$ be any finite tuple in $k'\succeq k$ and set $L=k(r)$.
+The bijections $G_n(k)\to G_n(k')$ described before
+Definition~\ref{defn:xi} preserve and reflect addition and commute
+with reduction. Pulling back $[a]_n$ for $a\in L$ along these
+bijections defines a label map $\chi$ on $L$ realized by its
+inclusion into $k'$. The construction in the proof of
+Proposition~\ref{prop:all-ordinary} gives an affine variety and a
+point with precisely the residue data $(L,\chi)$. Surjectivity of
+$\Theta_K$ and Theorem~\ref{thm:definable-lift}, applied to this
+realization using Lemma~\ref{lem:residue-type}, give definability
+of $\tp(r/k)$. This proves the third condition.
+
+The last assertion follows from
+Proposition~\ref{prop:all-ordinary}. It extends the surjectivity
+conclusion of \cite[Corollary~5.17]{CKVY26} under the stated
+residue-field hypotheses.
+\end{proof}
+
+\begin{example}\label{example:henselization}
+Let $K=\bbC(t)^h$ for the $t$-adic valuation. It has value group
+$\bbZ$ and residue field $\bbC$. The value map identifies the
+quotient of $\RV_K^\times$ by $n$th powers with $\bbZ/n\bbZ$,
+since $\bbC^\times$ is divisible. Since every $P_n$ holds
+identically on $\bbC$, quantifier elimination for algebraically
+closed fields \cite[Theorem~3.2.2]{Mar02} makes $K$ a bounded
+Macintyre field. Proposition~\ref{prop:all-ordinary} gives
+surjectivity of $\Xi_K$ on all affine varieties.
+
+The complete discretely valued field $\bbC((t))$ is henselian by
+\cite[Tag~04GM]{Stacks} applied to $\bbC[[t]]$, so it contains
+$K$ over $\bbC(t)$ by the universal property of henselization.
+This extension is immediate and proper. To see
+properness, put $f=\sum_{j\geq0}t^j/j!$. If its monic minimal
+polynomial over $\bbC(t)$ were
+$P(Y)=Y^m+\sum_{i<m}a_iY^i$, differentiate $P(f)=0$ using $f'=f$
+and subtract $mP(f)=0$. This gives
+$\sum_{i<m}(a_i'+(i-m)a_i)f^i=0$.
+Minimality forces $a_i'=(m-i)a_i$ for every $i<m$. Since
+$a_0\ne0$, we get $a_0'/a_0=m$. Factoring the rational function
+$a_0$ over $\bbC$ expresses its logarithmic derivative as a sum
+of terms $m_j/(t-\alpha_j)$, which vanishes at infinity and cannot
+be a nonzero constant. Thus $f$ is transcendental over $\bbC(t)$
+and does not belong to its algebraic henselization.
+Corollary~\ref{cor:all-definable} gives failure of surjectivity of
+$\Theta_K$ on $\bbA^1$.
+\end{example}
+
+\begin{thebibliography}{99}
+
+\bibitem[AM69]{AM69}
+M.~F. Atiyah and I.~G. Macdonald,
+\emph{Introduction to Commutative Algebra},
+Addison-Wesley, 1969.
+
+\bibitem[BGM23]{BGM23}
+K.~J. Becher, P.~Gupta and S.~C. Mishra,
+\href{https://doi.org/10.1016/j.jpaa.2023.107492}{\emph{A ruled
+residue theorem for function fields of elliptic curves}},
+J. Pure Appl. Algebra \textbf{228} (2024), no.~3, 107492.
+\arxivref{2303.02100v2} (2023).
+
+\bibitem[BK18]{BK18}
+J.~Byszewski and E.~Krawczyk,
+\href{https://doi.org/10.1016/j.jcta.2021.105402}{\emph{Rado's
+theorem for rings and modules}},
+J. Combin. Theory Ser. A \textbf{180} (2021), 105402.
+\arxivref{1804.05341v2} (first submitted 2018).
+
+\bibitem[CKVY26]{CKVY26}
+P.~Cubides Kovacsics, M.~Vicar\'{\i}a and J.~Ye,
+\emph{Analytification and tropicalization via hyperfields and
+definable types},
+\arxivref{2610.30762v2}, 2026.
+
+\bibitem[EP05]{EP05}
+A.~J. Engler and A.~Prestel,
+\href{https://doi.org/10.1007/3-540-30035-X}{\emph{Valued Fields}},
+Springer Monographs in Mathematics, Springer, Berlin, 2005.
+
+\bibitem[Kuh14]{Kuh14}
+F.-V. Kuhlmann,
+\href{https://doi.org/10.1515/crelle-2014-0029}{\emph{The algebra
+and model theory of tame valued fields}},
+J. Reine Angew. Math. \textbf{719} (2016), 1--43.
+References to numbered results and equations follow
+\arxivref{1304.0194v2} (2014).
+
+\bibitem[Mar02]{Mar02}
+D.~Marker,
+\href{https://doi.org/10.1007/b98860}{\emph{Model Theory: An Introduction}},
+Graduate Texts in Mathematics, vol.~217,
+Springer, New York, 2002.
+
+\bibitem[Mat86]{Mat86}
+H.~Matsumura,
+\emph{Commutative Ring Theory}, translated by M.~Reid,
+Cambridge Studies in Advanced Mathematics, vol.~8,
+Cambridge University Press, 1986, corrected paperback edition 1989.
+
+\bibitem[Ng23]{Ng23}
+G.~Ng,
+\emph{Differentially Henselian Fields},
+\arxivref{2312.07456v3}, 2023, revised 2025.
+
+\bibitem[Ohm83]{Ohm83}
+J.~Ohm,
+\href{https://doi.org/10.2307/2045053}{\emph{The ruled residue
+theorem for simple transcendental extensions of valued fields}},
+Proc. Amer. Math. Soc. \textbf{89} (1983), 16--18.
+
+\bibitem[Rud76]{Rud76}
+W.~Rudin,
+\emph{Principles of Mathematical Analysis},
+3rd ed., International Series in Pure and Applied Mathematics,
+McGraw-Hill, 1976.
+
+\bibitem[Stacks]{Stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/}{\emph{The Stacks Project}},
+2027,
+\href{https://stacks.math.columbia.edu/tag/00P0}{Tag~00P0},
+\href{https://stacks.math.columbia.edu/tag/00NQ}{Tag~00NQ},
+\href{https://stacks.math.columbia.edu/tag/020I}{Tag~020I},
+\href{https://stacks.math.columbia.edu/tag/056S}{Tag~056S},
+\href{https://stacks.math.columbia.edu/tag/056V}{Tag~056V},
+\href{https://stacks.math.columbia.edu/tag/00NP}{Tag~00NP},
+\href{https://stacks.math.columbia.edu/tag/00FN}{Tag~00FN},
+\href{https://stacks.math.columbia.edu/tag/00FR}{Tag~00FR},
+\href{https://stacks.math.columbia.edu/tag/030N}{Tag~030N},
+\href{https://stacks.math.columbia.edu/tag/04GM}{Tag~04GM}.
+
+\end{thebibliography}
+
+\end{document}

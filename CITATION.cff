@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: Unlimited Rice Pudding
+type: dataset
+# Replace the placeholder name and ORCID in both author lists before publication.
+authors:
+  - family-names: Grzegorz
+    given-names: Jagiella
+    orcid: "https://orcid.org/0000-0002-5504-5260"
+message: >-
+  Use the preferred citation below for the collection. For an individual paper,
+  include its title, ModNet number, long or short version, and the
+  release or commit you consulted.
+abstract: >-
+  Seven pairs of mathematical manuscripts from the Danus project,
+  with a related audit of open questions and AI disclosures in ModNet preprints.
+license: CC-BY-4.0
+preferred-citation:
+  type: report
+  title: Unlimited Rice Pudding
+  authors:
+    - family-names: Grzegorz
+      given-names: Jagiella
+      orcid: "https://orcid.org/0000-0002-5504-5260"

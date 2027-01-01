@@ -1,0 +1,1439 @@
+\documentclass{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ncl}[1]{\left\langle\!\left\langle #1\right\rangle\!\right\rangle}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Cay}{Cay}
+\DeclareMathOperator{\Core}{core}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Lk}{Lk}
+\DeclareMathOperator{\ord}{ord}
+
+\definecolor{editcolor}{RGB}{26,83,133}
+\definecolor{notecolor}{RGB}{140,52,34}
+\definecolor{todocolor}{RGB}{110,70,128}
+\newcommand{\edit}[1]{\textcolor{editcolor}{#1}}
+\newcommand{\note}[1]{\textcolor{notecolor}{#1}}
+\newcommand{\todo}[1]{\textcolor{todocolor}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{recalled}[thm]{Recalled Result}
+\newtheorem*{restatedthreshold}{Theorem~\ref{thm:threshold}}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{setup}[thm]{Setup}
+
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+
+\newcommand{\ThresholdStatement}{%
+  Let $H$ be Hall's universal countable locally finite group. For each
+  integer $m\geq 2$, put $H_m=\{g\in H\mid \ord(g)=m\}$ and let
+  $\Cay(H,H_m)$ be the graph on $H$ in which $a$ and $b$ are adjacent if
+  and only if $\ord(a^{-1}b)=m$. Then $\Cay(H,H_4)$ is not isomorphic
+  to the countable random graph.
+
+  More precisely, let $F=A_5\times A_5\times A_5$. Choose
+  $a,a',b,b',c\in A_5\setminus\{1\}$ with $a\neq a'$ and $b\neq b'$, and put
+  \[
+    X=\{(a,b,c),(a',b,c),(a,b',c)\}\subseteq F.
+  \]
+  There is no finite group $E\geq F$ with an element $x\in E$ such that
+  \[
+    \ord(fx)=4 \quad (f\in F\setminus X),
+    \qquad
+    \ord(fx)\neq 4 \quad (f\in X).
+  \]
+  Consequently, the least $m\geq 2$ for which $\Cay(H,H_m)$ is isomorphic
+  to the countable random graph is $5$.%
+}
+
+\title{The least order for a random Cayley graph on Hall's group}
+\author{}
+\address{}
+\subjclass[2020]{Primary 20F50, 05C25. Secondary 20F67.}
+\keywords{Hall's universal group, random graph, Cayley graph, complexes of groups, residual finiteness}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the Cayley graph of Hall's universal locally finite group
+with connection set the elements of a fixed exact order is the countable
+random graph precisely for orders at least five. For those orders, we
+realize every prescribed adjacency pattern over a finite group in a
+finite overgroup by using the residual finiteness of a polygonal group.
+At order four, three prescribed nonadjacencies in a direct product of
+three alternating groups force a fourth.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+\medskip
+\noindent\textbf{The graph extension property.}
+The countable random graph is characterized by the possibility of
+prescribing the neighbours of a new vertex on any finite set
+\cite{Cam97}. In Hall's universal locally finite group, every finite
+set is contained in a finite subgroup, and finite overgroups of that
+subgroup embed over it \cite[Theorem~2.1 and Corollary~2.2]{SS26}.
+For a Cayley graph with connection set given by an exact order, these
+properties make the graph extension problem a problem about orders in
+finite groups.
+
+\medskip
+\noindent\textbf{The least order.}
+The exact-order Cayley graph is random for every order at least seven
+by \cite[Theorems~3.7 and~3.8]{SS26}. Orders two and three fail
+\cite[Facts~3.5 and~3.6]{SS26}. The following theorem determines the
+threshold and gives an explicit obstruction at order four.
+
+\begin{thm}[Order four and the least random order]\label{thm:threshold}
+\ThresholdStatement
+\end{thm}
+
+The positive finite extension in Theorem~\ref{thm:positive} holds for
+every $m\geq 5$. Thus, among the graphs in
+Theorem~\ref{thm:threshold}, the countable random graph occurs exactly
+when $m\geq 5$. At order four the obstruction prescribes the relations
+of a new vertex to the entire finite subgroup $F$.
+
+\medskip
+\noindent\textbf{Method.}
+The positive argument uses complexes of groups and their developments
+\cite[Chapter~III.C]{BH99}\cite[Section~1]{Ess09} together with virtual
+specialness for cubulated hyperbolic groups \cite{Agol13,HW08}.
+Proposition~\ref{prop:polygon} constructs the development and gives
+an axis for each word corresponding to a nonedge.
+Proposition~\ref{prop:residual} uses a right-angled hyperbolic metric
+and a unit square subdivision to obtain residual finiteness.
+Theorem~\ref{thm:positive} passes to a finite quotient while retaining
+the exact orders through a cyclic projection.
+
+The order-four argument uses the Thompson--Wielandt theorem for
+local permutation groups \cite[Corollary~2.3]{Gar73} and its
+semiprimitive extension \cite[Corollary~3]{Spi11}.
+Lemma~\ref{lem:pairs} applies it to a coset graph to prove pair
+generation for $A_5$. For the three coordinate factors in
+Theorem~\ref{thm:threshold}, this generation forces the conjugates of
+distinct factors to commute.
+
+Section~\ref{sec:preliminaries} records the graph and curvature inputs.
+Section~\ref{sec:polygon} constructs the polygonal development, and
+Section~\ref{sec:residual} proves residual finiteness.
+Section~\ref{sec:positive} proves the positive finite extension.
+Section~\ref{sec:pairs} establishes pair generation, and
+Section~\ref{sec:threshold} uses it to prove Theorem~\ref{thm:threshold}.
+
+\subsection*{Acknowledgements}
+
+\begin{rem}\label{rem:disclosure}
+The main result of this paper was obtained with the assistance of the
+Danus system, an automated proof-search and verification system.
+\end{rem}
+
+\section{Preliminaries}\label{sec:preliminaries}
+
+We use the graph extension property as in \cite{Cam97} and the
+terminology of polyhedral complexes and developments from
+\cite{BH99,Ess09}.
+
+\subsection{Graph and group extensions}
+
+\begin{defn}[The graph extension property]\label{defn:extension}
+A simple graph has the extension property if, for every pair of
+disjoint finite sets $A$ and $B$ of vertices, there is a vertex
+$z\notin A\cup B$ adjacent to every vertex of $A$ and to no vertex of
+$B$.
+\end{defn}
+
+For the characterization in \cite{Cam97}, take the binary model of
+the Rado graph on the nonnegative integers. For $r<s$, join $r$ to $s$
+when the bit of $s$ at position $r$ is $1$, with the units bit at
+position $0$. If $k$ exceeds every member of $A\cup B$, the vertex
+$2^k+\sum_{a\in A}2^a$ lies above all those members and has the
+required bits. Conversely, let two countably infinite graphs satisfy
+Definition~\ref{defn:extension} and enumerate their vertices. Starting
+with the empty partial isomorphism, add the first unused vertex of the
+first graph to the domain. Partition the current range according to
+the new vertex's adjacencies to the corresponding domain vertices.
+The extension property in the second graph supplies a vertex outside
+the range with that adjacency pattern. At the next stage add the first
+unused vertex of the second graph to the range by applying the same
+argument to the inverse partial isomorphism. Alternating these
+extensions gives a bijection which preserves adjacency and
+nonadjacency. Hence a countably infinite graph is isomorphic to the
+Rado graph if and only if it satisfies Definition~\ref{defn:extension}.
+
+\begin{setup}[Hall's group]\label{setup:hall}
+Let $H$ be Hall's universal countable locally finite group
+\cite{Hall59}. Thus finitely generated subgroups of $H$ are finite,
+and every finite group embeds in $H$. If $F\leq E$ are finite groups,
+every embedding $F\to H$ extends to an embedding $E\to H$
+\cite[Theorem~2.1 and Corollary~2.2]{SS26}.
+\end{setup}
+
+We write $C_m$ for a cyclic group of order $m$. For a subset $R$ of a
+group, $\ncl{R}$ denotes its normal closure in that group.
+
+\subsection{Developments and cubical groups}
+
+\begin{recalled}[Developability criterion
+  {\cite[III.C.4.17--4.18]{BH99}} {\cite[Theorem~1.10 and Proposition~1.12]{Ess09}}]
+\label{res:developability}
+Let a complex of groups be carried by a piecewise Euclidean
+polyhedral complex with finitely many shapes. If the geometric links
+in its local developments are $\mathrm{CAT}(1)$, the complex of groups
+is nonpositively curved and developable. Its local groups then inject
+into its fundamental group.
+The fundamental group acts on the simply connected development
+\cite[III.C.2.13 and III.C.3.13]{BH99} \cite[Proposition~1.4 and its construction]{Ess09}.
+\end{recalled}
+
+\begin{recalled}[The polyhedral link condition
+  {\cite[I.7.50, II.4.1(2), and II.5.2--5.6]{BH99}}]
+\label{res:links}
+A connected $M_\kappa$-polyhedral complex with finitely many shapes is
+complete and geodesic. It is locally $\mathrm{CAT}(\kappa)$ when its
+geometric links are $\mathrm{CAT}(1)$. For a finite metric graph, this
+link condition is equivalent to the absence of an injective loop of
+length less than $2\pi$. If the complex is also simply connected and
+$\kappa\leq 0$, it is $\mathrm{CAT}(\kappa)$.
+\end{recalled}
+
+\begin{recalled}[Virtual specialness
+  {\cite[Theorem~1.1, Remark~1.2, and Section~8]{Agol13}}]
+\label{res:virtual-special}
+Let a word-hyperbolic group act properly and cocompactly by cubical
+automorphisms on a $\mathrm{CAT}(0)$ cube complex. It has a finite-index
+subgroup acting freely with compact special quotient.
+\end{recalled}
+
+\begin{recalled}[The right-angled Artin embedding criterion
+  {\cite[Theorem~1.1 and Section~4, Theorem~4.2]{HW08}}]
+\label{res:artin}
+Let $B$ be a compact connected nonpositively curved cube complex.
+If $B$ is A-special, it admits a local isometry to the standard cube
+complex of a finitely generated right-angled Artin group. The induced
+map on fundamental groups is injective.
+\end{recalled}
+
+\section{The polygonal development}\label{sec:polygon}
+
+A complex of groups realizes the cyclic product relations in
+$\Gamma_m(F,W)$. The links of its development also detect the cyclic
+products omitted from the presentation.
+
+\begin{defn}[Cyclic product presentation]\label{defn:cyclic-products}
+Let $m\geq 4$ be an integer, let $F$ be a finite group, and let
+$W\subseteq F$ with $1\in W$. For $i\in\ZZ/m\ZZ$, let $F^{(i)}$ be a
+copy of $F$, with isomorphism $f\mapsto f^{(i)}$. Define
+\[
+  \Gamma_m(F,W)=
+  \bigl(F^{(0)}*\cdots*F^{(m-1)}\bigr)/
+  \ncl{w^{(0)}w^{(1)}\cdots w^{(m-1)}\mid w\in W}.
+\]
+For $f\in F$, denote the image of $f^{(0)}f^{(1)}\cdots f^{(m-1)}$
+in $\Gamma_m(F,W)$ by $P(f)$.
+\end{defn}
+
+\begin{prop}[The development and the omitted cyclic products]
+\label{prop:polygon}
+Let $m\geq 4$, $F$, $W$ and $P(f)$ be as in
+Definition~\ref{defn:cyclic-products}. Then the following hold.
+\begin{enumerate}
+\item[(a)] For each $i\in\ZZ/m\ZZ$, the homomorphism
+  $F\to\Gamma_m(F,W)$ given by $f\mapsto f^{(i)}$ is injective.
+\item[(b)] The group $\Gamma_m(F,W)$ acts by cellular automorphisms
+  on a simply connected, locally finite, two-dimensional polygonal
+  complex $X$. There are finitely many cell orbits and all cell
+  stabilizers are finite. Every two-cell is an $m$-gon with boundary
+  an embedded cycle of $m$ edges. Each edge lies in exactly $|W|$
+  two-cells. Every vertex link is a simple bipartite graph. In
+  particular, the links have no loops, no multiple edges and no cycles
+  of length less than four. When each two-cell is metrized as a regular
+  Euclidean $m$-gon of side length $1$, $X$ is a complete
+  $\mathrm{CAT}(0)$ space on which $\Gamma_m(F,W)$ acts properly
+  and cocompactly by isometries.
+\item[(c)] If $f\in F\setminus W$, then $P(f)$ has infinite order in
+  $\Gamma_m(F,W)$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Write $\Gamma=\Gamma_m(F,W)$ and read indices modulo $m$. The
+interior angle of a regular Euclidean $m$-gon is
+$\theta=(m-2)\pi/m\geq\pi/2$.
+
+\medskip
+\noindent\textbf{Step 1.}
+The vertex groups and the twists are carried by a finite complex
+of polygons. Give the complex $Y$ vertices $y_i$ and edges
+$\epsilon_i$ joining $y_i$ to $y_{i+1}$. For each $w\in W$ attach a
+regular Euclidean $m$-gon $D_w$ of side length $1$. Number its vertices
+$p_0,\ldots,p_{m-1}$ in cyclic order, map $p_i$ to $y_i$ and map its
+side $[p_i,p_{i+1}]$ isometrically onto $\epsilon_i$. The boundary
+$\epsilon_0\cdots\epsilon_{m-1}$ shared by all the polygons is an
+embedded cycle because its $m$ vertices are distinct. All cells
+embed and the identifications are isometries of faces. Thus $Y$ is an
+$M_0$-polyhedral complex with finitely many shapes
+\cite[I.7.37]{BH99}.
+
+The scwol $\cY$ associated to $Y$ has a vertex for each cell and an
+arrow from each cell to each proper face \cite[III.C.1]{BH99}.
+Its arrows are
+\[
+\begin{aligned}
+  \alpha_i&\colon\epsilon_i\to y_i, &
+  \beta_i&\colon\epsilon_i\to y_{i+1},\\
+  \delta_{w,i}&\colon D_w\to\epsilon_i, &
+  \gamma_{w,i}&\colon D_w\to y_i .
+\end{aligned}
+\]
+The two composable pairs with composite $\gamma_{w,i}$ are
+$(\alpha_i,\delta_{w,i})$ and $(\beta_{i-1},\delta_{w,i-1})$. These
+are all the composable pairs, and there are no composable triples.
+
+Define $\cG(\cY)$ by the local groups
+\[
+  G_{y_i}=F^{(i)},\qquad G_{\epsilon_i}=G_{D_w}=1.
+\]
+Every arrow map $\psi_a$ has trivial source group. For the twisting
+elements, set
+\[
+  g_{\alpha_i,\delta_{w,i}}=1,\qquad
+  g_{\beta_{i-1},\delta_{w,i-1}}=w^{(i)}\in F^{(i)}.
+\]
+For any composable pair $(a,b)$, both
+$\Ad(g_{a,b})\psi_{ab}$ and $\psi_a\psi_b$ have trivial source.
+Thus they agree. The cocycle axiom is vacuous because there are no
+composable triples. These data define a complex of groups
+\cite[III.C.2.1]{BH99}\cite[Definition~1.2]{Ess09}.
+
+\medskip
+\noindent\textbf{Step 2.}
+The fundamental group has the cyclic product presentation in
+Definition~\ref{defn:cyclic-products}. The maximal-tree presentation
+\cite[III.C.3.7]{BH99}\cite[Definition~1.3]{Ess09}
+uses the local groups and one generator $k_a$ for each arrow $a$.
+It imposes the relations in the local groups, the relations
+$k_ak_b=g_{a,b}k_{ab}$ for composable pairs, and $k_a=1$ for arrows
+in the tree. The relations $\psi_a(g)=k_agk_a^{-1}$ are vacuous here
+because the source group of every arrow is trivial. Take
+\[
+ T=\{\alpha_i\mid i\in\ZZ/m\ZZ\}
+   \cup\{\beta_i\mid 0\leq i\leq m-2\}
+   \cup\{\delta_{w,0}\mid w\in W\}.
+\]
+The $\alpha_i$ and the indicated $\beta_i$ give a path containing all
+$y_i$ and all $\epsilon_i$, and each $D_w$ is attached to it by
+$\delta_{w,0}$. Thus $T$ is connected and has $2m+|W|-1$ edges on
+$2m+|W|$ vertices, so it is a maximal tree.
+
+The pair $(\alpha_i,\delta_{w,i})$ gives
+$k_{\delta_{w,i}}=k_{\gamma_{w,i}}$. For $1\leq i\leq m-1$ the
+pair $(\beta_{i-1},\delta_{w,i-1})$ gives
+$k_{\delta_{w,i-1}}=w^{(i)}k_{\delta_{w,i}}$. Since
+$k_{\delta_{w,0}}=1$, these relations give
+\[
+  k_{\delta_{w,i}}=k_{\gamma_{w,i}}=
+       \bigl(w^{(1)}\cdots w^{(i)}\bigr)^{-1}
+       \qquad (0\leq i\leq m-1),
+\]
+where the product for $i=0$ is empty. The remaining pair
+$(\beta_{m-1},\delta_{w,m-1})$ gives
+\[
+  k_{\beta_{m-1}}k_{\delta_{w,m-1}}
+      =w^{(0)}k_{\gamma_{w,0}}=w^{(0)}.
+\]
+Eliminating the solved generators by Tietze moves leaves the
+presentation
+\[
+  \left\langle F^{(0)},\ldots,F^{(m-1)},b
+     \,\middle|\,
+     b=w^{(0)}w^{(1)}\cdots w^{(m-1)}\ (w\in W)
+  \right\rangle ,
+  \qquad b=k_{\beta_{m-1}}.
+\]
+The relation for $w=1$ gives $b=1$. Eliminating $b$ identifies the
+fundamental group with $\Gamma$ and identifies the local map at
+$y_i$ with the natural map from $F^{(i)}$ to $\Gamma$.
+
+\medskip
+\noindent\textbf{Step 3.}
+The local developments have $\mathrm{CAT}(1)$ links. We use the
+lower and upper links of the scwol and the induced angular metric
+\cite[III.C.4.20--4.21]{BH99}\cite[Definitions~1.5--1.7]{Ess09}.
+The lower link at $y_i$ is empty. The upper link has vertices
+$(g,\alpha_i)$, $(g,\beta_{i-1})$ and $(g,\gamma_{w,i})$, with
+$g\in F^{(i)}$ and $w\in W$. The edge
+$(g,\alpha_i,\delta_{w,i})$ runs from $(g,\gamma_{w,i})$ to
+$(g,\alpha_i)$ because its twist is trivial. The edge
+$(g,\beta_{i-1},\delta_{w,i-1})$ runs from the same vertex to
+$(g(w^{(i)})^{-1},\beta_{i-1})$ because the terminal label is
+multiplied on the right by the inverse of its twist. In $D_w$ the
+segment from the corner to the centre bisects the angle $\theta$.
+Each of these two link edges therefore has length $\theta/2$.
+
+Suppressing the midpoints $(g,\gamma_{w,i})$ identifies the geometric
+link of the local development at $y_i$ with the graph $L_i$ having
+vertex set $F^{(i)}\times\{\alpha,\beta\}$ and an edge of length
+$\theta$ for each $(g,w)\in F^{(i)}\times W$, with endpoints
+\begin{equation}\label{eq:link-endpoints}
+     (g,\alpha),\qquad \bigl(g(w^{(i)})^{-1},\beta\bigr).
+\end{equation}
+The two parts of this graph are distinguished by $\alpha$ and
+$\beta$, so there are no loops. Equality of the $\alpha$ endpoints of
+two edges gives $g=g'$. Equality of the $\beta$ endpoints then gives
+$w=w'$. Hence there are no multiple edges. Every injective loop has
+at least four edges and length at least $4\theta\geq 2\pi$.
+
+At $\epsilon_i$ the lower link consists of $\alpha_i$ and $\beta_i$,
+and the upper link consists of the $\delta_{w,i}$ for $w\in W$.
+Neither has edges. The geometric link of the edge barycentre has
+the two directions $u_+,u_-$ along $\epsilon_i$ and one perpendicular
+direction $c_w$ into each $D_w$. Its edges join each $u_\pm$ to each
+$c_w$ and have length $\pi/2$. Every injective loop therefore has
+length at least $2\pi$. At the centre of $D_w$, the geometric link is
+a circle of length $2\pi$.
+
+By Recalled Result~\ref{res:links} each of these geometric links is
+$\mathrm{CAT}(1)$. Recalled Result~\ref{res:developability} gives
+developability and injectivity of the canonical maps from the local
+groups. This proves~(a).
+
+\medskip
+\noindent\textbf{Step 4.}
+The simply connected development gives the polygonal complex in~(b).
+By the universal development construction
+\cite[III.C.2.13 and III.C.3]{BH99}\cite[Proposition~1.4 and its construction]{Ess09},
+the scwol $\cX$ is simply connected and $\Gamma$ acts on its labels
+by left multiplication. Its vertices are $(gF^{(i)},y_i)$,
+$(g,\epsilon_i)$ and $(g,D_w)$ for $g\in\Gamma$. Since all the source
+groups of arrows are trivial, an arrow $(g,a)$ with source
+$(g,i(a))$ has target $(gk_a^{-1}G_{t(a)},t(a))$, where $i(a)$ and
+$t(a)$ are the initial and terminal vertices of $a$ in $\cY$.
+Write $d_{w,i}=w^{(1)}\cdots w^{(i)}$ for $0\leq i\leq m-1$, with
+$d_{w,0}=1$. The arrows are
+\[
+\begin{aligned}
+ (g,\alpha_i)&\colon(g,\epsilon_i)\to(gF^{(i)},y_i),\\
+ (g,\beta_i)&\colon(g,\epsilon_i)\to(gF^{(i+1)},y_{i+1}),\\
+ (g,\delta_{w,i})&\colon(g,D_w)\to(gd_{w,i},\epsilon_i),\\
+ (g,\gamma_{w,i})&\colon(g,D_w)\to(gd_{w,i}F^{(i)},y_i).
+\end{aligned}
+\]
+Here $k_{\beta_i}=1$ for $0\leq i\leq m-2$ by the choice of tree,
+and $k_{\beta_{m-1}}=b=1$ by the relation for $w=1$.
+
+It follows that $|\cX|$ is the barycentric subdivision of the
+polygonal complex $X$ with vertices $(gF^{(i)},y_i)$. Each edge
+$(g,\epsilon_i)$ joins $(gF^{(i)},y_i)$ to
+$(gF^{(i+1)},y_{i+1})$. The two-cell $(g,D_w)$ has boundary edges
+$(gd_{w,i},\epsilon_i)$ in cyclic order. Its metric is pulled back
+from $D_w$ by the projection to $Y$. The corners have distinct
+types $y_i$, so each boundary is an embedded $m$-cycle. Since
+$|\cX|$ is simply connected, $X$ is simply connected.
+
+The vertex $(gF^{(i)},y_i)$ has stabilizer $gF^{(i)}g^{-1}$.
+The edge and two-cell stabilizers are trivial because their labels
+are elements of $\Gamma$. There are $2m+|W|$ cell orbits, one for
+each cell of $Y$. The edges incident to $(gF^{(i)},y_i)$ are
+$(h,\epsilon_i)$ and $(h,\epsilon_{i-1})$ for $h\in gF^{(i)}$, so
+there are $2|F|$ of them. The edge $(h,\epsilon_i)$ lies in
+$(g',D_w)$ precisely when $g'd_{w,i}=h$. For each $w\in W$ this
+determines exactly one $g'$. Consequently, every edge belongs to
+exactly $|W|$ two-cells, and $X$ is locally finite.
+
+By equivariance it suffices to compute the link at
+$v=(F^{(i)},y_i)$. A two-cell $(g',D_w)$ contains $v$ exactly when
+$h=g'd_{w,i}$ belongs to $F^{(i)}$. For $1\leq i\leq m-1$ the
+two edges of that cell at $v$ are
+\[
+  (h,\epsilon_i),\qquad
+  (g'd_{w,i-1},\epsilon_{i-1})
+     =\bigl(h(w^{(i)})^{-1},\epsilon_{i-1}\bigr).
+\]
+For $i=0$ the same formula follows from
+$d_{w,m-1}=(w^{(0)})^{-1}$ in $\Gamma$. Each pair $(h,w)$
+determines a distinct two-cell through $v$. Thus the link is exactly
+$L_i$, with $\alpha$ and $\beta$ corresponding to the edge types
+$\epsilon_i$ and $\epsilon_{i-1}$, respectively. In particular it is
+simple and bipartite.
+
+Give $X$ the intrinsic metric from the unit-sided regular Euclidean
+$m$-gons. Its only shapes are the polygon, the unit segment and the
+point, so the intrinsic pseudometric is a complete geodesic metric
+by \cite[I.7.50]{BH99}. Equivalently, the second barycentric
+subdivision is isometric to $X$ and is an $M_0$-simplicial complex
+with finitely many shapes, to which \cite[I.7.19 and I.7.49]{BH99}
+applies. At a vertex the link $L_i$ has no injective loop of length
+less than $2\pi$. At an interior point of an edge, the link joins
+the two directions along the edge to a perpendicular direction
+$c_P$ for each incident two-cell $P$, by edges of length $\pi/2$.
+The link at an interior point of a two-cell is a circle of length
+$2\pi$. Hence the link condition gives local $\mathrm{CAT}(0)$,
+and simple connectivity gives $\mathrm{CAT}(0)$ by Recalled
+Result~\ref{res:links}. The action is isometric since it permutes
+cells compatibly with the characteristic maps. It is proper by
+local finiteness and finiteness of cell stabilizers, and cocompact
+because there are finitely many cell orbits. This proves~(b).
+
+\medskip
+\noindent\textbf{Step 5.}
+An omitted cyclic product translates a geodesic line in $X$.
+Fix $f\in F\setminus W$ and put $P=P(f)$. For $j=km+i$ with
+$k\in\ZZ$ and $0\leq i\leq m-1$, use the edge
+\[
+  e_j=\bigl(P^k f^{(0)}f^{(1)}\cdots f^{(i)},\epsilon_i\bigr),
+\]
+oriented from type $y_i$ to type $y_{i+1}$. For
+$1\leq i\leq m-1$, the edges $e_{km+i-1}$ and $e_{km+i}$ meet at
+$(P^k f^{(0)}\cdots f^{(i-1)}F^{(i)},y_i)$ because
+$f^{(i)}\in F^{(i)}$. At the remaining junction,
+\[
+  e_{km-1}=(P^{k-1}f^{(0)}\cdots f^{(m-1)},\epsilon_{m-1})
+           =(P^k,\epsilon_{m-1}),
+  \qquad
+  e_{km}=(P^k f^{(0)},\epsilon_0).
+\]
+These two edges meet at $(P^kF^{(0)},y_0)$.
+
+Translate a junction to $(F^{(i)},y_i)$ by the inverse of the
+group element in its displayed vertex label. The incoming direction
+in $L_i$ becomes $(1,\beta)$ and the outgoing direction becomes
+$(f^{(i)},\alpha)$. By \eqref{eq:link-endpoints} they are joined by
+an edge exactly when $f^{(i)}(w^{(i)})^{-1}=1$ for some $w\in W$,
+equivalently when $f\in W$. Since $f\notin W$, a path between these
+opposite parts of the bipartition must use an odd number of edges
+and at least three. Their link distance is therefore at least
+$3\theta\geq 3\pi/2>\pi$, with infinite distance allowed when they
+are in different components.
+
+Let $\ell\colon\RR\to X$ be the unit-speed concatenation of the
+$e_j$, traversing $e_j$ over $[j,j+1]$. At an interior point of
+an edge the two edge directions are at link distance $\pi$.
+Near a junction, a small ball is isometric to a ball about the vertex
+of the Euclidean cone on the geometric link
+\cite[I.7.39]{BH99}. In such a cone, two points at distances $t$
+and $s$ from the cone vertex whose directions have link distance
+at least $\pi$ are at distance $t+s$ \cite[I.5.6]{BH99}.
+Thus $\ell$ is a local geodesic. In the $\mathrm{CAT}(0)$ space
+$X$ it is a geodesic line \cite[II.1.4(2)]{BH99}.
+Since $Pe_j=e_{j+m}$ with the indicated orientations,
+$P\ell(t)=\ell(t+m)$. For every integer $n\geq 1$,
+\[
+  d\bigl(\ell(0),P^n\ell(0)\bigr)=nm>0.
+\]
+Hence $P^n\neq 1$ for all such $n$, proving~(c).
+\end{proof}
+
+\section{Hyperbolicity and residual finiteness}\label{sec:residual}
+
+The links in Proposition~\ref{prop:polygon} allow both a right-angled
+hyperbolic metric on the polygons and a $\mathrm{CAT}(0)$ metric on
+a square subdivision.
+
+\begin{prop}[Residual finiteness for at least five factors]\label{prop:residual}
+Let $m\geq 5$ be an integer, let $F$ be a finite group, and let
+$W\subseteq F$ with $1\in W$. The group $\Gamma_m(F,W)$ of
+Definition~\ref{defn:cyclic-products} is word-hyperbolic, acts properly
+and cocompactly by cubical automorphisms on a two-dimensional
+$\mathrm{CAT}(0)$ square complex, and is residually finite.
+\end{prop}
+
+\begin{proof}
+Write $\Gamma=\Gamma_m(F,W)$ and let $X$ be the polygonal complex
+from Proposition~\ref{prop:polygon}(b). Its vertex links are simple
+bipartite graphs, and every edge belongs to $|W|\geq 1$ polygons.
+The complex is simply connected and locally finite. The action has
+finitely many cell orbits and finite cell stabilizers.
+
+\medskip
+\noindent\textbf{Step 1.}
+A hyperbolic polygonal metric makes $\Gamma$ word-hyperbolic.
+Put $\theta=2\pi/m$. In the conformal Poincar\'e unit disk, take
+vertices $v_j=r(\cos(j\theta),\sin(j\theta))$ for $0\leq j<m$,
+where $0<r<1$ will be chosen below. The radial isometry to the Klein
+disk \cite[I.6, Proposition~I.6.8]{BH99} sends these vertices to
+equally spaced points on a concentric Euclidean circle. The chords
+joining consecutive points bound a convex polygon in the Klein disk.
+Their preimages are the geodesic sides of a convex polygon in the
+Poincar\'e disk.
+
+The geodesic through $v_0=(r,0)$ and $v_1=r(\cos\theta,\sin\theta)$
+lies on a circle orthogonal to the unit circle. If $(a,b)$ is its
+centre and $\rho$ its radius, orthogonality gives
+$\rho^2=a^2+b^2-1$. Equating the squared distances of $v_0$ and
+$v_1$ from $(a,b)$ to $\rho^2$ gives, respectively,
+\[
+  r^2-2ra=-1,
+  \qquad
+  r^2-2r(a\cos\theta+b\sin\theta)=-1.
+\]
+Hence
+\[
+  a=\frac{1+r^2}{2r},
+  \qquad
+  b=a\frac{1-\cos\theta}{\sin\theta}
+    =a\tan(\pi/m).
+\]
+The tangent at $v_0$ towards $v_1$ is perpendicular to $(r-a,-b)$.
+It points into the upper half of the disk because the corresponding
+Klein chord does and the isometry is radial. Thus its direction is
+$(-b,a-r)$. Reflection in the horizontal diameter gives the
+direction $(-b,-(a-r))$ towards $v_{m-1}$. These directions
+are symmetric about the inward radial ray. By conformality the
+interior angle at $v_0$ is $2\arctan((a-r)/b)$, where
+\[
+  \frac{a-r}{b}=\frac{1-r^2}{(1+r^2)\tan(\pi/m)}.
+\]
+Since $m\geq 5$, we have $0<\tan(\pi/m)<1$. Thus
+\[
+  r^2=\frac{1-\tan(\pi/m)}{1+\tan(\pi/m)}
+\]
+lies in $(0,1)$ and makes $(a-r)/b=1$. The angle at $v_0$ is
+therefore $\pi/2$. Rotation by $\theta$ is an isometry that
+permutes the vertices cyclically, so the sides have equal length
+and every corner has angle $\pi/2$.
+
+Give all two-cells of $X$ this metric, with common side
+length $s$, and call the resulting space $X_{\mathrm{hyp}}$.
+It is an $M_{-1}$-polyhedral complex with finitely many shapes:
+this polygon, a segment of length $s$ and a point. Hence it is
+complete and geodesic by Recalled Result~\ref{res:links}.
+
+At a vertex the geometric link is the original simple bipartite
+graph, now with all edge lengths $\pi/2$. Every injective loop
+has at least four edges and length at least $2\pi$. At an interior
+point of an edge, the link joins each of the two directions along
+the edge to one perpendicular direction for each incident polygon.
+All these link edges have length $\pi/2$, so the injective loops
+again have length at least $2\pi$. At an interior point of a polygon
+the link is a circle of length $2\pi$. By Recalled
+Result~\ref{res:links}, $X_{\mathrm{hyp}}$ is locally
+$\mathrm{CAT}(-1)$. Its underlying topology is that of $X$, so it
+is simply connected and therefore $\mathrm{CAT}(-1)$. In particular
+it is $\delta$-hyperbolic for some $\delta$
+\cite[III.H.1.2]{BH99}.
+
+The action of $\Gamma$ preserves the characteristic maps and
+therefore the new metric. It is proper by local finiteness and
+finiteness of the stabilizers, and cocompact by finiteness of the
+cell orbits. The \v{S}varc--Milnor lemma
+\cite[I.8.19]{BH99} shows that $\Gamma$ is finitely generated and
+quasi-isometric to $X_{\mathrm{hyp}}$. Quasi-isometry invariance of
+hyperbolicity gives word-hyperbolicity of $\Gamma$
+\cite[III.H.1.9]{BH99}.
+
+\medskip
+\noindent\textbf{Step 2.}
+A subdivision into unit squares gives a proper cocompact cubical
+action. Form $X_\square$ by adding one midpoint $q_e$ for each edge
+$e$ of $X$ and one centre $c_P$ for each two-cell $P$. The edges
+are the half-edges $[v,q_e]$ for endpoints $v$ of $e$ and the
+spokes $[q_e,c_P]$ for $e\subseteq\partial P$. If $e$ and $e'$ are
+the two boundary edges at a vertex $v$ of $P$, insert a square
+with successive vertices
+\[
+  Q_{P,v}=(v,q_e,c_P,q_{e'}).
+\]
+These $m$ squares tile $P$. The boundary of $P$ is an embedded
+$m$-cycle, so each square has four distinct vertices and embeds.
+
+Two distinct squares in the same polygon intersect in the spoke
+from the centre to the midpoint of the common edge if their corners
+are adjacent, and in the centre otherwise. For squares in distinct
+polygons based at the same old vertex, two common edge midpoints
+would give two edges with the same endpoints in the link of that
+vertex. The old link is simple, so the intersection is the old
+vertex or the half-edge from it to the common midpoint. For squares
+based at distinct old vertices, any common midpoint lies on an edge
+joining those vertices. The two boundary edges at a corner lead to
+vertices of different types, so at most one midpoint is common.
+Thus the intersection of two distinct squares is empty, a vertex,
+or a full edge.
+
+Metrize all the squares as unit Euclidean squares. The face
+identifications are isometries, so $X_\square$ is an
+$M_0$-polyhedral complex with finitely many shapes
+\cite[I.7.37, I.7.50]{BH99}. It is complete and geodesic. Its
+underlying space is that of $X$, so it is simply connected. The
+subdivision uses only the cells and their incidences, and the
+action of $\Gamma$ induces cubical automorphisms.
+
+At an original vertex $v$ of $X$, the link vertices in $X_\square$
+correspond to the half-edges at $v$, one for each edge of $X$
+there. Each square $Q_{P,v}$ joins the two half-edges of the
+corresponding polygon corner. The link is therefore the old
+simple bipartite graph with link edges of length $\pi/2$.
+Its injective loops have length at least $2\pi$.
+
+At an edge midpoint $q_e$, the incident edges are the two
+half-edges of $e$ and a spoke for each polygon $P$ containing $e$.
+Distinct polygons have distinct centres. For each such $P$, the
+two squares of $P$ at the endpoints of $e$ join the spoke to
+each of the two half-edges in the link. Hence the link is
+$K_{2,|W|}$, the complete bipartite graph on parts of sizes $2$ and
+$|W|$, with all edges of length $\pi/2$. Every injective loop
+has length at least $2\pi$.
+
+At a polygon centre $c_P$, the spokes go to the $m$ distinct
+midpoints of the boundary edges of $P$. Two consecutive spokes
+span one square. The link is therefore an $m$-cycle with edge
+lengths $\pi/2$ and total length $m\pi/2\geq 2\pi$.
+
+All vertex links are simple graphs without triangles. They are
+therefore flag simplicial complexes, and they contain no injective
+loop of length less than $2\pi$. The cubical link criterion
+\cite[II.5.2, II.5.6 and II.5.20]{BH99} gives local
+$\mathrm{CAT}(0)$. Simple connectivity then gives
+$\mathrm{CAT}(0)$ by Recalled Result~\ref{res:links}.
+A stabilizer of a cell of $X_\square$ fixes the original cell
+containing its relative interior, so it is finite. The subdivision
+is locally finite and has finitely many $\Gamma$-orbits of cells,
+since each original cell is subdivided into finitely many cells
+and there are finitely many original cell orbits. Thus $\Gamma$
+acts properly and cocompactly by cubical automorphisms on
+$X_\square$.
+
+\medskip
+\noindent\textbf{Step 3.}
+Virtual specialness gives the finite quotients. The action on
+$X_\square$ is faithful because acting trivially on the subdivision
+fixes every original edge, and the original edge stabilizers are
+trivial. By Recalled Result~\ref{res:virtual-special}, $\Gamma$
+has a finite-index subgroup $\Gamma'$ acting freely on $X_\square$
+with compact special quotient $B=X_\square/\Gamma'$. Since
+$X_\square$ is simply connected, $\Gamma'\cong\pi_1(B)$.
+
+The quotient here also has two-sided hyperplanes. Orient each
+half-edge from the original vertex to the midpoint and each
+spoke from the midpoint to the polygon centre. In every
+$Q_{P,v}$ opposite edges then have compatible orientations:
+the half-edge from $v$ to $q_e$ is oriented in parallel with
+the spoke from $q_{e'}$ to $c_P$, and the analogous assertion
+holds with $e,e'$ exchanged. The $\Gamma$-action preserves the
+three types of vertices and hence these orientations. They descend
+to $B$ and coorient its hyperplanes. Thus $B$ is A-special in the
+sense of \cite[Definition~3.2]{HW08}. By \cite[Theorem~1.1]{HW08},
+$\Gamma'\cong\pi_1(B)$ embeds in $\mathrm{SL}_n(\ZZ)$ for some $n$.
+For a nonidentity matrix $M$ in the image, choose a prime $p$ that
+does not divide a nonzero entry of $M-I$. Reduction modulo $p$
+separates $M$ from the identity in $\mathrm{SL}_n(\mathbb F_p)$,
+so $\Gamma'$ is residually finite.
+
+Let $N=\Core_{\Gamma}(\Gamma')=\bigcap_{g\in\Gamma}g\Gamma'g^{-1}$.
+There are finitely many conjugates since $\Gamma'$ has finite index.
+Thus $N$ is normal of finite index in $\Gamma$, and it is residually
+finite as a subgroup of $\Gamma'$. For $1\neq \gamma\in\Gamma$,
+if $\gamma\notin N$, the quotient $\Gamma/N$ separates it from $1$.
+If $\gamma\in N$, choose a finite-index subgroup $M\leq N$ with
+$\gamma\notin M$. Then $M$ has finite index in $\Gamma$.
+Its core $\Core_\Gamma(M)$ is a finite intersection of finite-index
+subgroups and is contained in $M$. The quotient by this core is
+finite and separates $\gamma$ from $1$. This proves residual
+finiteness of $\Gamma$.
+\end{proof}
+
+\section{Finite extensions at orders at least five}\label{sec:positive}
+
+Residual finiteness of the polygonal group preserves the nonedge
+words in a finite quotient. A cyclic projection controls the exact
+orders of the edge words in the same quotient.
+
+\begin{thm}[Finite extensions and random Cayley graphs]\label{thm:positive}
+Let $H$ be Hall's universal countable locally finite group and let
+$m\geq 5$ be an integer. Give $\Cay(H,H_m)$ the notation of
+Theorem~\ref{thm:threshold}. Then the following hold.
+\begin{enumerate}
+\item[(i)] For every finite group $F$ and every subset $U\subseteq F$,
+  there is a finite group $E$ containing $F$ as a subgroup and an
+  element $x\in E\setminus F$ such that
+  \[
+    \ord(u^{-1}x)=m\quad(u\in U),
+    \qquad
+    \ord(v^{-1}x)\neq m\quad(v\in F\setminus U).
+  \]
+\item[(ii)] The Cayley graph $\Cay(H,H_m)$ is isomorphic to the
+  countable random graph.
+\end{enumerate}
+Consequently, using the exclusions of orders two and three in
+\cite[Facts~3.5 and~3.6]{SS26}, the least integer $m\geq 2$
+giving the random graph is $4$ or $5$.
+\end{thm}
+
+\begin{proof}
+Fix $m\geq 5$. To prove~(i), let $F$ be finite and let $U\subseteq F$.
+
+\medskip
+\noindent\textbf{Step 1.}
+For a nonempty prescribed neighbour set, left translation allows
+us to prescribe the identity as a neighbour. If $U=\varnothing$,
+choose a prime $q>m$, set $E=F\times C_q$ and let $x=(1,c)$,
+where $c$ generates $C_q$. With $F$ identified with the first
+factor, $x\notin F$. For each $v\in F$, the order of $v^{-1}x$
+is $\operatorname{lcm}(\ord(v),q)$. This order is divisible by
+$q>m$, so it differs from $m$.
+
+If $U\neq\varnothing$, choose $u_0\in U$ and put $U_0=u_0^{-1}U$.
+An extension for $(F,U_0)$ with witness $x_0$ gives one for $(F,U)$
+with $x=u_0x_0$. Indeed,
+\[
+  u^{-1}x=(u_0^{-1}u)^{-1}x_0,\qquad
+  v\in F\setminus U\ \Longleftrightarrow\
+        u_0^{-1}v\in F\setminus U_0.
+\]
+Also $x\notin F$ because $x_0\notin F$. The reverse translation by
+$u_0^{-1}$ gives the converse. Possibly replacing $U$ with $U_0$,
+we may assume $1\in U$. Put $W=\{u^{-1}\mid u\in U\}$.
+Then $1\in W$, and $v\in F\setminus U$ if and only if
+$v^{-1}\notin W$.
+
+\medskip
+\noindent\textbf{Step 2.}
+The group imposing the required $m$th power relations splits over
+the cyclic group of order $m$. Let
+\[
+  G=(F*\langle x\rangle)/
+       \ncl{x^m,\ (wx)^m\ (w\in W)},
+\]
+where $\langle x\rangle$ in the free product is infinite cyclic.
+Let $K=F^{(0)}*\cdots*F^{(m-1)}$ and let $\sigma$ be the
+automorphism given by $\sigma(f^{(i)})=f^{(i+1)}$ with indices
+modulo $m$. Then $\sigma^m=\mathrm{id}$. Set
+$S=K\rtimes\langle s\rangle$, where $s$ has order $m$ and
+conjugates by $\sigma$.
+
+There is a homomorphism $\Phi\colon F*C_m\to S$ sending $f$ to
+$f^{(0)}$ and the cyclic generator $x$ to $s$. For the inverse,
+define $\Psi\colon S\to F*C_m$ by
+\[
+  \Psi(f^{(i)})=x^ifx^{-i},
+  \qquad \Psi(s)=x .
+\]
+Its restriction to $K$ is defined by the universal property of
+the free product. The compatibility with the semidirect product
+follows from
+\[
+ x(x^ifx^{-i})x^{-1}=x^{i+1}fx^{-(i+1)}
+\]
+using $x^m=1$ at $i=m-1$. The relation $s^m=1$ is also
+respected. The composition $\Psi\Phi$ fixes $F$ and $x$, and
+$\Phi\Psi$ fixes $s$ and each $f^{(i)}$ because
+$s^if^{(0)}s^{-i}=f^{(i)}$. Thus $\Phi$ is an isomorphism.
+
+For every $f\in F$ the expansion gives
+\[
+ \Phi((fx)^m)
+   =(f^{(0)}s)^m
+   =f^{(0)}\sigma(f^{(0)})\cdots\sigma^{m-1}(f^{(0)})s^m
+   =f^{(0)}f^{(1)}\cdots f^{(m-1)}.
+\]
+Let $r_w=w^{(0)}\cdots w^{(m-1)}$ and let $N_K$ be the normal
+closure in $K$ of the $r_w$ for $w\in W$. We have
+\[
+  \sigma(r_w)=w^{(1)}\cdots w^{(m-1)}w^{(0)}
+             =(w^{(0)})^{-1}r_w w^{(0)}\in N_K.
+\]
+Hence $\sigma(N_K)\subseteq N_K$, with equality because
+$\sigma^m=\mathrm{id}$. It follows that $N_K$ is normal in $S$.
+It is the normal closure of the $r_w$ in $S$, since every normal
+subgroup of $S$ containing the $r_w$ contains their normal
+closure in $K$. Thus
+\begin{equation}\label{eq:semidirect}
+ G\cong S/N_K=(K/N_K)\rtimes\langle s\rangle
+             =\Gamma_m(F,W)\rtimes C_m .
+\end{equation}
+Under this identification $f$ maps to $f^{(0)}$, $x$ maps to $s$,
+and $(fx)^m$ maps to $P(f)$ as defined in
+Definition~\ref{defn:cyclic-products}. Write $\Gamma$ for the
+image of $\Gamma_m(F,W)$ in $G$. Then $\Gamma$ has index $m$
+and is the kernel of the projection
+$\chi\colon G\to C_m=\langle c\rangle$ with $\chi(f)=1$ for
+$f\in F$ and $\chi(x)=c$.
+
+\medskip
+\noindent\textbf{Step 3.}
+The finite quotient preserves the embedded copy of $F$, the
+nontrivial nonedge powers and the cyclic projection.
+By Proposition~\ref{prop:polygon}(a), $F$ embeds in $\Gamma$ by
+$f\mapsto f^{(0)}$. For $v\in V=F\setminus U$ we have
+$v^{-1}\notin W$. Proposition~\ref{prop:polygon}(c) and
+\eqref{eq:semidirect} give $(v^{-1}x)^m=P(v^{-1})\neq 1$.
+Consequently
+\[
+   S_0=(F^{(0)}\setminus\{1\})
+           \cup\{P(v^{-1})\mid v\in V\}
+\]
+is a finite subset of $\Gamma\setminus\{1\}$.
+
+By Proposition~\ref{prop:residual}, for each $s\in S_0$ there
+is a finite-index normal subgroup $N_s\unlhd\Gamma$ with
+$s\notin N_s$. Let $N$ be the intersection of these subgroups,
+taking $N=\Gamma$ if $S_0$ is empty. Set
+\[
+    N'=\bigcap_{k=0}^{m-1}x^kNx^{-k}.
+\]
+Each subgroup in this intersection is normal of finite index in
+$\Gamma$. Since $G=\bigcup_{k=0}^{m-1}\Gamma x^k$ and $N$ is
+normal in $\Gamma$, these are all its $G$-conjugates.
+Thus $N'\unlhd G$ has finite index and $N'\cap S_0=\varnothing$.
+Write $\pi\colon G\to G/N'$ for the quotient map.
+
+Take $E$ to be the image of the homomorphism
+$(\pi,\chi)\colon G\to G/N'\times C_m$. It is finite. The map
+$f\mapsto(\pi(f),1)$ embeds $F$ in $E$ because
+$\pi(f)\neq 1$ for $1\neq f\in F$. Use this identification
+and put $x'=(\pi(x),c)\in E$. Since $c\neq 1$, $x'\notin F$.
+For $u\in U$ the defining relation for $u^{-1}\in W$ gives
+$(u^{-1}x')^m=1$. The second coordinate of $u^{-1}x'$ is $c$,
+of order $m$, so $m$ divides the order of $u^{-1}x'$.
+It follows that $\ord(u^{-1}x')=m$. For $v\in V$ we have
+\[
+   (v^{-1}x')^m=(\pi(P(v^{-1})),c^m)
+                =(\pi(P(v^{-1})),1)\neq 1
+\]
+because $P(v^{-1})\in S_0$. Thus the order of $v^{-1}x'$
+does not divide $m$ and in particular differs from $m$.
+This proves~(i).
+
+\medskip
+\noindent\textbf{Step 4.}
+The finite extension gives the graph extension in $H$.
+By Setup~\ref{setup:hall}, $H$ contains a cyclic group of order
+$m$, so $H_m$ is nonempty. It is inverse-closed and excludes
+the identity. Thus $\Cay(H,H_m)$ is a countably infinite
+undirected graph without loops.
+
+Let $A,B\subseteq H$ be finite and disjoint. The subgroup
+$F=\langle A\cup B\rangle$ is finite by local finiteness.
+Apply~(i) with $U=A$ to get $E\geq F$ and $x\in E\setminus F$.
+The inclusion of $F$ in $H$ extends to an embedding
+$\iota\colon E\to H$ by Setup~\ref{setup:hall}.
+Then $z=\iota(x)$ lies outside $F$ and hence outside $A\cup B$.
+For $a\in A$,
+\[
+  \ord(a^{-1}z)=\ord\bigl(\iota(a^{-1}x)\bigr)=m .
+\]
+For $b\in B$, the inclusion $B\subseteq F\setminus U$ and
+preservation of orders under $\iota$ give
+$\ord(b^{-1}z)\neq m$. Therefore $z$ has the required
+adjacencies, and Definition~\ref{defn:extension} gives~(ii).
+
+In particular, $m=5$ works. Since $m=2$ and $m=3$ fail by
+\cite[Facts~3.5 and~3.6]{SS26}, the least such $m$ belongs to
+$\{4,5\}$.
+\end{proof}
+
+\section{Pair generation at order four}\label{sec:pairs}
+
+The simultaneous fourth-power relations on a copy of $A_5$ force
+the adjacent conjugates of that copy to be generated by paired
+products. We use the following local permutation group theorem.
+
+\begin{recalled}[The Thompson--Wielandt theorem
+  {\cite[Corollary~2.3]{Gar73}} {\cite[Corollary~3]{Spi11}}]
+\label{res:thompson-wielandt}
+Let $\Delta$ be a finite connected graph and let
+$G\leq\Aut(\Delta)$ act transitively on its vertices.
+Assume that each vertex stabilizer induces a semiprimitive group
+on the neighbours of that vertex. For adjacent vertices $v,w$,
+the pointwise stabilizer $G^{[1]}_{vw}$ of
+$\Delta(v)\cup\Delta(w)$ is a $p$-group for some prime $p$.
+The locally primitive case is the classical form of the theorem.
+\end{recalled}
+
+A transitive permutation group is semiprimitive if every normal
+subgroup is transitive or semiregular, where semiregular means that
+point stabilizers are trivial. If $N\unlhd G$, then
+$g(Nv)=(gNg^{-1})gv=N(gv)$ for every $g\in G$, so the $N$-orbits
+form a block system. In a primitive action an intransitive $N$
+therefore has singleton orbits. Faithfulness then gives $N=1$.
+Thus every faithful primitive permutation group is semiprimitive.
+
+\begin{lem}[Pair generation for order-four relations]\label{lem:pairs}
+Let $E$ be a finite group, let $F\leq E$ be isomorphic to $A_5$, and
+let $x\in E$. Assume that $(fx)^4=1$ for every $f\in F$.
+For $i\in\ZZ$ and $f\in F$, set $\theta_i(f)=x^ifx^{-i}$ and
+put $N=\langle\theta_i(F)\mid i\in\ZZ\rangle$. Then
+\[
+\begin{aligned}
+ \langle\theta_0(f)\theta_1(f)\mid f\in F\rangle
+   &=\langle\theta_0(F)\cup\theta_1(F)\rangle
+    =\langle\theta_2(F)\cup\theta_3(F)\rangle\\
+   &=\langle\theta_1(F)\cup\theta_2(F)\rangle=N .
+\end{aligned}
+\]
+\end{lem}
+
+\begin{proof}
+Put $Q=\langle\theta_0(F)\cup\theta_1(F)\rangle$ and
+$Q'=\langle\theta_2(F)\cup\theta_3(F)\rangle$. Let
+$g_f=\theta_0(f)\theta_1(f)$ and $S=\langle g_f\mid f\in F\rangle$.
+Write $c$ for conjugation by $x^2$.
+
+\medskip
+\noindent\textbf{Step 1.}
+The fourth-power relations identify the paired products in $Q$ and
+$Q'$. Taking $f=1$ gives $x^4=1$, so $\theta_{i+4}=\theta_i$,
+$c^2=\mathrm{id}$, and $N=\langle\theta_0(F),\ldots,\theta_3(F)\rangle$.
+For $f\in F$, the expansion
+\[
+   (fx)^4=\theta_0(f)\theta_1(f)\theta_2(f)\theta_3(f)x^4
+\]
+gives $g_f=(\theta_2(f)\theta_3(f))^{-1}$. Hence
+$S\leq Q\cap Q'$. Conjugation by $x^2$ interchanges $Q$ and $Q'$,
+and $c(g_f)=\theta_2(f)\theta_3(f)=g_f^{-1}$. Consequently
+$c(S)=S$.
+
+\medskip
+\noindent\textbf{Step 2.}
+The corresponding paired products in the free product generate a
+point stabilizer of index $60$.
+Use two copies $F_0,F_1$ of $F$, with elements $f_0,f_1$, and
+put $D=F_0*F_1$. It acts on the set $F$ by
+$f_0\cdot h=fh$ and $f_1\cdot h=hf^{-1}$. The action factors
+through the surjection $D\to F\times F$ given by
+$f_0\mapsto(f,1)$ and $f_1\mapsto(1,f)$, followed by
+$(a,b)\cdot h=ahb^{-1}$. Write $\lambda_a(h)=ah$ and
+$\rho_b(h)=hb^{-1}$. These two translations commute. If
+$ahb^{-1}=h$ for every $h$, then $a=b$ by taking $h=1$, and
+$a$ is central by the remaining equalities. The centre of $F$
+is trivial, so the permutation group $\lambda(F)\rho(F)$ is
+isomorphic to $F\times F$.
+
+The stabilizer $L'$ of $1$ is the preimage of the diagonal
+$\Delta_F\leq F\times F$. We claim that
+$L'=\langle f_0f_1\mid f\in F\rangle=L$. Each $f_0f_1$
+fixes $1$, so $L\leq L'$. For the converse use the transversal
+$t_a=a_0$ for the left cosets of $L'$, since $t_a\cdot 1=a$.
+The Schreier generators are $t_{s\cdot a}^{-1}s a_0$ for
+$a\in F$ and $s$ in either free factor. To see that they generate,
+write any element of $L'$ as a word in the factors and insert
+the representatives and their inverses at the successive images of
+$1$ as the word acts from right to left. The representatives cancel
+between consecutive factors, and the first and last representatives
+are both $t_1=1$. For $s=h_0$, the generator is
+$(ha)_0^{-1}h_0a_0=1$. For $s=h_1$ it is
+$(ha^{-1})_0h_1a_0$. Writing $b=ha^{-1}$, we have
+\[
+ (ha^{-1})_0h_1a_0
+    =b_0b_1a_1a_0
+    =(b_0b_1)\bigl((a^{-1})_0(a^{-1})_1\bigr)^{-1}\in L .
+\]
+This proves the claim.
+
+The diagonal is maximal in $F\times F$. In fact, a subgroup
+$M$ containing $\Delta_F$ satisfies
+$M=\Delta_F(M\cap(F\times 1))$, since multiplying an element
+of $M$ on the left by a diagonal element can make its second
+coordinate $1$. The intersection $M\cap(F\times 1)$ is
+normalized by $\Delta_F$, so it corresponds to a normal
+subgroup of $F$. The nonabelian simplicity of $A_5$ leaves
+only $1$ and $F\times 1$. For completeness, the cycle types
+in $A_5$ give conjugacy class sizes $1,15,20,12,12$.
+The centralizers in $A_5$ of a double transposition, a
+three-cycle and a five-cycle have orders $4,3,5$, respectively.
+A union of these classes containing the identity has size
+dividing $60$ only for the sizes $1$ and $60$. This proves
+simplicity. Thus $L$ is maximal in $D$, and
+$[D:L]=|F|=60$. Let $B$ be a block in $D/L$ containing $L$,
+and let $J$ be its setwise stabilizer. If $gL\in B$, then $gB$
+meets $B$ at $gL$, so $gB=B$. Conversely, $g\in J$ implies
+$gL\in B$. Thus $L\leq J\leq D$ and $B=J/L$. Maximality of $L$
+makes $B$ a singleton or the whole space, proving primitivity.
+
+\medskip
+\noindent\textbf{Step 3.}
+If $S$ is proper in $Q$, the two adjacent coset actions give
+distinct kernels. Suppose that $S\neq Q$. The surjection
+$\pi\colon D\to Q$ given by $f_0\mapsto\theta_0(f)$ and
+$f_1\mapsto\theta_1(f)$ sends $L$ onto $S$. Since $L$ is
+maximal and $\pi^{-1}(S)$ is proper in $D$, we have
+$\pi^{-1}(S)=L$. Hence
+\[
+     D/L\longrightarrow Q/S,\qquad wL\longmapsto\pi(w)S
+\]
+is a $\pi$-equivariant bijection. In particular $S$ is maximal
+in $Q$ and $[Q:S]=60$.
+
+Let $K_0=\Core_Q(S)$, the kernel of the coset action. The
+equivariant bijection identifies $Q/K_0$ with
+$\lambda(F)\rho(F)\cong F\times F$, carrying
+$\theta_0(f)$ to $\lambda_f$ and $\theta_1(f)$ to $\rho_f$.
+The image of $S$ is the diagonal $\{\lambda_a\rho_a\mid a\in F\}$.
+Thus $sK_0\mapsto\lambda_a\rho_a\mapsto a$ defines a
+surjective homomorphism $\sigma\colon S\to F$ with kernel
+$K_0$ and $\sigma(g_f)=f$.
+
+Conjugating by $x^2$ gives $[Q':S]=60$ and
+$K_1=\Core_{Q'}(S)=c(K_0)$. The surjective homomorphism
+$\tau=\sigma\circ c|_S\colon S\to F$ has kernel $K_1$ and
+satisfies $\tau(g_f)=\sigma(g_f^{-1})=f^{-1}$.
+If $K_0=K_1$, the two quotient maps differ by an automorphism
+$\varphi$ of $F$, so $\varphi(f)=f^{-1}$ for every $f$.
+Inversion reverses products, and can be a homomorphism only in an
+abelian group. Thus $K_0\neq K_1$.
+
+Both kernels have index $60$ in the finite group $S$, so
+$K_0\not\subseteq K_1$. The image $K_0K_1/K_1$ is a nontrivial
+normal subgroup of $S/K_1\cong F$, and hence is all of $S/K_1$.
+For $K=K_0\cap K_1$, restriction of $\tau$ gives the isomorphism
+\begin{equation}\label{eq:kernel-isomorphism}
+    \psi\colon K_0/K\longrightarrow F,\qquad kK\longmapsto\tau(k).
+\end{equation}
+Here $K\unlhd K_0$ since $K_1\unlhd Q'$ and $K_0\leq S\leq Q'$.
+Also $Q\neq Q'$ because their cores of $S$ differ. The groups
+$Q$ and $Q'$ have the same finite order, so $Q\cap Q'$ is proper
+in $Q$. Since $S$ is maximal in $Q$ and $S\leq Q\cap Q'$,
+we have $Q\cap Q'=S$. In particular $x^2\notin Q$, since otherwise
+$c(Q)=Q$.
+
+\medskip
+\noindent\textbf{Step 4.}
+The faithful action on a finite coset graph makes the edge kernel a
+$p$-group. Put $\widehat E=\langle Q,x^2\rangle\leq E$. Let
+$\Delta$ have vertex set $\widehat E/Q$, with $aQ$ adjacent to
+$bQ$ if and only if $a^{-1}b\in Qx^2Q$. Membership of this
+double coset is independent of the representatives. The graph
+is undirected because $(Qx^2Q)^{-1}=Qx^{-2}Q=Qx^2Q$. It
+has no loops since $x^2\notin Q$. Left multiplication acts
+transitively on vertices. Every coset can be reached from $Q$
+by successive steps with multipliers in $Qx^2Q$, since
+$\widehat E=\langle Q,x^2\rangle$, so the graph is connected.
+It is finite because $E$ is finite.
+
+Let $v_0=Q$ and $v_1=x^2Q$. The neighbours of $v_0$ are the
+cosets $hx^2Q$ with $h\in Q$. Two such cosets agree precisely
+when their representatives in $Q$ differ on the right by an
+element of $Q\cap c(Q)=S$. Thus
+$hS\mapsto hx^2Q$ is a $Q$-equivariant bijection from $Q/S$
+onto $\Delta(v_0)$. This local action is primitive by Step~3.
+The image $G$ of $\widehat E$ in $\Aut(\Delta)$ is therefore
+vertex-transitive and locally primitive.
+
+The kernel on the full vertex set is
+$C=\Core_{\widehat E}(Q)$. It is contained in $Q\cap Q'=S$
+and is normal in both $Q$ and $Q'$, so $C\leq K_0\cap K_1=K$.
+The kernel of the action of $G_{v_0}$ on $\Delta(v_0)$ is
+$K_0/C$, while the kernel of $G_{v_1}$ on $\Delta(v_1)$ is
+$K_1/C$, since the action at $v_1$ is conjugate by $x^2$.
+A preimage in $\widehat E$ of an element fixing
+$\Delta(v_0)\cup\Delta(v_1)$ pointwise fixes $v_0$ and $v_1$,
+because each of those two vertices belongs to the other's
+neighbourhood. It therefore belongs to $S$. Fixing the first
+neighbourhood pointwise puts it in $K_0$, and fixing the second
+puts it in $K_1$. Conversely, $K$ fixes both neighbourhoods.
+Hence
+\[
+             G^{[1]}_{v_0v_1}=K/C .
+\]
+The local actions are primitive and thus semiprimitive.
+Recalled Result~\ref{res:thompson-wielandt} applied to this
+faithful action gives that $K/C$ is a $p$-group for some prime $p$.
+
+\medskip
+\noindent\textbf{Step 5.}
+The edge kernel lifts to a normal subgroup of $Q$.
+In a finite group $Y$, the product of two normal $p$-subgroups
+$A,B$ is a normal $p$-subgroup since $|AB|=|A||B|/|A\cap B|$.
+The product $O_p(Y)$ of all normal $p$-subgroups is therefore the
+largest one, and it is characteristic since automorphisms permute
+the factors. Put $O=O_p(K_0/C)$. Since $K\unlhd K_0$, the normal
+$p$-subgroup $K/C$
+is contained in $O$. The image of $O$ in
+\[
+     (K_0/C)/(K/C)\cong K_0/K\cong A_5
+\]
+is a normal $p$-subgroup. It is trivial by simplicity and
+because $A_5$ is not a $p$-group. Hence $K/C=O$ is characteristic
+in $K_0/C$, which is normal in $Q/C$ because
+$K_0$ and $C$ are normal in $Q$. Thus $K/C\unlhd Q/C$,
+which yields $K\unlhd Q$.
+
+\medskip
+\noindent\textbf{Step 6.}
+The induced action on $K_0/K$ contradicts the order-four
+relations. Conjugation by $Q$, transported via \eqref{eq:kernel-isomorphism},
+defines $\chi\colon Q\to\Aut(F)$. For $s\in S$ and $k\in K_0$,
+\[
+  \psi(sks^{-1}K)=\tau(s)\tau(k)\tau(s)^{-1},
+\]
+so $\chi(s)=\Inn(\tau(s))$, where $\Inn(a)$ denotes conjugation by
+$a$.
+
+We use that $\Aut(A_5)\cong S_5$ and that $\Inn(A_5)\cong A_5$
+has index two. To see this, the five Sylow $2$-subgroups are the
+Klein four-groups supported on four letters. Each involution is a
+double transposition and has centralizer of order four in $A_5$.
+There are no elements of order four, so a Sylow $2$-subgroup
+containing a given involution is its centralizer. This identifies
+the five subgroups by their fixed letters. The action of
+$\Aut(A_5)$ on these subgroups is faithful: its restriction to
+$\Inn(A_5)$ is the faithful natural action on the five letters.
+If an automorphism is in the kernel of the action, its
+conjugation of $\Inn(a)$ has the same action as $\Inn(a)$ for
+each $a\in A_5$. Since it conjugates $\Inn(a)$ to the inner
+automorphism of the image of $a$, faithfulness on the inner
+group and triviality of the centre show that it fixes every $a$.
+Conjugation by permutations in $S_5$ induces all permutations
+of the five Sylow subgroups, so the action identifies
+$\Aut(A_5)$ with $S_5$.
+
+For $i=0,1$, the homomorphism $\chi\circ\theta_i$ takes values
+in $\Inn(F)$ because $F$ is perfect by nonabelian simplicity
+and the quotient $\Aut(F)/\Inn(F)$ has order two.
+Since $F$ is centreless, there are homomorphisms
+$a_i\colon F\to F$ with
+$\chi(\theta_i(f))=\Inn(a_i(f))$. Then
+\[
+  \Inn(a_0(f)a_1(f))=\chi(g_f)=\Inn(\tau(g_f))=\Inn(f^{-1}),
+\]
+so
+\begin{equation}\label{eq:inverse-product}
+               a_0(f)a_1(f)=f^{-1}\qquad(f\in F).
+\end{equation}
+Each $a_i$ is trivial or an automorphism by simplicity and
+finiteness of $F$. If one is trivial, \eqref{eq:inverse-product}
+says that the other is inversion, which is not a homomorphism
+on $F$. Thus both are automorphisms. Applying
+\eqref{eq:inverse-product} to $f^{-1}$ gives
+$a_0(f)^{-1}a_1(f)^{-1}=f$. Inverting shows that
+$a_1(f)a_0(f)=f^{-1}=a_0(f)a_1(f)$, so the two images commute.
+
+Take $f$ of order three and write $a=a_0(f)$. The centralizer
+of $a$ in $A_5$ has order $60/20=3$, since the $20$
+three-cycles form one conjugacy class. As $a_1(f)$ also
+has order three and commutes with $a$, it is $a$ or $a^{-1}$.
+The latter gives $a_0(f)a_1(f)=1\neq f^{-1}$, so $a_1(f)=a$.
+Then $a^2=f^{-1}$, which gives
+$a=a^4=f^{-2}=f$. Both automorphisms fix every three-cycle.
+The three-cycles generate $F$, since the subgroup they generate
+is nontrivial and normal in the simple group $F$. Therefore
+$a_0=a_1=\mathrm{id}$. Taking an involution $f$ now gives
+$a_0(f)a_1(f)=f^2=1\neq f^{-1}=f$, contradicting
+\eqref{eq:inverse-product}.
+
+The contradiction proves $S=Q$. Since $c(S)=S$ and $c(Q)=Q'$,
+it also gives $S=Q'$. Together $Q$ and $Q'$ contain
+$\theta_0(F),\ldots,\theta_3(F)$, so $S=Q=Q'=N$. Finally,
+$x\theta_i(F)x^{-1}=\theta_{i+1}(F)$ gives $xNx^{-1}=N$ and
+\[
+ \langle\theta_1(F)\cup\theta_2(F)\rangle=xQx^{-1}=N .
+\]
+\end{proof}
+
+\section{The order-four obstruction}\label{sec:threshold}
+
+Lemma~\ref{lem:pairs} makes the square of $fx$ factor over the
+three coordinates of $F$. This factorization forces the fourth
+corner of the rectangle.
+
+\begin{restatedthreshold}[Order four and the least random order]
+\ThresholdStatement
+\end{restatedthreshold}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+Write $F=F_1\times F_2\times F_3$, with each $F_i\cong A_5$
+embedded as a coordinate subgroup. Suppose that a finite
+$E\geq F$ and $x\in E$ satisfy the stated orders. Put
+$W=F\setminus X$ and, for $k\in\ZZ$, set
+$\theta_k(f)=x^kfx^{-k}$ for $f\in F$.
+
+\medskip
+\noindent\textbf{Step 1.}
+All the fourth-power relations hold on the two-factor subgroups.
+Every member of $X$ has all three coordinates nontrivial.
+Consequently $F_i\times F_j$ with $i\neq j$, viewed inside $F$
+with third coordinate trivial, is contained in $W$. Therefore
+$(fx)^4=1$ for every $f$ in each of these subgroups.
+Since $1\in W$, we have $x^4=1$. Expanding
+$(fx)^4=\theta_0(f)\theta_1(f)\theta_2(f)\theta_3(f)x^4$
+now gives
+\begin{equation}\label{eq:two-factor-norm}
+        \theta_0(f)\theta_1(f)\theta_2(f)\theta_3(f)=1
+        \qquad (f\in F_i\times F_j,\ i\neq j).
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 2.}
+Adjacent paired products generate the conjugates of each factor.
+For $i\in\{1,2,3\}$, put
+$N_i=\langle\theta_k(F_i)\mid k\in\ZZ\rangle$.
+Since $E$ is finite and $(fx)^4=1$ for every $f\in F_i$,
+Lemma~\ref{lem:pairs} gives
+$\langle\theta_0(f)\theta_1(f)\mid f\in F_i\rangle=N_i$.
+Conjugation by $x$ permutes the $\theta_k(F_i)$, so $xN_ix^{-1}=N_i$.
+Conjugating the generating products therefore gives
+\[
+    \langle\theta_1(f)\theta_2(f)\mid f\in F_i\rangle=N_i .
+\]
+
+\medskip
+\noindent\textbf{Step 3.}
+The conjugates of distinct factors commute. Let $i\neq j$,
+$f\in F_i$ and $h\in F_j$. Write $A_k=\theta_k(f)$ and
+$B_k=\theta_k(h)$. Since $fh=hf$, we have $A_kB_k=B_kA_k$
+for every $k$. Applying \eqref{eq:two-factor-norm} to $f$, $h$
+and $fh$ gives
+\[
+  A_0A_1A_2A_3=1,\qquad B_0B_1B_2B_3=1,\qquad
+  A_0B_0A_1B_1A_2B_2A_3B_3=1 .
+\]
+Switching $A_1$ with $B_1$ and $A_3$ with $B_3$ in the third
+identity, and using $B_2B_3=(B_0B_1)^{-1}$, gives
+\[
+\begin{aligned}
+   1&=A_0(B_0B_1)(A_1A_2)(B_2B_3)A_3\\
+    &=A_0(B_0B_1)(A_1A_2)(B_0B_1)^{-1}A_3 .
+\end{aligned}
+\]
+By the first norm identity, $A_0^{-1}A_3^{-1}=A_1A_2$. Hence
+\[
+ (B_0B_1)(A_1A_2)(B_0B_1)^{-1}=A_1A_2.
+\]
+Thus $\theta_0(h)\theta_1(h)$ commutes with
+$\theta_1(f)\theta_2(f)$. By Step~2 these products generate
+$N_j$ and $N_i$, respectively, as $h$ and $f$ vary. Therefore
+every element of $N_i$ commutes with every element of $N_j$.
+
+\medskip
+\noindent\textbf{Step 4.}
+The fourth powers are trivial throughout $F$. For
+$f=f_1f_2f_3$ with $f_i\in F_i$, we have
+$\theta_k(f)=\theta_k(f_1)\theta_k(f_2)\theta_k(f_3)$, with
+$\theta_k(f_i)\in N_i$. Commuting terms belonging to different
+$N_i$ by Step~3 gives
+\[
+  \theta_0(f)\theta_1(f)\theta_2(f)\theta_3(f)
+   =\prod_{i=1}^{3}
+       \bigl(\theta_0(f_i)\theta_1(f_i)\theta_2(f_i)\theta_3(f_i)\bigr)
+   =1
+\]
+by \eqref{eq:two-factor-norm}. Since $x^4=1$, this proves
+$(fx)^4=1$ for all $f\in F$. For $f\in X$ we also have
+$\ord(fx)\neq 4$, so $\ord(fx)$ divides two, and $(fx)^2=1$.
+
+\medskip
+\noindent\textbf{Step 5.}
+The three square relations force a fourth. With $f=f_1f_2f_3$,
+write $g_i(f_i)=\theta_0(f_i)\theta_1(f_i)\in N_i$.
+The expansion $(fx)^2=\theta_0(f)\theta_1(f)x^2$ and the
+commutation in Step~3 give
+\[
+   (fx)^2=1
+      \quad\Longleftrightarrow\quad
+      g_1(f_1)g_2(f_2)g_3(f_3)=x^{-2}.
+\]
+For the three elements of $X$, these equalities read
+\[
+ \begin{aligned}
+  g_1(a)g_2(b)g_3(c)&=x^{-2},\\
+  g_1(a')g_2(b)g_3(c)&=x^{-2},\\
+  g_1(a)g_2(b')g_3(c)&=x^{-2}.
+ \end{aligned}
+\]
+Right cancellation in the first two gives $g_1(a)=g_1(a')$.
+Substituting in the third gives
+$g_1(a')g_2(b')g_3(c)=x^{-2}$, so $((a',b',c)x)^2=1$.
+But $(a',b',c)$ differs in the first coordinate from both
+$(a,b,c)$ and $(a,b',c)$, and in the second coordinate from
+$(a',b,c)$. Hence $(a',b',c)\in W$ and its product with $x$
+has order four. This contradicts the square relation and proves
+the finite obstruction.
+
+\medskip
+\noindent\textbf{Step 6.}
+The finite obstruction prevents the graph extension at order four.
+Embed $F$ in $H$ by Setup~\ref{setup:hall}. The sets
+\[
+  U=\{f^{-1}\mid f\in F\setminus X\},
+  \qquad V=\{f^{-1}\mid f\in X\}
+\]
+are disjoint finite sets with union $F$. If $\Cay(H,H_4)$ were
+the countable random graph, Definition~\ref{defn:extension}
+would give $z\in H\setminus F$ adjacent to every vertex of $U$
+and no vertex of $V$. Taking the vertex $f^{-1}$ in the
+adjacency condition gives $\ord(fz)=4$ when $f\in F\setminus X$
+and $\ord(fz)\neq 4$ when $f\in X$. The group $E=\langle F,z\rangle$
+is finite by local finiteness of $H$. Thus $(E,z)$ would realize
+the excluded pattern. It follows that $\Cay(H,H_4)$ is not
+isomorphic to the random graph.
+
+Theorem~\ref{thm:positive} gives the random graph for every
+$m\geq 5$, and \cite[Facts~3.5 and~3.6]{SS26} excludes
+$m=2$ and $m=3$. Hence the least order is $5$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem[Agol13]{Agol13}
+I.~Agol,
+\emph{\href{https://emis.de/ft/9545}{The virtual Haken conjecture}},
+Doc. Math. \textbf{18} (2013), 1045--1087.
+With an appendix by I.~Agol, D.~Groves and J.~Manning.
+\href{https://arxiv.org/abs/1204.2810}{arXiv:1204.2810}.
+
+\bibitem[BH99]{BH99}
+M.~R. Bridson and A.~Haefliger,
+\emph{\href{https://doi.org/10.1007/978-3-662-12494-9}{Metric Spaces of Non-Positive Curvature}},
+Grundlehren der Mathematischen Wissenschaften, vol.~319,
+Springer-Verlag, Berlin and Heidelberg, 1999.
+
+\bibitem[Cam97]{Cam97}
+P.~J. Cameron,
+\emph{\href{https://doi.org/10.1007/978-3-642-60406-5_32}{The random graph}},
+in \emph{The Mathematics of Paul Erd\H{o}s II},
+Algorithms and Combinatorics, vol.~14, Springer, Berlin, 1997,
+pp.~333--351.
+
+\bibitem[Ess09]{Ess09}
+J.~Essert,
+\emph{\href{https://doi.org/10.2140/agt.2013.13.1531}{A geometric construction of panel-regular lattices for buildings of types $\widetilde A_2$ and $\widetilde C_2$}},
+Algebr. Geom. Topol. \textbf{13} (2013), no.~3, 1531--1578.
+\href{https://arxiv.org/abs/0908.2713}{arXiv:0908.2713}.
+
+\bibitem[Gar73]{Gar73}
+A.~Gardiner,
+\emph{\href{https://doi.org/10.1093/qmath/24.1.399}{Arc transitivity in graphs}},
+Quart. J. Math. Oxford Ser. (2) \textbf{24} (1973), 399--407.
+
+\bibitem[HW08]{HW08}
+F.~Haglund and D.~T. Wise,
+\emph{\href{https://doi.org/10.1007/s00039-007-0629-4}{Special cube complexes}},
+Geom. Funct. Anal. \textbf{17} (2008), no.~5, 1551--1620.
+
+\bibitem[Hall59]{Hall59}
+P.~Hall,
+\emph{\href{https://doi.org/10.1112/jlms/s1-34.3.305}{Some constructions for locally finite groups}},
+J. London Math. Soc. (1) \textbf{34} (1959), no.~3, 305--319.
+
+\bibitem[SS26]{SS26}
+R.~Sklinos and S.~Song,
+\emph{The random graph on Hall's universal group},
+\href{https://arxiv.org/abs/2611.36370}{arXiv:2611.36370} (2026).
+
+\bibitem[Spi11]{Spi11}
+P.~Spiga,
+\emph{\href{https://doi.org/10.1515/JGT.2011.097}{Two local conditions on the vertex stabiliser of arc-transitive graphs and their effect on the Sylow subgroups}},
+J. Group Theory \textbf{15} (2012), no.~1, 23--35.
+\href{https://arxiv.org/abs/1102.4421}{arXiv:1102.4421} (2011).
+
+\end{thebibliography}
+
+\end{document}
