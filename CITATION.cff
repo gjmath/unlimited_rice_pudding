@@ -3,8 +3,8 @@ title: Unlimited Rice Pudding
 type: dataset
 # Replace the placeholder name and ORCID in both author lists before publication.
 authors:
-  - family-names: Grzegorz
-    given-names: Jagiella
+  - family-names: "Jagiella"
+    given-names: "Grzegorz"
     orcid: "https://orcid.org/0000-0002-5504-5260"
 message: >-
   Use the preferred citation below for the collection. For an individual paper,
@@ -18,6 +18,6 @@ preferred-citation:
   type: report
   title: Unlimited Rice Pudding
   authors:
-    - family-names: Grzegorz
-      given-names: Jagiella
+    - family-names: "Jagiella"
+      given-names: "Grzegorz"
       orcid: "https://orcid.org/0000-0002-5504-5260"
